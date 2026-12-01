@@ -16,7 +16,7 @@ FONTS = (("/System/Library/Fonts/STHeiti Medium.ttc", 0), ("/usr/share/fonts/ope
 W, PAD = 1200, 48
 INK, SUB, BG, CARD = "#1f1f1d", "#6b6a66", "#f6f5f1", "#ffffff"
 COLOR = {PLUS: "#2a78d6", MINUS: "#eb6834", NOTE: "#8a8984"}       # 支持／留意用藍橘，避免和紅漲綠跌混淆
-LABEL = {PLUS: "支持", MINUS: "留意", NOTE: "參考"}
+LABEL = {PLUS: "好", MINUS: "小心", NOTE: "參考"}
 
 
 class FontMissing(RuntimeError):
@@ -75,26 +75,17 @@ def render_png(ov: Overview, price: str = "", change: float | None = None, price
     d.text((PAD, y), f"個股綜合體檢圖　{price_note}　製作：{ov.made_at.astimezone(ZoneInfo('Asia/Taipei')):%Y-%m-%d %H:%M} 台北時間", font=small, fill=SUB)
     y += 44
 
-    # 一眼看懂：每個面向一條「支持 ■ 留意 ■ 參考 ■」
-    top = y
-    y += 22
-    rows = len(ov.facets)
-    d.rounded_rectangle((PAD, top, W - PAD, top + 34 + rows * 46 + 44), 16, fill=CARD)
+    # 一眼看懂：每個角度一行文字（狀態＋好壞訊號數）
+    top, rows = y, len(ov.facets)
+    y += 24
+    d.rounded_rectangle((PAD, top, W - PAD, top + 30 + rows * 46), 16, fill=CARD)
     for f in ov.facets:
         d.text((PAD + 24, y), f.name, font=body, fill=INK)
-        x = PAD + 190
-        for kind in (PLUS, MINUS, NOTE):
-            for _ in f.of(kind):
-                d.rounded_rectangle((x, y + 2, x + 46, y + 28), 5, fill=COLOR[kind])
-                x += 52
-        d.text((W - PAD - 24, y), f.tone, font=body, fill=INK, anchor="ra")
+        d.text((PAD + 220, y), {"偏正面": "好", "要留意": "小心", "好壞參半": "有好有壞"}.get(f.tone, f.tone), font=body, fill=INK)
+        p, m = len(f.of(PLUS)), len(f.of(MINUS))
+        d.text((W - PAD - 24, y), f"{p} 個好的訊號、{m} 個要小心" if p or m else (f.error[:24] if f.error else "只供參考"), font=small, fill=SUB, anchor="ra")
         y += 46
-    x = PAD + 190
-    for kind in (PLUS, MINUS, NOTE):
-        d.rounded_rectangle((x, y + 4, x + 18, y + 22), 4, fill=COLOR[kind])
-        d.text((x + 26, y + 2), {PLUS: "支持的訊號", MINUS: "要留意的訊號", NOTE: "參考資訊"}[kind], font=small, fill=SUB)
-        x += 190
-    y = top + 34 + rows * 46 + 44 + 24
+    y = top + 30 + rows * 46 + 24
 
     # 各面向明細：兩欄
     col_w = (W - PAD * 2 - 24) // 2

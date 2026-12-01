@@ -197,6 +197,7 @@ def render_status(rep: QualityReport, bars, provider, inst: Instrument) -> None:
 
 
 def _learn(view: str) -> None:
+    st.session_state["learn_cat"] = "課程"
     st.session_state["learning_view"] = view
     nav.go("learn")
 

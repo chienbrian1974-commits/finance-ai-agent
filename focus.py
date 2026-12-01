@@ -4,10 +4,12 @@ from __future__ import annotations
 import streamlit as st
 
 from core.net import ProviderError
-from core.screener import HOLD, MAX_PICKS, STRATEGIES, Pick, ScreenResult, screen
+from core.screener import HOLD, STRATEGIES, Pick, ScreenResult, screen
 from design.components import card, disclaimer, empty_state, page_header
 from design.nav import open_stock
 from design.tokens import change_name, legend
+
+FIRST = 8        # 先顯示幾檔，其餘收在下面
 
 
 def _pick(p: Pick, key: str) -> None:
@@ -39,10 +41,14 @@ def _strategy(res: ScreenResult, key: str) -> None:
         return
     if n > res.pool * 0.4:
         st.warning(f"{res.pool} 檔中有 {n} 檔符合，多半是大盤整體的走勢造成，這次篩選的參考價值低。")
-    if n > MAX_PICKS:
-        st.caption(f"共 {n} 檔符合，列出成交金額最大的 {MAX_PICKS} 檔。")
-    for p in res.picks[key]:
+    rows = res.picks[key]
+    st.caption(f"共 {n} 檔符合，依成交金額由大到小排列。")
+    for p in rows[:FIRST]:
         _pick(p, key)
+    if len(rows) > FIRST:
+        with st.expander(f"顯示其餘 {len(rows) - FIRST} 檔"):
+            for p in rows[FIRST:]:
+                _pick(p, key)
 
 
 def render_focus() -> None:

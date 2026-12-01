@@ -21,7 +21,7 @@ from .normalize import to_number
 from .providers.sources import TwOfficialDailyProvider
 from .validation import expected_last_session, market_phase
 
-TW_POOL, MAX_PICKS, HOLD = 80, 8, 20
+TW_POOL, MAX_PICKS, HOLD = 80, 100, 20        # MAX_PICKS：名單上限（股票池最多 100 檔，等於全部列出）
 _official = TwOfficialDailyProvider()
 
 

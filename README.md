@@ -12,6 +12,8 @@
 ├── .gitignore
 ├── .mcp.json           # Claude Code 專案層級 MCP Server 設定（不含 Key 明文）
 ├── app.py              # Streamlit 網頁 App：側邊導覽與各頁面入口
+├── trader_course.py    # 操盤手訓練（內容在 training_content.py，計算在 core/training.py）
+├── glossary_ui.py      # 名詞解釋（資料在 glossary_data.py）
 ├── learn_ui.py         # 學習模式（七步驟）、測驗模式、綜合報告
 ├── infographic_ui.py   # 財報圖卡
 ├── chat_ui.py          # 問 AI 家教（需要密碼）
@@ -123,7 +125,8 @@ ua = get_key("SEC_USER_AGENT", required=True)   # 缺值會丟出 MissingKeyErro
 
 ### 學習、測驗與 AI 研究
 
-「投資學習中心」有課程、七步驟學習（每步有教學、真實數據、重點與小測驗，部分步驟有案例）與測驗；個股研究頁可以一鍵帶著目前的股票過去。
+「投資學習中心」分成**課程**（操盤手訓練、技術分析基礎、七步驟、測驗）與**名詞解釋**（85 個名詞的縮寫、英文全名與白話意思）。操盤手訓練依公開資料整理，含期望值模擬、部位計算、歷史盤勢重播與日誌。
+七步驟學習（每步有教學、真實數據、重點與小測驗，部分步驟有案例）與測驗；個股研究頁可以一鍵帶著目前的股票過去。
 「📋 綜合報告」分成已驗證事實、規則解讀、不確定，可下載 Markdown。「💬 問 AI」需要密碼，買賣與股價預測類問題不交給 AI，改用固定回覆。
 學習進度、測驗紀錄、對話目前只保留在這次瀏覽；雲端保存的設計草案在 `docs/DATABASE_PLAN.md`（尚未建立）。
 
