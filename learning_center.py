@@ -14,7 +14,8 @@ VIEWS = ("技術分析課程", "個股學習（七步驟）", "測驗")
 
 def render_learning_center(periods: dict[str, str]) -> None:
     page_header("投資學習中心", "從課程開始，或直接用一檔真實的股票學習與測驗。")
-    view = st.segmented_control("內容", VIEWS, default=VIEWS[0], key="learning_view", required=True, label_visibility="collapsed")
+    st.session_state.setdefault("learning_view", VIEWS[0])
+    view = st.segmented_control("內容", VIEWS, key="learning_view", required=True, label_visibility="collapsed")
     if view == VIEWS[0]:
         render_learning(periods)
         return

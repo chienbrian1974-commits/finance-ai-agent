@@ -60,7 +60,7 @@ def _ask(symbol: str, q: str) -> None:
 
 
 def render_chat(inst: Instrument) -> None:
-    st.subheader("💬 問 AI 家教")
+    st.subheader("問 AI 家教")
     if not ai_gate(f"chat_{inst.symbol}"):
         return
     backend = get_backend()

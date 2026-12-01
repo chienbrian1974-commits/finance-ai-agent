@@ -182,6 +182,7 @@ def compute(inst: Instrument, bars: Bars, rep: QualityReport) -> TechnicalReport
     # 1. K 線 -----------------------------------------------------------------
     fs = FactSheet(subj)
     o, h, l, c = last["Open"], last["High"], last["Low"], last["Close"]
+    U, D = ("綠", "紅") if inst.market == "US" else ("紅", "綠")      # 只影響文字：美股綠漲紅跌，台股紅漲綠跌
     body, rng = abs(c - o), max(h - l, 1e-9)
     upper, lower = h - max(o, c), min(o, c) - l
     if rng <= max(h, 1e-9) * 0.001:
@@ -193,27 +194,27 @@ def compute(inst: Instrument, bars: Bars, rep: QualityReport) -> TechnicalReport
     elif upper >= 2 * body and lower <= body:
         shape = "長上影線"
     elif body >= 0.7 * rng:
-        shape = "長紅K" if c > o else "長綠K（長黑K）"
+        shape = f"長{U}K" if c > o else f"長{D}K" + ("（長黑K）" if D == "綠" else "")
     else:
         shape = "一般K棒"
-    color = "紅K（收盤高於開盤）" if c > o else "綠K（收盤低於開盤）" if c < o else "平盤"
+    color = f"{U}K（收盤高於開盤）" if c > o else f"{D}K（收盤低於開盤）" if c < o else "平盤"
     for fid, lab, v in (("open", "開盤", o), ("high", "最高", h), ("low", "最低", l), ("close", "收盤", c)):
         F(fs, f"tech.candle.{fid}", f"最新一根{lab}價", v, ccy)
     F(fs, "tech.candle.shape", "最新一根 K 棒型態", shape)
     F(fs, "tech.candle.color", "最新一根 K 棒顏色", color)
     last5 = d.tail(5)
     reds = int((last5["Close"] > last5["Open"]).sum())
-    F(fs, "tech.candle.red5", "最近 5 根中的紅 K 數", reds, "根", 0)
+    F(fs, "tech.candle.red5", f"最近 5 根中的{U} K 數（收盤高於開盤）", reds, "根", 0)
     sections.append(Section(
         "candle", "K 線", "每根 K 棒記錄一天的開盤、最高、最低、收盤。實體代表開盤到收盤的距離，越長代表單方向力道越強；"
-        "上影線代表盤中衝高後被賣回，下影線代表盤中下跌後被買回。台股慣例紅漲綠跌。",
+        "上影線代表盤中衝高後被賣回，下影線代表盤中下跌後被買回。" + f"{'美股' if U == '綠' else '台股'}慣例{U}漲{D}跌。",
         [f"最新一根（{as_of:%m/%d}）是{color}，型態為「{shape}」。",
-         f"最近 5 根 K 棒中有 {reds} 根紅 K。"]
+         f"最近 5 根 K 棒中有 {reds} 根{U} K。"]
         + (["⚠️ 最新一根是盤中尚未收盤的 K 棒，型態還會改變。"] if kind == DataKind.DELAYED else []),
         ["單根 K 棒訊號較弱，要搭配位置（高檔或低檔）與成交量一起看。",
          "長影線出現在高檔與低檔的意義不同：高檔長上影線常被視為賣壓，低檔長下影線常被視為有承接。"],
-        fs, Quiz(f"{as_of:%m/%d} 這根 K 棒是紅 K 還是綠 K？", ["紅 K", "綠 K", "平盤"],
-                 "紅 K" if c > o else "綠 K" if c < o else "平盤", f"開盤 {o:,.2f}、收盤 {c:,.2f}：收盤高於開盤是紅 K。")))
+        fs, Quiz(f"{as_of:%m/%d} 這根 K 棒是紅 K 還是綠 K？（{'美股' if U == '綠' else '台股'}慣例）", ["紅 K", "綠 K", "平盤"],
+                 f"{U} K" if c > o else f"{D} K" if c < o else "平盤", f"開盤 {o:,.2f}、收盤 {c:,.2f}：收盤高於開盤是{U} K。")))
 
     # 2. 均線 -----------------------------------------------------------------
     fs = FactSheet(subj)

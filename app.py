@@ -7,16 +7,15 @@ from __future__ import annotations
 
 import warnings
 
-import feedparser
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
-from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 from core.indicators import enrich
 from core.net import cache as net_cache, log
 from design import nav, theme
+from news_sentiment import load_news, sentiment_label
 from ui import footer_master_note, load_prices, pick_instrument, render_status, validate
 
 warnings.filterwarnings("ignore")
@@ -35,24 +34,6 @@ theme.apply()
 
 
 # ---- 資料 ----------------------------------------------------------------
-@st.cache_data(ttl=600, show_spinner=False)
-def load_news(symbol: str, n: int = 8) -> list[dict]:
-    url = f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={symbol}&region=US&lang=en-US"
-    feed = feedparser.parse(url, agent="Mozilla/5.0 (market-dashboard)")
-    sia = SentimentIntensityAnalyzer()
-    rows = []
-    for e in feed.entries[:n]:
-        title = e.get("title", "")
-        score = sia.polarity_scores(title)["compound"] if title.isascii() else None
-        rows.append({
-            "標題": title,
-            "情緒": score,
-            "時間": e.get("published", ""),
-            "連結": e.get("link", ""),
-        })
-    return rows
-
-
 @st.cache_data(ttl=60, show_spinner=False)
 def load_btc() -> tuple[str, float] | None:
     import ccxt
@@ -64,16 +45,6 @@ def load_btc() -> tuple[str, float] | None:
         except Exception:  # noqa: BLE001
             continue
     return None
-
-
-def sentiment_label(score: float | None) -> str:
-    if score is None:
-        return "—（非英文）"
-    if score >= 0.05:
-        return f"▲ 正面 {score:+.2f}"
-    if score <= -0.05:
-        return f"▼ 負面 {score:+.2f}"
-    return f"● 中性 {score:+.2f}"
 
 
 # ---- 圖表 ----------------------------------------------------------------

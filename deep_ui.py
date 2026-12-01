@@ -50,7 +50,7 @@ def _style(fig: go.Figure, height: int) -> None:
 
 
 def render_fundamental(inst: Instrument) -> None:
-    st.subheader("📑 財報與評價")
+    st.subheader("財報與評價")
     rep = _load("fund", inst)
     if rep is None:
         return
@@ -86,7 +86,7 @@ def render_fundamental(inst: Instrument) -> None:
 
 
 def render_ownership(inst: Instrument) -> None:
-    st.subheader("🏦 法人與持股")
+    st.subheader("法人與持股")
     st.caption("台股看「三大法人每日買賣超」，美股看「機構每季持有量」，兩者定義不同，不能互相比較。")
     rep = _load("own", inst)
     if rep is None:
@@ -111,7 +111,7 @@ def _md(s: str) -> str:
     return re.sub(r"([\\`*_{}\[\]()<>#+!|$~:-])", r"\\\1", s)
 
 
-def _card(c: news_intel.NewsCard, general: bool) -> None:
+def _card(c: news_intel.NewsCard, general: bool, nested: bool = False) -> None:
     with st.container(border=True):
         st.link_button(_md(c.title), c.url, width="stretch")
         when = c.time.astimezone(TAIPEI).strftime("%Y-%m-%d %H:%M（台北時間）") if c.time else "時間不明"
@@ -121,13 +121,14 @@ def _card(c: news_intel.NewsCard, general: bool) -> None:
         if not general:
             st.caption(f"相關產業：{'、'.join(c.industries) or '標題與摘要沒有明確提到'}　｜　"
                        f"同時提到的公司：{'、'.join(_md(x) for x in c.stocks) or '沒有明確提到'}")
-        with st.expander("這類新聞可以怎麼想（一般性提示，不是對這則新聞的判斷）"):
+        title = "這類新聞可以怎麼想（一般性提示，不是對這則新聞的判斷）"
+        with (st.popover("怎麼想（一般性提示）") if nested else st.expander(title)):      # 展開區塊裡不再放展開區塊
             t = c.topic
             st.markdown(f"- 可能的正面影響：{t.up}\n- 可能的負面影響：{t.down}\n- 短期：{t.short}\n- 長期：{t.long}")
 
 
 def render_news(inst: Instrument) -> None:
-    st.subheader("📰 新聞")
+    st.subheader("新聞")
     try:
         with st.spinner("整理新聞中…"):
             cards = news_intel.stock_news(inst)
@@ -138,15 +139,20 @@ def render_news(inst: Instrument) -> None:
     direct, other = [c for c in cards if c.direct], [c for c in cards if not c.direct]
     if cards and not direct:
         st.caption("沒有標題直接提到這家公司的新聞，以下是來源列為相關的新聞。")
-    for c in (direct or other)[:8]:
+    shown = (direct or other)[:8]
+    for c in shown[:3]:
         _card(c, False)
+    if len(shown) > 3:
+        with st.expander(f"更多新聞（{len(shown) - 3}）"):      # 先顯示三則，其餘收起來，手機不會太長
+            for c in shown[3:]:
+                _card(c, False, nested=True)
     if direct and other:
         with st.expander(f"其他相關新聞（{len(other)}）"):
             for c in other:
                 st.link_button(_md(c.title), c.url)
-    st.markdown("#### 總體經濟官方公告")
     macro, bad = news_intel.macro_news()
-    for c in macro[:6]:
-        _card(c, True)
+    with st.expander(f"總體經濟官方公告（{len(macro[:6])}）"):
+        for c in macro[:6]:
+            _card(c, True, nested=True)
     st.caption("無法取得：" + "；".join(bad) if bad else "")
     st.caption("標題與摘要都來自原始來源，已濾除論壇貼文並合併重複標題。分類與相關公司依關鍵字判斷，可能有誤。")

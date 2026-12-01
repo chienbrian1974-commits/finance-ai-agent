@@ -25,7 +25,7 @@ def _outlook(inst: Instrument) -> infographic.Outlook | None:
 
 
 def render_infographic(inst: Instrument) -> None:
-    st.subheader("🖼️ 財報圖卡")
+    st.subheader("財報圖卡")
     st.caption("用最新一期財報自動畫成一張圖，可以下載分享。數字都來自財報資料，長條長度依數字計算；插圖為程式繪製的示意圖。")
     if inst.asset_type != "stock":
         st.info(f"{inst.asset_label}沒有公司財報，不能產生財報圖卡。")

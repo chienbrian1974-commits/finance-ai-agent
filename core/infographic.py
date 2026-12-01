@@ -320,7 +320,7 @@ def _growth(p: Pen, c: Card, x0, y0, x1, y1) -> None:
     ps = [x for x in (c.prev, c.now) if x is not None and x.revenue is not None]
     g = c.growth
     if g is not None:
-        col = RED if g >= 0 else GREEN          # 台股慣例：紅＝增加
+        col = RED if (g >= 0) == c.tw else GREEN          # 台股紅＝增加，美股綠＝增加
         p.box(x0 + 150, y0 + 66, x1 - 110, y0 + 106, 10, col)
         p.text((x0 + 150 + x1 - 110) / 2, y0 + 86, f"年{'增 +' if g >= 0 else '減 '}{abs(g):.1f}%", 25, WHITE, True, "mm")
     else:

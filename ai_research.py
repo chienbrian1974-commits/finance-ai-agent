@@ -18,7 +18,8 @@ def render_ai_research() -> None:
     inst = choose("ai")
     if inst is None:
         return
-    view = st.segmented_control("內容", VIEWS, default=VIEWS[0], key="ai_view", required=True, label_visibility="collapsed")
+    st.session_state.setdefault("ai_view", VIEWS[0])
+    view = st.segmented_control("內容", VIEWS, key="ai_view", required=True, label_visibility="collapsed")
     if view == VIEWS[0]:
         args = price_args(inst)
         if args is None:

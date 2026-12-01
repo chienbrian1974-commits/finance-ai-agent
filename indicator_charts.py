@@ -5,23 +5,25 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-UP, DOWN, C1, C2, C3, GREY = "#e34948", "#0ca30c", "#2a78d6", "#eb6834", "#1baf7a", "#8a8984"
+from design.tokens import BLUE as C1, NEUTRAL as GREY, ORANGE as C2, TEAL as C3, up_down
 
 
 def _line(d, col, name, color, dash=None):
     return go.Scatter(x=d.index, y=d[col], name=name, line=dict(color=color, width=2, dash=dash))
 
 
-def _candles(d):
+def _candles(d, UP, DOWN):
     return go.Candlestick(x=d.index, open=d["Open"], high=d["High"], low=d["Low"], close=d["Close"], name="K 線",
                           increasing=dict(line=dict(color=UP, width=1), fillcolor=UP), decreasing=dict(line=dict(color=DOWN, width=1), fillcolor=DOWN))
 
 
-def indicator_chart(daily: pd.DataFrame, key: str, facts=None, tw: bool = True) -> go.Figure:
+def indicator_chart(daily: pd.DataFrame, key: str, facts=None, market: str = "TW") -> go.Figure:
+    UP, DOWN = up_down(market)
+    tw = market == "TW"
     d = daily.tail(30 if key == "candle" else 120)
     two = key in ("macd", "rsi", "kd", "volume")
     fig = make_subplots(rows=2 if two else 1, cols=1, shared_xaxes=True, vertical_spacing=0.06, row_heights=[0.6, 0.4] if two else None)
-    fig.add_trace(_candles(d), row=1, col=1)
+    fig.add_trace(_candles(d, UP, DOWN), row=1, col=1)
     if key == "ma":
         for col, n, c in (("SMA5", "5 日", C3), ("SMA20", "20 日（月線）", C1), ("SMA60", "60 日（季線）", C2)):
             fig.add_trace(_line(d, col, n, c), row=1, col=1)

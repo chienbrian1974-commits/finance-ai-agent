@@ -107,7 +107,7 @@ def _content(inst: Instrument, b: bundle.Bundle, step: int, overview_args: tuple
             return
         for key in ("candle", "volume"):
             s = next(s for s in b.tech.sections if s.key == key)
-            st.plotly_chart(indicator_chart(b.tech.daily, key, b.tech.facts, tw), width="stretch", theme="streamlit", key=f"learn_{key}_{inst.symbol}")
+            st.plotly_chart(indicator_chart(b.tech.daily, key, b.tech.facts, inst.market), width="stretch", theme="streamlit", key=f"learn_{key}_{inst.symbol}")
             render_section(b.tech, s)
         _case(cases.volume_case(b.tech.daily))
     elif step == 3:
@@ -162,7 +162,7 @@ def _new_round(symbol: str) -> None:
 
 
 def render_quiz(inst: Instrument) -> None:
-    st.subheader("🧠 測驗")
+    st.subheader("測驗")
     st.caption("資料題的答案由這檔股票的已驗證資料決定，觀念題測理解。每題只記第一次作答。")
     with st.spinner("準備題目中…（第一次約需 10～30 秒）"):
         items = quiz.build(bundle.load(inst))
@@ -193,7 +193,7 @@ def render_quiz(inst: Instrument) -> None:
 
 # ---- 綜合報告 ------------------------------------------------------------------
 def render_report(inst: Instrument) -> None:
-    st.subheader("📋 綜合研究報告")
+    st.subheader("綜合研究報告")
     try:
         with st.spinner("整理報告中…"):
             b = bundle.load(inst)

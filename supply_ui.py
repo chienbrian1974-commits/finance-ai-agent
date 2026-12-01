@@ -171,7 +171,7 @@ def _chain(key: str, here: str) -> None:
 
 
 def render_supply_chain() -> None:
-    st.header("🔗 供應鏈")
+    st.header("供應鏈")
     st.caption("選一家公司，看它的上游供應商到下游客戶，以及各公司的股價漲跌。每一條關係都有出處，不是 AI 推測。")
     cs = sc.companies()
     options = [k for k in POPULAR] + sorted((k for k in cs if k not in POPULAR and not k.startswith("X:")), key=lambda k: cs[k].label)
@@ -190,7 +190,7 @@ def render_supply_chain() -> None:
 
 
 def render_supply_facet(inst: Instrument) -> None:
-    st.subheader("🔗 供應鏈")
+    st.subheader("供應鏈")
     key = sc.resolve(inst.symbol)
     if key is None:
         st.info(f"目前沒有收錄 {inst.label} 有出處的供應鏈關係。沒有收錄不代表沒有，只是還沒找到可查證的來源。")

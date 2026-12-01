@@ -116,7 +116,7 @@ def render_section(rep, section) -> None:
 
 
 def render_technical_tutor(inst: Instrument) -> None:
-    st.subheader("📚 技術分析教學")
+    st.subheader("技術分析教學")
     try:
         with st.spinner("計算技術指標中…"):
             rep = _report(inst)
@@ -132,7 +132,7 @@ def render_technical_tutor(inst: Instrument) -> None:
     section = rep.sections[titles.index(pick)]
 
     if rep.daily is not None:
-        st.plotly_chart(indicator_chart(rep.daily, section.key, rep.facts, inst.market == "TW"), width="stretch", theme="streamlit",
+        st.plotly_chart(indicator_chart(rep.daily, section.key, rep.facts, inst.market), width="stretch", theme="streamlit",
                         key=f"ind_{inst.symbol}_{section.key}")
     render_section(rep, section)
 

@@ -156,3 +156,11 @@ def test_supplier_roles_are_separate_facts(monkeypatch):
     monkeypatch.setattr(company, "_us", lambda *a: None)
     fs = company.analyze(load_master()["US"]["TSLA"]).facts
     assert fs.get("co.up.JP:6752").value == "電池芯" and "未說明" in fs.get("co.up.TW:2382").value
+
+
+def test_candle_words_follow_market_color_convention():
+    for inst, up, down in ((TSMC, "紅", "綠"), (AAPL, "綠", "紅")):
+        s = next(x for x in make(inst).tech.sections if x.key == "candle")
+        o, c = (s.facts.get(f"tech.candle.{k}").value for k in ("open", "close"))
+        assert s.facts.get("tech.candle.color").value.startswith(up if c > o else down)
+        assert s.quiz.answer.startswith(up if c > o else down) and f"{up}漲{down}跌" in s.principle

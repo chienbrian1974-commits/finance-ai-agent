@@ -1,38 +1,35 @@
 """個股研究分頁：跨市場搜尋 → 個股研究頁。資料全部透過 core.providers（Provider 層）取得。
 
-這一頁是第一個改用 Provider 層的頁面；「儀表板」與「教學」分頁暫時維持原本的資料流程。
+版面：股價摘要 → 圖表 → 分頁（一次只載入一個）。
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from zoneinfo import ZoneInfo
 
 import pandas as pd
-import plotly.graph_objects as go
 import streamlit as st
-from plotly.subplots import make_subplots
 
-from core.indicators import enrich
 from core.instruments import Instrument, load_master
 from core.net import ProviderError, log
 from core.providers.base import DataKind, Quote
 from core.providers.registry import price_provider
 from core.quality import QualityReport, check
 from core.search import search
-from deep_ui import render_fundamental, render_news, render_ownership
-from chat_ui import render_chat
-from infographic_ui import render_infographic
-from learn_ui import render_learn, render_quiz, render_report
+from core.validation import market_phase
+from design import nav
+from design.components import card, disclaimer, empty_state, error_state, page_header, quote_hero, stat_grid
+from design.tokens import change_color, legend
 from overview_ui import render_overview_card
+from price_chart import OVERLAYS, PANELS, RANGES, prepare, window
+from price_chart import build as build_chart
+from stock_tabs import render_ai_report, render_flows, render_fundamentals, render_news_sentiment, render_technical
 from supply_ui import render_supply_facet
-from tutor_ui import render_technical_tutor
 
-UP, DOWN, S1, S2 = "#e34948", "#0ca30c", "#2a78d6", "#eb6834"
+HISTORY_DAYS = 900        # 圖表最長 2 年，多抓一些才能算出期初的均線
 TAIPEI = ZoneInfo("Asia/Taipei")
-KIND_BADGE = {DataKind.REALTIME: "🟢 即時", DataKind.DELAYED: "🟡 延遲", DataKind.HISTORICAL: "⚪ 歷史",
-              DataKind.UNAVAILABLE: "⛔ 無法取得"}
-RANGES = {"3 個月": 92, "6 個月": 183, "1 年": 366, "2 年": 731}
-MODES = {"🔬 研究": "直接看所有資料", "📖 學習": "七個步驟從頭學", "🧠 測驗": "考考自己"}
+KIND_BADGE = {DataKind.REALTIME: "即時", DataKind.DELAYED: "延遲", DataKind.HISTORICAL: "歷史", DataKind.UNAVAILABLE: "無法取得"}
 MARKET_FILTER = {"全部": None, "台股": "TW", "美股": "US"}
 
 
@@ -94,25 +91,37 @@ def _clear() -> None:
     st.query_params.pop("symbol", None)
 
 
+POPULAR = ("TW:2330", "TW:2317", "TW:2454", "US:TSLA", "US:NVDA", "US:AAPL")
+
+
 def render_search() -> None:
-    c1, c2 = st.columns([3, 1])
-    q = c1.text_input("搜尋股票代號或公司名稱", key="research_query", placeholder="例如：2330、台積電、00631L、AAPL、apple、BRK.B")
-    mk = c2.radio("市場", list(MARKET_FILTER), horizontal=True, key="research_market")
+    page_header("個股研究", "搜尋台股或美股，查看股價、技術、財報、籌碼、新聞與研究報告。")
+    with card("search"):
+        c1, c2 = st.columns([3, 1.2], vertical_alignment="bottom")
+        q = c1.text_input("股票代號或公司名稱", key="research_query", placeholder="例如：2330、台積電、00631L、AAPL、apple、BRK.B")
+        mk = c2.segmented_control("市場", list(MARKET_FILTER), default="全部", required=True, key="research_market")
+        st.caption("代號來自證交所、櫃買中心與 Nasdaq Trader 的官方清單。")
     if not q.strip():
-        st.caption("輸入代號或名稱開始搜尋。資料來自證交所、櫃買中心與 Nasdaq Trader 的官方代號清單。")
+        st.markdown("**常看的股票**")
+        master = load_master()
+        row = st.container(horizontal=True)
+        for s in POPULAR:
+            m, code = s.split(":")
+            i = master[m].get(code)
+            if i:
+                row.button(f"{i.code} {i.company_name if m == 'TW' else i.company_name.split(',')[0].split(' ')[0]}", key=f"pop_{s}", on_click=_select, args=(s,))
         return
     results = search(q, MARKET_FILTER[mk], limit=20)
     if not results:
-        st.warning(f"官方代號清單裡找不到「{q.strip()}」。請確認代號，或改用公司名稱搜尋。")
+        empty_state(f"找不到「{q.strip()}」", "官方代號清單裡沒有符合的股票，請確認代號，或改用公司名稱搜尋。")
         return
-    st.caption(f"找到 {len(results)} 筆{'（只顯示前 20 筆）' if len(results) == 20 else ''}，點選進入個股研究頁：")
-    for r in results:
-        i = r.instrument
-        cols = st.columns([1.1, 3, 2.4, 1])
-        cols[0].markdown(f"**{i.code}**")
-        cols[1].write(i.company_name)
-        cols[2].caption(f"{'台股' if i.market == 'TW' else '美股'}・{i.exchange_label}・{i.asset_label}")
-        cols[3].button("研究 →", key=f"go_{i.symbol}", on_click=_select, args=(i.symbol,), width="stretch")
+    st.caption(f"找到 {len(results)} 筆{'（只顯示前 20 筆）' if len(results) == 20 else ''}")
+    with card("results"):
+        for r in results:
+            i = r.instrument
+            a, b = st.columns([4, 1.2], vertical_alignment="center")
+            a.markdown(f"**{i.code}**　{i.company_name}　:gray[{'台股' if i.market == 'TW' else '美股'}・{i.exchange_label}・{i.asset_label}]")
+            b.button("研究", key=f"go_{i.symbol}", on_click=_select, args=(i.symbol,), width="stretch")
 
 
 # ---- 研究頁 ------------------------------------------------------------------
@@ -125,142 +134,121 @@ def quote_from(frame: pd.DataFrame, inst: Instrument, source: str) -> Quote:
                  None if pd.isna(last["turnover"]) else float(last["turnover"]))
 
 
-def render_quote(q: Quote, adj_change: float | None, rep: QualityReport) -> None:
+def render_hero(q: Quote, change: float | None, amount: float | None) -> None:
     inst = q.instrument
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric(f"{'最新價' if q.kind == DataKind.DELAYED else '收盤價'}（{inst.currency}）", f"{q.price:,.2f}",
-              f"{adj_change:+.2f}%" if adj_change is not None else None, delta_color="inverse")
-    c1.caption(KIND_BADGE[q.kind] + ("：盤中、尚未收盤" if q.kind == DataKind.DELAYED else "：已收盤資料"))
-    # 標題數字用短格式（窄螢幕不會被截斷），完整數字放在下方說明
-    c2.metric("成交量", compact(q.volume, "張" if inst.market == "TW" else "股", 1000 if inst.market == "TW" else 1))
-    c2.caption(fmt_volume(q.volume, inst))
-    c3.metric("成交金額", compact(q.turnover, "元" if inst.currency == "TWD" else "USD"))
-    c3.caption("來源未提供，不估算" if q.turnover is None else fmt_money(q.turnover, inst))
-    c4.metric("資料日期", f"{q.session_date:%m/%d}")
-    c4.caption(f"{q.session_date:%Y-%m-%d}（交易所當地日期）")
-    st.caption(f"資料時間：{fmt_time(q.as_of_utc, inst)}　｜　來源：{q.source}　｜　"
-               "漲跌幅以還原價計算（已扣除除權息）")
+    phase = market_phase(inst)
+    kind, tone = {DataKind.REALTIME: ("即時", "ok"), DataKind.DELAYED: ("盤中延遲報價", "warn"), DataKind.HISTORICAL: ("收盤資料", "info")}.get(
+        q.kind, ("無法取得", "warn"))
+    quote_hero(code=inst.code, name=inst.company_name, price=f"{q.price:,.2f}", currency=inst.currency,
+               meta=f"{'台股' if inst.market == 'TW' else '美股'}・{inst.exchange_label}・{inst.asset_label}",
+               change_text="漲跌無法取得" if change is None else f"{amount:+,.2f}（{change:+.2f}%）", color=change_color(inst.market, change),
+               pills=[(f"市場：{phase}", "ok" if phase == "盤中" else "neutral"), (kind, tone), (legend(inst.market), "neutral")],
+               footer=f"資料時間 {fmt_time(q.as_of_utc, inst)}・來源 {q.source}・漲跌以還原價計算（已扣除除權息）")
+    tw = inst.market == "TW"
+    stat_grid([("資料日期", f"{q.session_date:%Y-%m-%d}", "交易所當地日期"),
+               ("成交量", compact(q.volume, "張" if tw else "股", 1000 if tw else 1), fmt_volume(q.volume, inst)),
+               ("成交金額", compact(q.turnover, "元" if tw else "USD"), "來源未提供，不估算" if q.turnover is None else fmt_money(q.turnover, inst)),
+               ("交易時段", f"{inst.info.open_time:%H:%M}–{inst.info.close_time:%H:%M}", inst.timezone)])
 
 
-def render_chart(bars_frame: pd.DataFrame, title: str, tw: bool) -> None:
-    df = enrich(bars_frame.rename(columns={"open": "Open", "high": "High", "low": "Low", "close": "Close", "volume": "Volume"}))
-    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.05, row_heights=[0.72, 0.28],
-                        subplot_titles=(title, "成交量（張）" if tw else "成交量（股）"))
-    fig.add_trace(go.Candlestick(x=df.index, open=df["Open"], high=df["High"], low=df["Low"], close=df["Close"], name="K 線",
-                                 increasing=dict(line=dict(color=UP, width=1), fillcolor=UP),
-                                 decreasing=dict(line=dict(color=DOWN, width=1), fillcolor=DOWN)), row=1, col=1)
-    fig.add_trace(go.Scatter(x=df.index, y=df["SMA20"], name="20 日均線", line=dict(color=S1, width=2)), row=1, col=1)
-    fig.add_trace(go.Scatter(x=df.index, y=df["SMA60"], name="60 日均線", line=dict(color=S2, width=2)), row=1, col=1)
-    vol = df["Volume"] / (1000 if tw else 1)
-    fig.add_trace(go.Bar(x=df.index, y=vol, name="成交量", showlegend=False,
-                         marker_color=[UP if c >= o else DOWN for c, o in zip(df["Close"], df["Open"])]), row=2, col=1)
-    fig.update_layout(height=620, hovermode="x unified", margin=dict(l=10, r=10, t=40, b=10), bargap=0.15,
-                      xaxis_rangeslider_visible=False,
-                      legend=dict(orientation="h", yanchor="bottom", y=1.03, xanchor="left", x=0))
-    fig.update_xaxes(rangebreaks=[dict(bounds=["sat", "mon"])])
-    st.plotly_chart(fig, width="stretch", theme="streamlit")
+def render_price_chart(inst: Instrument, data: pd.DataFrame, basis: str) -> None:
+    with card("chart"):
+        a, b = st.columns([3, 1], vertical_alignment="center")
+        span = a.segmented_control("期間", list(RANGES), default="6M", key="research_span", required=True, label_visibility="collapsed")
+        with b.popover("圖表設定", icon=":material/tune:", width="stretch"):
+            kind = st.segmented_control("圖形", ["K 線", "走勢線"], default="K 線", key="research_kind", required=True)
+            overlays = st.pills("疊加", OVERLAYS, default=["SMA20", "SMA50"], selection_mode="multi", key="research_overlays")
+            panels = st.pills("下方指標", PANELS, default=["成交量"], selection_mode="multi", key="research_panels")
+            st.toggle("還原權值（除權息調整）", value=True, key="research_adj", help="開啟：用還原價畫圖，除息缺口不會被誤判成下跌。關閉：交易所實際成交價。")
+        st.plotly_chart(build_chart(window(data, span), inst.market, kind, list(overlays), list(panels)), width="stretch", theme="streamlit",
+                        key=f"price_{inst.symbol}", config={"displayModeBar": False})
+        st.caption(f"日線・{basis}・{legend(inst.market)}。目前只有日線資料，沒有 1D 分時圖。")
 
 
-def render_stock(inst: Instrument) -> None:
-    st.button("← 回到搜尋", on_click=_clear)
-    st.header(f"{inst.code} {inst.company_name}")
-    st.caption(f"{'台股' if inst.market == 'TW' else '美股'}・{inst.exchange_label}・{inst.asset_label}・"
-               f"幣別 {inst.currency}・交易所時區 {inst.timezone}・交易時段 "
-               f"{inst.info.open_time:%H:%M}–{inst.info.close_time:%H:%M}（當地時間）")
-
-    mode = st.radio("模式", list(MODES), horizontal=True, key="research_mode", format_func=lambda m: f"{m}：{MODES[m]}")
-    if mode == "🧠 測驗":
-        render_quiz(inst)
-        st.divider()
-        render_chat(inst)
-        st.caption("本頁資料僅供學習與研究，不構成投資建議。")
-        return
-
-    c1, c2 = st.columns([1, 1])
-    span = c1.radio("期間", list(RANGES), index=1, horizontal=True, key="research_span")
-    adjusted = c2.toggle("還原權值（除權息調整）", value=True, key="research_adj",
-                         help="開啟：用還原價畫圖，除息缺口不會被誤判成下跌。關閉：交易所實際成交價。")
-    provider = price_provider(inst)
-    try:
-        with st.spinner("抓取資料中…"):
-            bars = provider.get_daily(inst, date.today() - timedelta(days=RANGES[span]))
-    except ProviderError as e:
-        log.warning("行情取得失敗 %s：%s", inst.symbol, e)
-        st.error(f"⛔ 無法取得 {inst.label} 的行情資料：{e.reason}。不會用其他數字代替，請稍後再試。")
-        return
-    bars, rep = check(bars)
-    if bars.empty:
-        for level, text in rep.messages:
-            getattr(st, level)(text)
-        return
-
-    base = bars.adjusted if (adjusted and bars.adjusted is not None) else bars.frame
-    adj_close = (bars.adjusted if bars.adjusted is not None else bars.frame)["close"]
-    change = (adj_close.iloc[-1] / adj_close.iloc[-2] - 1) * 100 if len(adj_close) > 1 else None
-    render_quote(quote_from(bars.frame, inst, bars.source), change, rep)
-
+def render_status(rep: QualityReport, bars, provider, inst: Instrument) -> None:
+    """警告直接顯示；一般說明與交叉比對收進「資料狀態」。"""
+    notes = []
     for level, text in rep.messages:
-        getattr(st, level)(text)
+        if level in ("warning", "error"):
+            getattr(st, level)(text)
+        else:
+            notes.append(text)
     try:
         cc = provider.cross_check(inst, bars)
-        if cc.ok is True:
-            st.success(f"✅ 交叉比對：{cc.session_date:%Y-%m-%d} 收盤價 {cc.ours:,.2f}，與 {cc.other_source}（{cc.theirs:,.2f}）一致。")
-        elif cc.ok is False:
-            st.warning(f"⚠️ 交叉比對：{cc.session_date:%Y-%m-%d} 收盤價與 {cc.other_source} 差異 {cc.diff_pct:.2f}%"
+        if cc.ok is False:
+            st.warning(f"交叉比對：{cc.session_date:%Y-%m-%d} 收盤價與 {cc.other_source} 差異 {cc.diff_pct:.2f}%"
                        f"（本頁 {cc.ours:,.2f}／對方 {cc.theirs:,.2f}），請自行查證。")
+        elif cc.ok is True:
+            notes.append(f"交叉比對：{cc.session_date:%Y-%m-%d} 收盤價 {cc.ours:,.2f}，與 {cc.other_source}（{cc.theirs:,.2f}）一致。")
         else:
-            st.caption(f"交叉比對：{cc.other_source} 目前沒有可比對的同日資料。")
+            notes.append(f"交叉比對：{cc.other_source} 目前沒有可比對的同日資料。")
     except ProviderError as e:
-        st.caption(f"交叉比對：第二來源暫時無法取得（{e.reason}）。")
-
-    q = quote_from(bars.frame, inst, bars.source)
-    overview_args = (f"{q.price:,.2f} {inst.currency}", change, f"{q.session_date:%Y-%m-%d} {'盤中延遲' if q.kind == DataKind.DELAYED else '收盤'}")
-    if mode == "📖 學習":
-        render_learn(inst, overview_args)
-        st.divider()
-        render_chat(inst)
-        st.caption("本頁資料僅供學習與研究，不構成投資建議。")
-        return
-
-    # 總覽放在圖表上方；先佔位、最後才填，抓資料時不會擋住下面的圖表
-    overview_slot = st.container()
-    st.divider()
-    basis = "還原價" if base is bars.adjusted else "原始價"
-    if adjusted and bars.adjusted is None:
-        st.caption("無法取得還原係數，圖表改用原始價。")
-    render_chart(base, f"{inst.code} 價格（{basis}）", inst.market == "TW")
-    with st.expander("資料來源說明"):
-        for n in bars.notes:
+        notes.append(f"交叉比對：第二來源暫時無法取得（{e.reason}）。")
+    with st.expander("資料狀態、來源與近 20 日數字", icon=":material/verified:"):
+        for n in notes + list(bars.notes):
             st.markdown(f"- {n}")
-        st.markdown(f"- 抓取時間：{fmt_time(bars.fetched_at, inst)}")
-        st.markdown("- 時效類別：⚪ 歷史＝已收盤；🟡 延遲＝盤中尚未收盤（免費來源都不是即時報價）；⛔ 無法取得")
-
-    with st.expander("日 K 資料表（最近 20 個交易日，原始價）"):
-        t = bars.frame.tail(20).iloc[::-1].copy()
-        table = pd.DataFrame({
+        st.markdown(f"- 抓取時間：{fmt_time(bars.fetched_at, inst)}\n- 時效類別：收盤資料＝已收盤；盤中延遲報價＝尚未收盤（免費來源都不是即時報價）")
+        t = bars.frame.tail(20).iloc[::-1]
+        st.dataframe(pd.DataFrame({
             "開": t["open"], "高": t["high"], "低": t["low"], "收": t["close"],
             "成交量": [fmt_volume(v, inst) for v in t["volume"]],
             "成交金額": [fmt_money(v, inst).split("（")[0] for v in t["turnover"]],
             "時效": [KIND_BADGE[DataKind(k)] for k in t["kind"]],
             "資料時間": [fmt_time(ts, inst) for ts in t["ts_utc"]],
-        }, index=[f"{d:%Y-%m-%d}" for d in t.index])
-        st.dataframe(table, width="stretch")
+        }, index=[f"{d:%Y-%m-%d}" for d in t.index]), width="stretch")
 
-    st.divider()
-    facets = {"📚 技術面": render_technical_tutor, "📑 財報與評價": render_fundamental, "🏦 法人與持股": render_ownership, "📰 新聞": render_news,
-              "🔗 供應鏈": render_supply_facet, "🖼️ 財報圖卡": render_infographic,
-              "📋 綜合報告": render_report, "💬 問 AI": render_chat}
-    for tab, render in zip(st.tabs(list(facets), key=f"facet_{inst.symbol}", on_change="rerun"), facets.values()):
-        if tab.open:      # 只載入打開的面向
+
+def _learn(view: str) -> None:
+    st.session_state["learning_view"] = view
+    nav.go("learn")
+
+
+def render_stock(inst: Instrument) -> None:
+    row = st.container(horizontal=True)
+    row.button("換一檔", on_click=_clear, icon=":material/search:")
+    row.button("用這檔學習", on_click=_learn, args=("個股學習（七步驟）",), icon=":material/school:")
+    row.button("測驗", on_click=_learn, args=("測驗",), icon=":material/quiz:")
+    provider = price_provider(inst)
+    try:
+        with st.spinner("抓取行情中…"):
+            bars = provider.get_daily(inst, date.today() - timedelta(days=HISTORY_DAYS))
+    except ProviderError as e:
+        log.warning("行情取得失敗 %s：%s", inst.symbol, e)
+        page_header(inst.label)
+        error_state("行情", e.reason)
+        return
+    bars, _ = check(bars)
+    if bars.empty:
+        page_header(inst.label)
+        error_state("行情", f"{bars.source} 沒有回傳資料")
+        return
+
+    adj_close = (bars.adjusted if bars.adjusted is not None else bars.frame)["close"]
+    change = (adj_close.iloc[-1] / adj_close.iloc[-2] - 1) * 100 if len(adj_close) > 1 else None
+    amount = float(adj_close.iloc[-1] - adj_close.iloc[-2]) if len(adj_close) > 1 else None
+    q = quote_from(bars.frame, inst, bars.source)
+    render_hero(q, change, amount)
+
+    use_adj = st.session_state.get("research_adj", True) and bars.adjusted is not None
+    data = prepare(bars.adjusted if use_adj else bars.frame)
+    render_price_chart(inst, data, "還原價" if use_adj else "原始價" + ("（無法取得還原係數）" if bars.adjusted is None else ""))
+    # 品質訊息只針對最近半年（圖表為了算均線會抓更長的歷史）
+    cut = bars.frame.index[-1] - pd.Timedelta(days=183)
+    recent = replace(bars, frame=bars.frame[bars.frame.index >= cut], adjusted=None if bars.adjusted is None else bars.adjusted[bars.adjusted.index >= cut])
+    render_status(check(recent)[1], recent, provider, inst)
+
+    overview_args = (f"{q.price:,.2f} {inst.currency}", change, f"{q.session_date:%Y-%m-%d} {'盤中延遲' if q.kind == DataKind.DELAYED else '收盤'}")
+    tabs = {"總覽": lambda: render_overview_card(inst, *overview_args), "技術": lambda: render_technical(inst, data),
+            "基本面": lambda: render_fundamentals(inst), "籌碼": lambda: render_flows(inst), "新聞": lambda: render_news_sentiment(inst),
+            "AI 研究報告": lambda: render_ai_report(inst), "供應鏈": lambda: render_supply_facet(inst)}
+    for tab, render in zip(st.tabs(list(tabs), key=f"facet_{inst.symbol}", on_change="rerun"), tabs.values()):
+        if tab.open:      # 只載入打開的分頁
             with tab:
-                render(inst)
-    with overview_slot:
-        render_overview_card(inst, *overview_args)
-    st.caption("本頁資料僅供學習與研究，不構成投資建議。")
+                render()
+    disclaimer()
 
 
 def render_research() -> None:
-    st.header("🔎 個股研究")
     # 支援網址參數 ?symbol=TW:2330，可直接分享某一檔的研究頁
     sym = st.query_params.get("symbol")
     if sym and st.session_state.get("research_symbol") != sym:

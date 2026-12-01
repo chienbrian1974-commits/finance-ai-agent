@@ -68,7 +68,8 @@ def render_png(ov: Overview, price: str = "", change: float | None = None, price
     if price:
         d.text((PAD, y), price, font=h2, fill=INK)
         if change is not None:
-            c = "#e34948" if change > 0 else "#0ca30c" if change < 0 else SUB
+            up, down = ("#0b8f4d", "#d9363e") if i.market == "US" else ("#d9363e", "#0b8f4d")     # 美股綠漲紅跌，台股紅漲綠跌
+            c = up if change > 0 else down if change < 0 else SUB
             d.text((PAD + h2.getlength(price) + 24, y), f"{change:+.2f}%", font=h2, fill=c)
         y += 42
     d.text((PAD, y), f"個股綜合體檢圖　{price_note}　製作：{ov.made_at.astimezone(ZoneInfo('Asia/Taipei')):%Y-%m-%d %H:%M} 台北時間", font=small, fill=SUB)
