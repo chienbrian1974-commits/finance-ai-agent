@@ -36,12 +36,12 @@ def render_infographic(inst: Instrument) -> None:
             card = infographic.build(b)
             png = infographic.render(card, _outlook(inst))
     except ProviderError as e:
-        st.info(f"⛔ 無法產生圖卡：{e.reason}")
+        st.info(f"無法產生圖卡：{e.reason}")
         return
     except (FontMissing, OSError) as e:
         log.warning("圖卡繪製失敗 %s：%s", inst.symbol, e)
-        st.info(f"⛔ 圖卡繪製失敗：{e}")
+        st.info(f"圖卡繪製失敗：{e}")
         return
     st.image(png, width="stretch")
-    st.download_button("⬇️ 下載財報圖卡（PNG）", png, f"{inst.code}_{card.now.label.replace(' ', '')}_財報圖卡.png", "image/png", type="primary",
+    st.download_button("下載財報圖卡（PNG）", png, f"{inst.code}_{card.now.label.replace(' ', '')}_財報圖卡.png", "image/png", type="primary",
                        key=f"ig_dl_{inst.symbol}")

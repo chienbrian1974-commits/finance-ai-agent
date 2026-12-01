@@ -13,16 +13,21 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 from core.indicators import enrich
+from design.tokens import BLUE, NEUTRAL, ORANGE, TEAL, VIOLET, up_down
 from ui import footer_master_note, load_prices, pick_instrument, render_status, validate
 
-# 配色與 app.py 一致（台股慣例：紅漲綠跌）
-UP = "#e34948"
-DOWN = "#0ca30c"
-S1 = "#2a78d6"   # 藍
-S2 = "#eb6834"   # 橘
-S3 = "#1baf7a"   # 青綠（支撐、波段低點）
-S4 = "#6250d6"   # 紫（壓力、波段高點）
-GUIDE = "#8a8984"
+S1, S2, S3, S4, GUIDE = BLUE, ORANGE, TEAL, VIOLET, NEUTRAL
+
+
+def colors_of(df: pd.DataFrame) -> tuple[str, str]:
+    """(上漲色, 下跌色)，依股票所在市場。"""
+    return up_down(df.attrs.get("market", "TW"))
+
+
+def words_of(df: pd.DataFrame) -> tuple[str, str]:
+    """(上漲 K 棒叫什麼, 下跌 K 棒叫什麼)。"""
+    return ("綠", "紅") if df.attrs.get("market") == "US" else ("紅", "綠")
+
 
 # 圖表右上角工具列加上繪圖工具，讓使用者自己畫線
 DRAW_CONFIG = {
@@ -89,10 +94,11 @@ def crosses(fast: pd.Series, slow: pd.Series) -> pd.DataFrame:
     return pd.DataFrame({"type": (pts > 0).map({True: 1, False: -1}), "price": slow.reindex(pts.index)})
 
 
-def classify_candle(o: float, h: float, l: float, c: float) -> tuple[str, str]:
+def classify_candle(o: float, h: float, l: float, c: float, words: tuple[str, str] = ("紅", "綠")) -> tuple[str, str]:
+    u, d = words
     body, rng = abs(c - o), max(h - l, 1e-9)
     upper, lower = h - max(o, c), min(o, c) - l
-    color = "紅 K（收盤 > 開盤）" if c > o else "綠 K（收盤 < 開盤）" if c < o else "平盤（收盤 = 開盤）"
+    color = f"{u} K（收盤 > 開盤）" if c > o else f"{d} K（收盤 < 開盤）" if c < o else "平盤（收盤 = 開盤）"
     if h - l <= max(h, 1e-9) * 0.001:
         return ("一字線（開＝高＝低＝收）",
                 "一字線：整天幾乎只有一個價格。在台股通常是開盤就鎖住漲停或跌停，買不到（或賣不掉），代表單邊力道極強。")
@@ -103,8 +109,8 @@ def classify_candle(o: float, h: float, l: float, c: float) -> tuple[str, str]:
     elif upper >= 2 * body and lower <= body:
         kind = "長上影線：盤中一度大漲，但又被賣回去，代表上方有賣壓。"
     elif body >= 0.7 * rng:
-        kind = ("長紅 K：幾乎沒有影線，買方從開盤強到收盤。" if c > o
-                else "長綠 K（長黑 K）：幾乎沒有影線，賣方從開盤強到收盤。")
+        kind = (f"長{u} K：幾乎沒有影線，買方從開盤強到收盤。" if c > o
+                else f"長{d} K{'（長黑 K）' if d == '綠' else ''}：幾乎沒有影線，賣方從開盤強到收盤。")
     else:
         kind = "一般 K 棒：實體和影線比例普通，單獨看訊號不強。"
     return color, kind
@@ -113,6 +119,7 @@ def classify_candle(o: float, h: float, l: float, c: float) -> tuple[str, str]:
 # ---- 圖表共用 --------------------------------------------------------------
 def base_fig(df: pd.DataFrame, rows: int = 1, heights: list[float] | None = None,
              titles: tuple[str, ...] = (), height: int = 520) -> go.Figure:
+    UP, DOWN = colors_of(df)
     fig = make_subplots(rows=rows, cols=1, shared_xaxes=True, vertical_spacing=0.07,
                         row_heights=heights, subplot_titles=titles)
     fig.add_trace(go.Candlestick(
@@ -138,40 +145,43 @@ def hline(fig: go.Figure, y: float, text: str, color: str, row: int = 1) -> None
 def show(fig: go.Figure, draw: bool = False) -> None:
     st.plotly_chart(fig, width="stretch", theme="streamlit", config=DRAW_CONFIG if draw else {})
     if draw:
-        st.caption("✏️ 圖表右上角工具列有畫線工具（直線、自由線、方框、橡皮擦），可以直接在圖上自己畫畫看。重新整理後畫的線會消失。")
+        st.caption("圖表右上角工具列有畫線工具（直線、自由線、方框、橡皮擦），可以直接在圖上自己畫畫看。重新整理後畫的線會消失。")
 
 
 def quiz(key: str, question: str, options: list[str], answer: str, why: str) -> None:
-    st.markdown(f"**🧠 換你判斷：{question}**")
+    st.markdown(f"**換你判斷：{question}**")
     choice = st.radio(question, options, index=None, key=key, horizontal=True, label_visibility="collapsed")
     if choice is None:
         st.caption("先自己看圖判斷，選了之後才會顯示答案。")
     elif choice == answer:
-        st.success(f"✅ 答對了！{why}")
+        st.success(f"答對了！{why}")
     else:
-        st.warning(f"❌ 這次的答案是「{answer}」。{why}")
+        st.warning(f"這次的答案是「{answer}」。{why}")
 
 
 # ---- 各課 ----------------------------------------------------------------
 def lesson_candle(df: pd.DataFrame, sym: str) -> None:
-    st.markdown("""
+    UP, DOWN = colors_of(df)
+    u, d = words_of(df)
+    words = (u, d)
+    st.markdown(f"""
 ### 觀念
 每一根 K 棒記錄一天的四個價格：**開盤、收盤、最高、最低**。
-- **實體**：開盤到收盤之間的粗柱子。收盤比開盤高是**紅 K**（漲），收盤比開盤低是**綠 K**（跌）。這是台股慣例，美股常用相反的顏色。
+- **實體**：開盤到收盤之間的粗柱子。收盤比開盤高是**{u} K**（漲），收盤比開盤低是**{d} K**（跌）。這裡依{'美股' if u == '綠' else '台股'}慣例；台股紅漲綠跌，美股綠漲紅跌，剛好相反。
 - **上影線**：實體上方的細線，頂端是當天最高價。
 - **下影線**：實體下方的細線，底端是當天最低價。
 
 實體越長，代表那一方（買方或賣方）越強；影線越長，代表盤中曾經衝過去又被打回來。
 """)
     demo = go.Figure()
-    demo.add_trace(go.Candlestick(x=["紅 K（上漲）", "綠 K（下跌）"], open=[100, 110], high=[115, 114],
+    demo.add_trace(go.Candlestick(x=[f"{u} K（上漲）", f"{d} K（下跌）"], open=[100, 110], high=[115, 114],
                                   low=[96, 94], close=[110, 100], showlegend=False,
                                   increasing=dict(line=dict(color=UP), fillcolor=UP),
                                   decreasing=dict(line=dict(color=DOWN), fillcolor=DOWN)))
-    for x, y, t in [("紅 K（上漲）", 115, "最高 115"), ("紅 K（上漲）", 110, "收盤 110"),
-                    ("紅 K（上漲）", 100, "開盤 100"), ("紅 K（上漲）", 96, "最低 96"),
-                    ("綠 K（下跌）", 114, "最高 114"), ("綠 K（下跌）", 110, "開盤 110"),
-                    ("綠 K（下跌）", 100, "收盤 100"), ("綠 K（下跌）", 94, "最低 94")]:
+    for x, y, t in [(f"{u} K（上漲）", 115, "最高 115"), (f"{u} K（上漲）", 110, "收盤 110"),
+                    (f"{u} K（上漲）", 100, "開盤 100"), (f"{u} K（上漲）", 96, "最低 96"),
+                    (f"{d} K（下跌）", 114, "最高 114"), (f"{d} K（下跌）", 110, "開盤 110"),
+                    (f"{d} K（下跌）", 100, "收盤 100"), (f"{d} K（下跌）", 94, "最低 94")]:
         demo.add_annotation(x=x, y=y, text=t, showarrow=True, arrowhead=0, ax=70, ay=0, font=dict(size=12))
     demo.update_layout(height=320, xaxis_rangeslider_visible=False, margin=dict(l=10, r=10, t=10, b=10),
                        yaxis=dict(range=[90, 119]))
@@ -179,7 +189,7 @@ def lesson_candle(df: pd.DataFrame, sym: str) -> None:
     st.caption("↑ 示意圖：數字是為了說明而虛構的範例，不是任何股票的真實資料。")
 
     st.markdown("### 怎麼看")
-    st.markdown("1. 先看**顏色**：紅漲綠跌。\n2. 再看**實體長短**：長代表力道強。\n"
+    st.markdown(f"1. 先看**顏色**：{u}漲{d}跌。\n2. 再看**實體長短**：長代表力道強。\n"
                 "3. 最後看**影線**：長上影線是上面有賣壓，長下影線是下面有買盤。\n"
                 "4. 不要只看一根，要配合前後幾根和位置（在高檔還是低檔）一起判斷。")
 
@@ -190,14 +200,14 @@ def lesson_candle(df: pd.DataFrame, sym: str) -> None:
     fig.add_annotation(x=recent.index[-1], y=last["High"], text="最新一根", showarrow=True, arrowhead=2, ay=-40)
     show(fig)
 
-    color, kind = classify_candle(last["Open"], last["High"], last["Low"], last["Close"])
+    color, kind = classify_candle(last["Open"], last["High"], last["Low"], last["Close"], words)
     st.info(f"**最新一根（{recent.index[-1]:%m/%d}）**：開 {last['Open']:,.2f}／高 {last['High']:,.2f}／"
             f"低 {last['Low']:,.2f}／收 {last['Close']:,.2f}\n\n這是一根{color}。{kind}"
-            + ("\n\n⚠️ 這一根是**盤中、尚未收盤**的 K 棒，形狀還會變，收盤後再判斷比較準。" if df.attrs.get("partial") else ""))
+            + ("\n\n這一根是**盤中、尚未收盤**的 K 棒，形狀還會變，收盤後再判斷比較準。" if df.attrs.get("partial") else ""))
 
     rows = []
     for ts, r in recent.tail(10).iloc[::-1].iterrows():
-        col, k = classify_candle(r["Open"], r["High"], r["Low"], r["Close"])
+        col, k = classify_candle(r["Open"], r["High"], r["Low"], r["Close"], words)
         rows.append({"日期": f"{ts:%m/%d}", "顏色": col.split("（")[0], "型態": k.split("：")[0]})
     with st.expander("最近 10 根 K 棒的型態"):
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
@@ -206,9 +216,9 @@ def lesson_candle(df: pd.DataFrame, sym: str) -> None:
     q = recent[(recent["Close"] - recent["Open"]).abs() > 0]
     if len(q):
         qt, qr = q.index[-1], q.iloc[-1]
-        answer = "紅 K" if qr["Close"] > qr["Open"] else "綠 K"
+        answer = f"{u} K" if qr["Close"] > qr["Open"] else f"{d} K"
         quiz(f"q1_{sym}", f"{qt:%m/%d} 那一根是紅 K 還是綠 K？", ["紅 K", "綠 K"], answer,
-             f"那天開盤 {qr['Open']:,.2f}、收盤 {qr['Close']:,.2f}。收盤比開盤高就是紅 K，比開盤低就是綠 K。")
+             f"那天開盤 {qr['Open']:,.2f}、收盤 {qr['Close']:,.2f}。收盤比開盤高就是{u} K，比開盤低就是{d} K。")
 
 
 def lesson_trend(df: pd.DataFrame, sym: str) -> None:
@@ -277,6 +287,7 @@ def lesson_trend(df: pd.DataFrame, sym: str) -> None:
 
 
 def lesson_ma(df: pd.DataFrame, sym: str) -> None:
+    UP, DOWN = colors_of(df)
     st.markdown("""
 ### 觀念
 **移動平均線（MA）** 是最近 N 天收盤價的平均，把價格的雜訊抹平，看出方向。台股常用：
@@ -327,6 +338,7 @@ def lesson_ma(df: pd.DataFrame, sym: str) -> None:
 
 
 def lesson_volume(df: pd.DataFrame, sym: str) -> None:
+    UP, DOWN = colors_of(df)
     st.markdown("""
 ### 觀念
 **成交量**是一天成交了多少股，代表市場的參與熱度。俗話說「量是價的先行指標」，重點是看**價量是否配合**：
@@ -406,13 +418,13 @@ def lesson_rsi(df: pd.DataFrame, sym: str) -> None:
         (t1, p1), (t2, p2) = list(hi.items())[-2:]
         r1, r2 = df.loc[t1, "RSI14"], df.loc[t2, "RSI14"]
         if pd.notna(r1) and pd.notna(r2) and p2 > p1 and r2 < r1:
-            div = (f"⚠️ 可能有**頂背離**：股價高點 {t1:%m/%d} {p1:,.2f} → {t2:%m/%d} {p2:,.2f} 變高，"
+            div = (f"可能有**頂背離**：股價高點 {t1:%m/%d} {p1:,.2f} → {t2:%m/%d} {p2:,.2f} 變高，"
                    f"但 RSI 從 {r1:.1f} 降到 {r2:.1f}。")
     if len(lo) >= 2 and div.startswith("沒有"):
         (t1, p1), (t2, p2) = list(lo.items())[-2:]
         r1, r2 = df.loc[t1, "RSI14"], df.loc[t2, "RSI14"]
         if pd.notna(r1) and pd.notna(r2) and p2 < p1 and r2 > r1:
-            div = (f"💡 可能有**底背離**：股價低點 {t1:%m/%d} {p1:,.2f} → {t2:%m/%d} {p2:,.2f} 變低，"
+            div = (f"可能有**底背離**：股價低點 {t1:%m/%d} {p1:,.2f} → {t2:%m/%d} {p2:,.2f} 變低，"
                    f"但 RSI 從 {r1:.1f} 升到 {r2:.1f}。")
     st.info(f"目前 RSI(14) = **{rsi:.1f}**，位在**{zone}**。\n\n{div}")
     quiz(f"q5_{sym}", "目前的 RSI 落在哪一區？", ["超買區", "中性區", "超賣區"], zone,
@@ -420,6 +432,7 @@ def lesson_rsi(df: pd.DataFrame, sym: str) -> None:
 
 
 def lesson_macd(df: pd.DataFrame, sym: str) -> None:
+    UP, DOWN = colors_of(df)
     st.markdown("""
 ### 觀念
 **MACD** 用兩條指數平均線（12 日和 26 日）的差距來看趨勢和動能，由三個部分組成：
@@ -458,7 +471,7 @@ def lesson_macd(df: pd.DataFrame, sym: str) -> None:
     st.info(f"MACD {last['MACD']:.3f}，訊號線 {last['Signal']:.3f} → MACD 在訊號線**{'之上' if above else '之下'}**，"
             f"位在 0 軸**{'之上' if last['MACD'] > 0 else '之下'}**。柱狀體：{momentum}。{cross_txt}")
     quiz(f"q6_{sym}", "最新的 MACD 線在訊號線的上面還是下面？", ["上面", "下面"], "上面" if above else "下面",
-         "看下方子圖最右邊：藍線在橘線上方就是「上面」，這時柱狀體會是紅色（正值）。")
+         f"看下方子圖最右邊：藍線在橘線上方就是「上面」，這時柱狀體是正值（{words_of(df)[0]}色）。")
 
 
 def lesson_bb(df: pd.DataFrame, sym: str) -> None:
@@ -564,7 +577,6 @@ def _go(target: str) -> None:
 
 
 def render_learning(periods: dict[str, str]) -> None:
-    st.header("🎓 技術分析教學")
     st.caption("選一檔股票，照課程順序一步一步學。每一課都用你選的股票的真實資料示範，最後有小測驗。")
 
     c1, c2 = st.columns([2, 1])
@@ -587,6 +599,7 @@ def render_learning(periods: dict[str, str]) -> None:
         return
     df = enrich(data.adjusted)
     df.attrs["partial"] = status.partial
+    df.attrs["market"] = inst.market
     sym = inst.label
 
     lesson = st.radio("課程", LESSONS, key="lesson", horizontal=True)
@@ -598,10 +611,10 @@ def render_learning(periods: dict[str, str]) -> None:
     b1, _, b2 = st.columns([1, 2, 1])
     # 用 on_click 回呼切換課程：回呼在下一輪執行前跑，才能合法修改 radio 的值
     if i > 0:
-        b1.button(f"⬅ 上一課：{LESSONS[i - 1]}", width="stretch",
+        b1.button(f"上一課：{LESSONS[i - 1]}", width="stretch",
                   on_click=_go, args=(LESSONS[i - 1],))
     if i < len(LESSONS) - 1:
-        b2.button(f"下一課：{LESSONS[i + 1]} ➡", width="stretch",
+        b2.button(f"下一課：{LESSONS[i + 1]}", width="stretch",
                   on_click=_go, args=(LESSONS[i + 1],))
     st.caption("圖中的解讀是依固定規則自動產生的教學範例，不構成投資建議。")
     footer_master_note()

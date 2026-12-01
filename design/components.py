@@ -59,3 +59,16 @@ def stat_grid(items: list[tuple[str, str, str]]) -> None:
     cells = "".join(f'<div class="tp-stat"><div class="tp-stat-l">{_esc(a)}</div><div class="tp-stat-v">{_esc(b)}</div>'
                     f'<div class="tp-stat-n">{_esc(c)}</div></div>' for a, b, c in items)
     st.html(f'<div class="tp-stats">{cells}</div>')
+
+
+def quote_grid(items: list[dict]) -> None:
+    """指數或股票的小報價卡：name、value、change、color、note；取不到時給 error。手機兩欄。"""
+    cells = []
+    for i in items:
+        if i.get("error"):
+            body = f'<div class="tp-stat-n">無法取得：{_esc(i["error"])}</div>'
+        else:
+            body = (f'<div class="tp-stat-v">{_esc(i["value"])}</div><div class="tp-delta" style="color:{i["color"]}">{_esc(i["change"])}</div>'
+                    f'<div class="tp-stat-n">{_esc(i["note"])}</div>')
+        cells.append(f'<div class="tp-stat"><div class="tp-stat-l">{_esc(i["name"])}</div>{body}</div>')
+    st.html(f'<div class="tp-stats">{"".join(cells)}</div>')

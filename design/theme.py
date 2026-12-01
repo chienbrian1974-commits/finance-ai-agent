@@ -16,6 +16,8 @@ CSS = """
 [class*="st-key-tp-hero"]{border-radius:16px;padding:20px 22px;background:var(--tp-card);border:1px solid var(--tp-line)}
 :root{--tp-card:rgba(255,255,255,1);--tp-line:rgba(128,140,160,.26)}
 [class*="st-key-tp-card"] [data-testid="stMetric"]{background:transparent;border:0;padding:0}
+[class*="st-key-tp-row"]{border-bottom:1px solid var(--tp-line);padding:6px 0 8px}
+[class*="st-key-tp-row"]:last-of-type{border-bottom:0}
 .tp-hero,.tp-stat{background:var(--tp-card);border:1px solid var(--tp-line);border-radius:16px}
 .tp-hero{padding:20px 22px}
 .tp-hero-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -34,6 +36,7 @@ CSS = """
 .tp-stat{padding:12px 14px;border-radius:14px;min-width:0}
 .tp-stat-l{font-size:.8rem;opacity:.72}
 .tp-stat-v{font-size:1.2rem;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-delta{font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums}
 .tp-stat-n{font-size:.76rem;opacity:.65;line-height:1.4}
 @media (max-width:640px){
  .tp-hero{padding:16px}.tp-hero-price{text-align:left;width:100%}.tp-code{font-size:1.4rem}.tp-price{font-size:1.8rem}

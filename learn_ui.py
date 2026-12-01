@@ -41,7 +41,7 @@ def _record(inst: Instrument, it: quiz.Item, choice: str, where: str) -> None:
     if key not in seen:
         seen.add(key)
         _log().append({"時間": datetime.now(TAIPEI).strftime("%m-%d %H:%M"), "股票": f"{inst.code} {inst.company_name}", "步驟": quiz.STEPS[it.step - 1],
-                       "題目": it.question, "你的答案": choice, "結果": "✅" if choice == it.answer else "❌"})
+                       "題目": it.question, "你的答案": choice, "結果": "答對" if choice == it.answer else "答錯"})
 
 
 def _question(inst: Instrument, it: quiz.Item, n: int, where: str) -> bool | None:
@@ -52,7 +52,7 @@ def _question(inst: Instrument, it: quiz.Item, n: int, where: str) -> bool | Non
         return None
     _record(inst, it, choice, where)
     ok = choice == it.answer
-    (st.success if ok else st.warning)(("✅ 答對了！" if ok else f"❌ 答案是「{it.answer}」。") + it.why)
+    (st.success if ok else st.warning)(("答對了！" if ok else f"答案是「{it.answer}」。") + it.why)
     return ok
 
 
@@ -68,12 +68,12 @@ def _finish(symbol: str, step: int) -> None:
 
 
 def _case(text: str | None) -> None:
-    st.markdown("#### 📌 案例（這檔股票的真實資料）")
+    st.markdown("#### 案例（這檔股票的真實資料）")
     st.markdown(_md(text)) if text else st.caption("這檔股票沒有足夠的資料可以做案例。")
 
 
 def _takeaway(b: bundle.Bundle, step: int) -> None:
-    st.markdown("#### 📝 重點整理")
+    st.markdown("#### 重點整理")
     name = FACET_OF.get(step)
     f = next((x for x in b.overview.facets if x.name == name), None)
     if step == 1:
@@ -99,11 +99,11 @@ def _content(inst: Instrument, b: bundle.Bundle, step: int, overview_args: tuple
         if b.company:
             render_section(b.company, b.company.sections[0])
             for u in b.company.unavailable:
-                st.info(f"⛔ {u}")
+                st.info(f"{u}")
         render_supply_facet(inst)
     elif step == 2:
         if b.tech is None:
-            st.info(f"⛔ 行情無法取得：{b.errors.get('tech', '')}")
+            st.info(f"行情無法取得：{b.errors.get('tech', '')}")
             return
         for key in ("candle", "volume"):
             s = next(s for s in b.tech.sections if s.key == key)
@@ -136,14 +136,14 @@ def render_learn(inst: Instrument, overview_args: tuple) -> None:
     nav = f"learn_nav_{inst.symbol}"
     st.session_state[nav] = step            # 步驟存在自己的狀態，切換分頁後元件被清掉也不會跑回第一步
     st.radio("步驟", range(1, len(quiz.STEPS) + 1), horizontal=True, key=nav, label_visibility="collapsed",
-             format_func=lambda n: f"{'✅' if n in done else n} {quiz.STEPS[n - 1]}", on_change=lambda: _goto(inst.symbol, st.session_state[nav]))
+             format_func=lambda n: f"{':material/check_circle:' if n in done else n} {quiz.STEPS[n - 1]}", on_change=lambda: _goto(inst.symbol, st.session_state[nav]))
     st.header(f"步驟 {step}：{quiz.STEPS[step - 1]}")
-    st.info(f"🎯 這一步的目標：{GOALS[step - 1]}")
+    st.info(f"這一步的目標：{GOALS[step - 1]}")
     with st.spinner("準備這檔股票的真實資料…（第一次約需 10～30 秒）"):
         b = bundle.load(inst)
     _content(inst, b, step, overview_args)
     _takeaway(b, step)
-    st.markdown("#### 🧠 小測驗")
+    st.markdown("#### 小測驗")
     for n, it in enumerate(quiz.pick(quiz.build(b), step, 3, seed=step), 1):
         _question(inst, it, n, "learn")
     a, c = st.columns(2)
@@ -152,7 +152,7 @@ def render_learn(inst: Instrument, overview_args: tuple) -> None:
     c.button("完成這一步" + (" →" if step < len(quiz.STEPS) else ""), key=f"learn_next_{inst.symbol}", type="primary", on_click=_finish,
              args=(inst.symbol, step), width="stretch")
     if len(done) == len(quiz.STEPS):
-        st.success("🎉 七個步驟都完成了！可以切到「測驗」模式看看理解了多少。")
+        st.success("七個步驟都完成了！可以切到「測驗」模式看看理解了多少。")
 
 
 # ---- 測驗模式 ------------------------------------------------------------------
@@ -186,8 +186,8 @@ def render_quiz(inst: Instrument) -> None:
     if _log():
         with st.expander(f"測驗紀錄（{len(_log())} 題，只保留在這次瀏覽）"):
             df = pd.DataFrame(_log())
-            wrong = Counter(df.loc[df["結果"] == "❌", "步驟"])
-            st.markdown(f"答對率 **{(df['結果'] == '✅').mean() * 100:.0f}%**" + (f"，最常答錯：{wrong.most_common(1)[0][0]}" if wrong else ""))
+            wrong = Counter(df.loc[df["結果"] == "答錯", "步驟"])
+            st.markdown(f"答對率 **{(df['結果'] == '答對').mean() * 100:.0f}%**" + (f"，最常答錯：{wrong.most_common(1)[0][0]}" if wrong else ""))
             st.dataframe(df.iloc[::-1], hide_index=True, width="stretch")
 
 
@@ -199,43 +199,43 @@ def render_report(inst: Instrument) -> None:
             b = bundle.load(inst)
             parts = report.build(b)
     except ProviderError as e:
-        st.info(f"⛔ 無法產生報告：{e.reason}")
+        st.info(f"無法產生報告：{e.reason}")
         return
-    st.caption(report.DISCLAIMER + "　✅ 已驗證事實　📐 規則解讀　❓ 不確定")
+    st.caption(report.DISCLAIMER + "")
     for p in parts:
-        with st.expander(f"{p.title}　（✅ {len(p.facts) + len(p.links)}　📐 {len(p.readings)}　❓ {len(p.uncertain)}）"):
+        with st.expander(f"{p.title}　（事實 {len(p.facts) + len(p.links)}・解讀 {len(p.readings)}・不確定 {len(p.uncertain)}）"):
             if p.facts:
-                st.markdown("**✅ 已驗證事實**")
+                st.markdown("**已驗證事實**")
                 st.dataframe(pd.DataFrame([{"項目": f.label, "數值": f.display(), "資料日期": f.as_of, "來源": f.source} for f in p.facts]),
                              hide_index=True, width="stretch")
             for title, url, d in p.links:
                 st.link_button(_md(title), url)
                 st.caption(_md(d))
             if p.readings:
-                st.markdown("**📐 規則解讀**（依固定規則，不是預測）")
+                st.markdown("**規則解讀**（依固定規則，不是預測）")
                 for t, src in p.readings:
                     st.markdown(f"- {_md(t)}　:gray[依據：{_md(src)}]")
             if p.uncertain:
-                st.markdown("**❓ 不確定／需要自己判斷**")
+                st.markdown("**不確定／需要自己判斷**")
                 for u in p.uncertain:
                     st.markdown(f"- {_md(u)}")
     key = f"report_ai_{inst.symbol}_{b.overview.made_at:%Y%m%d%H%M}"
     if ai_gate(f"report_{inst.symbol}"):
-        if st.button("🤖 請 AI 綜合解讀這份報告", key=f"btn_{key}"):
+        if st.button("請 AI 綜合解讀這份報告", key=f"btn_{key}"):
             with st.spinner("AI 整理中…（只會使用已驗證事實）"):
                 st.session_state[key] = explain("綜合所有面向", b.facts(), "\n".join(t for p in parts for t, _ in p.readings)[:4000])
         ans = st.session_state.get(key)
         if ans is not None and ans.status == "ok":
-            st.markdown("**🤖 AI 解讀**（依已驗證事實，不是預測）")
+            st.markdown("**AI 解讀**（依已驗證事實，不是預測）")
             st.write(ans.explanation)
             for p in ans.possibilities:
                 st.markdown(f"- **{p.get('scenario', '')}**：{p.get('what_to_watch', '')}")
             for u in ans.uncertain:
-                st.markdown(f"- ❓ {u}")
+                st.markdown(f"- {u}")
             with st.expander("AI 引用的已驗證事實"):
                 st.dataframe(facts_table(b.facts(), ans.facts_used), hide_index=True, width="stretch")
         elif ans is not None:
-            st.warning(f"⚠️ AI 解讀無法顯示：{ans.reason}")
+            st.warning(f"AI 解讀無法顯示：{ans.reason}")
     note = st.session_state.get(f"ov_note_{inst.symbol}", "")
-    st.download_button("⬇️ 下載完整報告（Markdown）", report.to_markdown(b, parts, st.session_state.get(key), note), f"{inst.code}_研究報告_{b.overview.made_at:%Y%m%d}.md",
+    st.download_button("下載完整報告（Markdown）", report.to_markdown(b, parts, st.session_state.get(key), note), f"{inst.code}_研究報告_{b.overview.made_at:%Y%m%d}.md",
                        "text/markdown", key=f"report_dl_{inst.symbol}")

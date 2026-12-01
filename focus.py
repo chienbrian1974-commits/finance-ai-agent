@@ -5,26 +5,27 @@ import streamlit as st
 
 from core.net import ProviderError
 from core.screener import HOLD, MAX_PICKS, STRATEGIES, Pick, ScreenResult, screen
+from design.components import card, disclaimer, empty_state, page_header
 from design.nav import open_stock
+from design.tokens import change_name, legend
 
 
 def _pick(p: Pick, key: str) -> None:
     i = p.instrument
-    with st.container(border=True):
-        a, b, c = st.columns([2, 4.5, 1.2])
-        a.markdown(f"**{i.code} {i.company_name}**")
-        color = "red" if p.change_pct > 0 else "green" if p.change_pct < 0 else "gray"   # 台股慣例：紅漲綠跌
-        a.markdown(f"{p.close:,.2f} {i.currency}　:{color}[{p.change_pct:+.2f}%]")
+    with card(f"focus-{key}-{i.symbol.replace(':', '-').replace('.', '-')}"):
+        a, b, c = st.columns([2.2, 4.4, 1.1], vertical_alignment="center")
+        a.markdown(f"**{i.code}**　{i.company_name}")
+        a.markdown(f"{p.close:,.2f} {i.currency}　:{change_name(i.market, p.change_pct)}[**{p.change_pct:+.2f}%**]")
         if p.turnover is not None:
             a.caption(f"成交金額 {p.turnover / 1e8:,.1f} 億元")
-        b.markdown("✅ " + "　·　".join(p.reasons))
-        b.markdown("⚠️ " + "　·　".join(p.cautions) if p.cautions else ":gray[沒有觸發自動檢查的風險項目（不代表沒有風險）]")
-        c.button("研究 →", key=f"focus_{key}_{i.symbol}", on_click=open_stock, args=(i.symbol,), width="stretch")
+        b.markdown(":blue-badge[符合] " + "　·　".join(p.reasons))
+        b.markdown(":orange-badge[留意] " + "　·　".join(p.cautions) if p.cautions else ":gray[沒有觸發自動檢查的風險項目（不代表沒有風險）]")
+        c.button("研究", key=f"focus_{key}_{i.symbol}", on_click=open_stock, args=(i.symbol,), width="stretch")
 
 
 def _strategy(res: ScreenResult, key: str) -> None:
     s, n = STRATEGIES[key], res.matched[key]
-    st.subheader(s.name)
+    st.subheader(s.name, anchor=False)
     st.markdown(f"**條件**：{s.rules}")
     h = res.history.get(key)
     if h is not None:
@@ -34,7 +35,7 @@ def _strategy(res: ScreenResult, key: str) -> None:
         st.markdown("**這個條件過去有用嗎？** 沒有歷史評價資料，無法檢驗。")
     st.caption(f"要留意：{s.watch}")
     if not n:
-        st.info("最近一個交易日沒有股票符合這組條件。")
+        empty_state("最近一個交易日沒有股票符合這組條件", "這是篩選結果，可以切換其他條件看看。")
         return
     if n > res.pool * 0.4:
         st.warning(f"{res.pool} 檔中有 {n} 檔符合，多半是大盤整體的走勢造成，這次篩選的參考價值低。")
@@ -45,20 +46,21 @@ def _strategy(res: ScreenResult, key: str) -> None:
 
 
 def render_focus() -> None:
-    st.header("⭐ 今日焦點股")
-    st.warning("這是**依固定條件篩選**的名單，不是推薦或買賣建議，也沒有考慮你的財務狀況與風險承受度。"
-               "請把它當成研究的起點，點「研究 →」看完整資料後自己判斷。")
-    market = {"台股": "TW", "美股": "US"}[st.radio("市場", ["台股", "美股"], horizontal=True, key="focus_market")]
+    page_header("今日焦點股", "依固定條件篩選的名單，當成研究的起點。")
+    st.info("這**不是推薦或買賣建議**，也沒有考慮你的財務狀況與風險承受度。請點「研究」看完整資料後自己判斷。", icon=":material/info:")
+    st.session_state.setdefault("focus_market", "台股")
+    market = {"台股": "TW", "美股": "US"}[st.segmented_control("市場", ["台股", "美股"], key="focus_market", required=True)]
     try:
         with st.spinner("篩選中，第一次約需 30～60 秒…"):
             res = screen(market)
     except ProviderError as e:
-        st.error(f"⛔ 目前無法產生名單：{e.reason}。資料不完整時不會列出股票。")
+        st.error(f"目前無法產生名單：{e.reason}。資料不完整時不會列出股票。", icon=":material/error:")
         return
-    st.caption(f"依 {res.session:%Y-%m-%d} 的收盤資料篩選，共檢查 {res.pool} 檔　｜　" + "　".join(res.notes))
+    st.caption(f"依 {res.session:%Y-%m-%d} 的收盤資料篩選，共檢查 {res.pool} 檔・{legend(market)}　｜　" + "　".join(res.notes))
     keys = [k for k in res.picks if k in STRATEGIES]
-    pick = st.radio("條件", keys, horizontal=True, key=f"focus_strategy_{market}",
-                    format_func=lambda k: f"{STRATEGIES[k].name}（{res.matched[k]}）")
+    st.session_state.setdefault(f"focus_strategy_{market}", keys[0])
+    pick = st.segmented_control("條件", keys, key=f"focus_strategy_{market}", required=True,
+                                format_func=lambda k: f"{STRATEGIES[k].name}（{res.matched[k]}）")
     _strategy(res, pick)
     with st.expander("名單怎麼來的、有哪些限制"):
         st.markdown("- 條件只用當天以前的資料；歷史檢驗與今日篩選用同一段程式，以隔日收盤進場計算，未扣手續費與稅。\n"
@@ -71,3 +73,4 @@ def render_focus() -> None:
                 st.markdown(f"- 已排除（{why}，{len(names)} 檔）：{'、'.join(names)}")
         st.caption("來源：" + ("證交所、櫃買中心（收盤、評價、注意／處置股）、Yahoo Finance（歷史價格）" if market == "TW"
                              else "Yahoo Finance（歷史價格）、SEC（公司清單）"))
+    disclaimer()

@@ -11,7 +11,7 @@
 ├── .env.example        # 變數名稱與說明（沒有值）
 ├── .gitignore
 ├── .mcp.json           # Claude Code 專案層級 MCP Server 設定（不含 Key 明文）
-├── app.py              # Streamlit 網頁 App：儀表板、今日焦點股、個股研究、供應鏈、個股圖表、技術分析教學
+├── app.py              # Streamlit 網頁 App：側邊導覽與各頁面入口
 ├── learn_ui.py         # 學習模式（七步驟）、測驗模式、綜合報告
 ├── infographic_ui.py   # 財報圖卡
 ├── chat_ui.py          # 問 AI 家教（需要密碼）
@@ -128,6 +128,10 @@ ua = get_key("SEC_USER_AGENT", required=True)   # 缺值會丟出 MissingKeyErro
 
 個股研究頁的「🖼️ 財報圖卡」把最新一期財報畫成直式圖，可下載 PNG。長條長度依數字計算；插圖由程式繪製，不使用照片或商標。
 法說會財測與製程占比沒有免費的結構化來源，不會自動產生；財測可由使用者自行輸入並附出處（圖上標明未經系統查證）。
+
+### 設計規則
+
+顏色與元件放在 `design/`，主題在 `.streamlit/config.toml`（淺色、深色）。頁面不寫死色碼、不用 emoji 當圖示；台、日、韓、陸股紅漲綠跌，美股綠漲紅跌。`tests/test_ui_rules.py` 會檢查。
 
 ### 供應鏈分頁
 

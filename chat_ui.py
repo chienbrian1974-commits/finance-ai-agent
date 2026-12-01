@@ -17,26 +17,26 @@ STARTERS = ("各面向的訊號有哪些互相矛盾？可能的原因是什麼�
 
 def _show(ans: TutorAnswer, facts, i: int, symbol: str) -> None:
     if ans.status == "fixed":
-        st.markdown("**📐 固定回覆**（依規則整理，沒有使用 AI）")
+        st.markdown("**固定回覆**（依規則整理，沒有使用 AI）")
         st.markdown(ans.explanation)
         return
     if ans.status == "unavailable":
-        st.info(f"⛔ AI 家教目前無法使用：{ans.reason}")
+        st.info(f"AI 家教目前無法使用：{ans.reason}")
         return
     if ans.status == "rejected":
-        st.warning(f"⚠️ AI 的回答沒有通過資料查核（{ans.reason}），所以不顯示。可以換個方式再問一次。")
+        st.warning(f"AI 的回答沒有通過資料查核（{ans.reason}），所以不顯示。可以換個方式再問一次。")
         return
-    st.markdown("**🤖 AI 解讀**（依已驗證事實的說明，不是預測）")
+    st.markdown("**AI 解讀**（依已驗證事實的說明，不是預測）")
     st.write(ans.explanation)
     for p in ans.possibilities:
         st.markdown(f"- **{p.get('scenario', '')}**：{p.get('what_to_watch', '')}")
     if ans.uncertain:
-        st.markdown("**❓ 不確定／資料不足**")
+        st.markdown("**不確定／資料不足**")
         for u in ans.uncertain:
             st.markdown(f"- {u}")
     if ans.question:
-        st.markdown(f"**💭 想一想：** {ans.question}")
-    with st.expander(f"✅ AI 引用的已驗證事實（{len(ans.facts_used)}）"):
+        st.markdown(f"**想一想：** {ans.question}")
+    with st.expander(f"AI 引用的已驗證事實（{len(ans.facts_used)}）"):
         st.dataframe(facts_table(facts, ans.facts_used), hide_index=True, width="stretch") if ans.facts_used else st.caption("沒有引用資料。")
 
 
@@ -91,7 +91,7 @@ def render_chat(inst: Instrument) -> None:
         last = turns[-1][1] if turns else None
         sugg = last.follow_ups if last and last.follow_ups else STARTERS
         for n, s in enumerate(sugg[:3]):
-            st.button(f"➡️ {s}", key=f"chat_s_{inst.symbol}_{len(turns)}_{n}", on_click=_ask, args=(inst.symbol, s))
+            st.button(f"{s}", key=f"chat_s_{inst.symbol}_{len(turns)}_{n}", on_click=_ask, args=(inst.symbol, s))
         with st.form(f"chat_form_{inst.symbol}", clear_on_submit=True):
             q = st.text_input("你的問題", max_chars=MAX_QUESTION, placeholder="例如：為什麼 RSI 是中性，但均線是空頭排列？")
             if st.form_submit_button("送出") and q.strip():

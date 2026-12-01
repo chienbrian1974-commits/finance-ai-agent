@@ -14,10 +14,11 @@ from core.analysis import fundamental, ownership
 from core.analysis.common import SectionReport
 from core.instruments import Instrument
 from core.net import ProviderError, log, memo
+from design.tokens import BLUE as C1, NEUTRAL as GREY, ORANGE as C2, TEAL as C3
 from tutor_ui import render_section
 
 TAIPEI = ZoneInfo("Asia/Taipei")
-C1, C2, C3, GREY = "#2a78d6", "#eb6834", "#1baf7a", "#8a8984"
+
 
 
 def _load(kind: str, inst: Instrument) -> SectionReport | None:
@@ -27,7 +28,7 @@ def _load(kind: str, inst: Instrument) -> SectionReport | None:
             return memo(("deep", kind, inst.symbol), 1800, lambda: fn(inst))
     except ProviderError as e:
         log.warning("%s %s 失敗：%s", inst.symbol, kind, e)
-        st.info(f"⛔ 無法取得：{e.reason}")
+        st.info(f"無法取得：{e.reason}")
     return None
 
 
@@ -36,7 +37,7 @@ def _sections(rep: SectionReport, key: str) -> None:
     pick = st.radio("選擇要看的部分", titles, horizontal=True, key=f"{key}_{rep.instrument.symbol}")
     render_section(rep, rep.sections[titles.index(pick)])
     if rep.unavailable:
-        with st.expander(f"⛔ 無法取得的資料（{len(rep.unavailable)}）"):
+        with st.expander(f"無法取得的資料（{len(rep.unavailable)}）"):
             for u in rep.unavailable:
                 st.markdown(f"- {u}")
     st.caption("　".join(rep.notes) + "　僅供學習與研究，不構成投資建議。")
@@ -54,7 +55,7 @@ def render_fundamental(inst: Instrument) -> None:
     rep = _load("fund", inst)
     if rep is None:
         return
-    st.caption(f"最新財報期間：{rep.as_of:%Y-%m-%d}（⚪ 歷史資料）")
+    st.caption(f"最新財報期間：{rep.as_of:%Y-%m-%d}（歷史資料）")
     q = rep.tables["quarters"]
     rev = q.columns[0]
     x = [f"{d.year} Q{(d.month - 1) // 3 + 1}" if inst.market == "TW" else f"{d:%Y-%m}" for d in q.index]
@@ -116,7 +117,7 @@ def _card(c: news_intel.NewsCard, general: bool, nested: bool = False) -> None:
         st.link_button(_md(c.title), c.url, width="stretch")
         when = c.time.astimezone(TAIPEI).strftime("%Y-%m-%d %H:%M（台北時間）") if c.time else "時間不明"
         also = f"　另有：{'、'.join(c.also[:4])}" if c.also else ""
-        st.caption(f"🕒 {when}　📰 {_md(c.source)}{_md(also)}　🏷️ {c.topic.name}")
+        st.caption(f"{when}　｜　{_md(c.source)}{_md(also)}　｜　{c.topic.name}")
         st.markdown(f"**來源摘要**：{_md(c.summary)}" if c.summary else ":gray[來源沒有提供摘要，請點標題看原文。]")
         if not general:
             st.caption(f"相關產業：{'、'.join(c.industries) or '標題與摘要沒有明確提到'}　｜　"
@@ -134,7 +135,7 @@ def render_news(inst: Instrument) -> None:
             cards = news_intel.stock_news(inst)
     except ProviderError as e:
         log.warning("新聞取得失敗 %s：%s", inst.symbol, e)
-        st.info(f"⛔ 無法取得新聞：{e.reason}")
+        st.info(f"無法取得新聞：{e.reason}")
         cards = []
     direct, other = [c for c in cards if c.direct], [c for c in cards if not c.direct]
     if cards and not direct:

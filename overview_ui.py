@@ -36,7 +36,7 @@ def render_overview_card(inst: Instrument, price: str, change: float | None, pri
         o = ov.load(inst)
     with card("overview-story"):
         for line in o.story:
-            st.markdown(line.replace("💡 ", ""))
+            st.markdown(line.replace("\U0001f4a1 ", ""))
     st.plotly_chart(build_bars(o), width="stretch", theme="streamlit", key=f"ov_bars_{inst.symbol}", config={"displayModeBar": False})
     for f in o.facets:
         counts = "、".join(f"{n} {len(f.of(k))}" for k, n in ((ov.PLUS, "支持"), (ov.MINUS, "留意"), (ov.NOTE, "參考")) if f.of(k))

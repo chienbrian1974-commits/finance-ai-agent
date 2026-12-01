@@ -15,17 +15,12 @@ from plotly.subplots import make_subplots
 from core.indicators import enrich
 from core.net import cache as net_cache, log
 from design import nav, theme
+from design.components import page_header
+from design.tokens import BLUE as S1, NEUTRAL as GUIDE, ORANGE as S2, delta_mode, legend, up_down
 from news_sentiment import load_news, sentiment_label
 from ui import footer_master_note, load_prices, pick_instrument, render_status, validate
 
 warnings.filterwarnings("ignore")
-
-# ---- 配色（dataviz 參考色盤；台股慣例：紅漲綠跌）----------------------------
-UP = "#e34948"      # 漲：紅
-DOWN = "#0ca30c"    # 跌：綠
-S1 = "#2a78d6"      # 系列 1：藍（SMA20、RSI、MACD）
-S2 = "#eb6834"      # 系列 2：橘（SMA60、Signal）
-GUIDE = "#8a8984"   # 參考線（RSI 30/70）
 
 PERIODS = {"1 個月": "1mo", "3 個月": "3mo", "6 個月": "6mo", "1 年": "1y", "2 年": "2y", "5 年": "5y"}
 
@@ -48,7 +43,8 @@ def load_btc() -> tuple[str, float] | None:
 
 
 # ---- 圖表 ----------------------------------------------------------------
-def build_chart(df: pd.DataFrame, symbol: str) -> go.Figure:
+def build_chart(df: pd.DataFrame, symbol: str, market: str) -> go.Figure:
+    UP, DOWN = up_down(market)
     fig = make_subplots(
         rows=4, cols=1, shared_xaxes=True, vertical_spacing=0.04,
         row_heights=[0.52, 0.14, 0.17, 0.17],
@@ -95,6 +91,7 @@ def build_chart(df: pd.DataFrame, symbol: str) -> go.Figure:
 # ---- 介面 ----------------------------------------------------------------
 def render_stock_chart() -> None:
     """圖表工具：K 線、均線、RSI、MACD、除權息事件、新聞情緒。"""
+    page_header("圖表工具", "輸入任何代號，看 1 個月到 5 年的 K 線與指標。")
     c1, c2 = st.columns([2, 1])
     raw = c1.text_input("股票代號或名稱", value="AAPL", key="dash_symbol",
                         help="台股：2330、00631L、6488；美股：AAPL、BRK.B、SPY；也可以輸入公司名稱，例如 台積電")
@@ -111,7 +108,7 @@ def render_stock_chart() -> None:
         data = load_prices(dash_inst, PERIODS[period_label])
     status = validate(data)
     inst = data.instrument
-    st.header(f"{inst.code} {inst.company_name}".strip())
+    st.subheader(f"{inst.code} {inst.company_name}".strip(), anchor=False)
     basis = "還原價" if adjusted else "原始價（未還原）"
     render_status(data, status, basis)
     if data.empty:
@@ -125,7 +122,7 @@ def render_stock_chart() -> None:
     last = df.iloc[-1]
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric(f"最新價（{inst.currency}）", f"{raw_last['Close']:,.2f}", f"{chg:+.2f}%", delta_color="inverse")  # 紅漲綠跌
+    c1.metric(f"最新價（{inst.currency}）", f"{raw_last['Close']:,.2f}", f"{chg:+.2f}%", delta_color=delta_mode(inst.market))
     c1.caption("盤中尚未收盤，價格會變動" if status.partial else "最新收盤價；漲跌幅對比前一交易日（已扣除除權息）")
     # 狀態說明用 caption，不用 delta（delta 會加上漲跌箭頭，容易誤讀）
     if pd.notna(last["SMA20"]):
@@ -145,8 +142,8 @@ def render_stock_chart() -> None:
     else:
         c4.metric("MACD", "資料不足")
 
-    st.plotly_chart(build_chart(df, inst.code), width="stretch", theme="streamlit")
-    st.caption(f"顏色依台股慣例：紅色為上漲、綠色為下跌。圖表與指標使用{basis}。"
+    st.plotly_chart(build_chart(df, inst.code, inst.market), width="stretch", theme="streamlit")
+    st.caption(f"{legend(inst.market)}。圖表與指標使用{basis}。"
                "均線與指標需要足夠天數才會出現（SMA60 需 60 個交易日）。")
     if not data.events.empty:
         ev = data.events.copy()
