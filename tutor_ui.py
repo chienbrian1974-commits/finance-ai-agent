@@ -26,7 +26,7 @@ def _facts_table(sheet, ids: list[str] | None = None) -> pd.DataFrame:
                          for f in facts])
 
 
-def _ai_gate() -> bool:
+def _ai_gate(key: str) -> bool:
     """AI 家教需要密碼；其他功能（規則式解說、測驗）不受影響。"""
     pw = configured_password()
     if not pw:
@@ -40,7 +40,7 @@ def _ai_gate() -> bool:
         if wait:
             st.warning(f"密碼錯誤次數過多，請 {wait / 60:.0f} 分鐘後再試。")
             return False
-        with st.form("ai_unlock", clear_on_submit=True):
+        with st.form(f"ai_unlock_{key}", clear_on_submit=True):
             entered = st.text_input("密碼", type="password", autocomplete="current-password")
             submitted = st.form_submit_button("解鎖")
         if submitted:
@@ -56,7 +56,7 @@ def _ai_gate() -> bool:
 
 
 def _render_ai(rep: TechnicalReport, section) -> None:
-    if not _ai_gate():
+    if not _ai_gate(section.key):
         return
     backend = get_backend()
     key = f"ai_{rep.instrument.symbol}_{section.key}_{rep.as_of}"
@@ -90,6 +90,30 @@ def _render_ai(rep: TechnicalReport, section) -> None:
     st.caption(f"由 {ans.model} 產生，已通過數字與用語查核。AI 可能出錯，請以資料與自己的判斷為準；不構成投資建議。")
 
 
+def render_section(rep, section) -> None:
+    """一個教學段落：原理 → 現況 → 可能的解讀 → 事實 → 測驗 → AI 家教。技術面、財報、籌碼共用。"""
+    inst = rep.instrument
+    st.markdown(f"#### {section.title}")
+    st.markdown(f"**原理**：{section.principle}")
+    st.markdown(f"**看看 {inst.code} 現在**（依資料自動產生）")
+    for line in section.reading:
+        st.markdown(f"- {line}")
+    st.markdown("**可能的解讀（沒有標準答案，請自己判斷）**")
+    for p in section.possibilities:
+        st.markdown(f"- {p}")
+    with st.expander("這一段用到的資料（已驗證事實）"):
+        st.dataframe(_facts_table(section.facts), hide_index=True, width="stretch")
+    if section.quiz:
+        q = section.quiz
+        st.markdown(f"**🧠 小測驗：{q.question}**")
+        choice = st.radio(q.question, q.options, index=None, horizontal=True, label_visibility="collapsed",
+                          key=f"quiz_{inst.symbol}_{section.key}_{rep.as_of}")
+        if choice is not None:
+            (st.success if choice == q.answer else st.warning)(
+                ("✅ 答對了！" if choice == q.answer else f"❌ 答案是「{q.answer}」。") + q.why)
+    _render_ai(rep, section)
+
+
 def render_technical_tutor(inst: Instrument) -> None:
     st.subheader("📚 技術分析教學")
     try:
@@ -106,27 +130,7 @@ def render_technical_tutor(inst: Instrument) -> None:
     pick = st.radio("選擇要學的指標", titles, horizontal=True, key=f"ta_pick_{inst.symbol}")
     section = rep.sections[titles.index(pick)]
 
-    st.markdown(f"#### {section.title}")
-    st.markdown(f"**原理**：{section.principle}")
-    st.markdown(f"**看看 {inst.code} 現在**（依資料自動產生）")
-    for line in section.reading:
-        st.markdown(f"- {line}")
-    st.markdown("**可能的解讀（沒有標準答案，請自己判斷）**")
-    for p in section.possibilities:
-        st.markdown(f"- {p}")
-    with st.expander("這一段用到的資料（已驗證事實）"):
-        st.dataframe(_facts_table(section.facts), hide_index=True, width="stretch")
-
-    if section.quiz:
-        q = section.quiz
-        st.markdown(f"**🧠 小測驗：{q.question}**")
-        choice = st.radio(q.question, q.options, index=None, horizontal=True, label_visibility="collapsed",
-                          key=f"quiz_{inst.symbol}_{section.key}_{rep.as_of}")
-        if choice is not None:
-            (st.success if choice == q.answer else st.warning)(
-                ("✅ 答對了！" if choice == q.answer else f"❌ 答案是「{q.answer}」。") + q.why)
-
-    _render_ai(rep, section)
+    render_section(rep, section)
 
     st.markdown("#### 比較不同時間週期")
     tf = rep.timeframes.copy()

@@ -14,7 +14,9 @@ from .facts import FactSheet
 
 # 技術分析的標準參數與門檻，屬於「定義」而不是資料，可以出現在說明中
 ALLOWED_CONSTANTS = {0, 1, 2, 3, 5, 9, 10, 12, 14, 20, 26, 30, 50, 60, 70, 80, 100, 120, 240, 250}
-_NUM = re.compile(r"(?<![\w.])[-+]?\d[\d,]*(?:\.\d+)?")
+# 前面不能是英數字（SMA20、Q3 是名稱的一部分）；中文字後面直接接的數字也要檢查，
+# 所以不能用 \w（在 Python 裡 \w 包含中文字）
+_NUM = re.compile(r"(?<![A-Za-z0-9_.])[-+]?\d[\d,]*(?:\.\d+)?")
 
 
 @dataclass
@@ -53,6 +55,7 @@ def _matches(x: float, dec: int, ref: float) -> bool:
     return False
 
 
+_TERM = re.compile(r"(?<![A-Za-z0-9_.,])\d[\d,]*\s*(?:張|天|日|年|季)")
 _ISO = re.compile(r"(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)")
 _MD = re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])")
 
@@ -81,6 +84,9 @@ def check_numbers(text: str, facts: FactSheet, extra_allowed: set[float] | None 
         if (int(m.group(1)), int(m.group(2)), None) not in known:
             bad.append(m.group(0))
     text = _MD.sub(" ", text)
+    # 事實「名稱」裡的定義（例如「400 張以上大戶」「近 90 天」）：只放行數字與單位都相同的寫法
+    terms = {re.sub(r"[\s,]", "", m.group(0)) for f in facts.facts.values() for m in _TERM.finditer(f.label)}
+    text = _TERM.sub(lambda m: " " if re.sub(r"[\s,]", "", m.group(0)) in terms else m.group(0), text)
     for raw, x, dec in _candidates(text):
         ax = abs(x)
         if ax in allowed or (ax.is_integer() and ax <= 12):   # 步驟編號、月份等小整數

@@ -69,7 +69,7 @@ def review(data: dict, facts: FactSheet) -> tuple[bool, str]:
     # 研究對象的股票代號（例如 2330、00631L）不是資料數字，查核前先移除
     code = facts.subject.split()[0] if facts.subject.strip() else ""
     if code:
-        text = re.sub(rf"(?<![\w.]){re.escape(code)}(?![\w.])", " ", text)
+        text = re.sub(rf"(?<![A-Za-z0-9_.]){re.escape(code)}(?![A-Za-z0-9_]|\.\d)", " ", text)
     g = check_numbers(text, facts)
     if not g.ok:
         return False, f"出現沒有資料依據的數字：{', '.join(g.unsupported[:5])}"

@@ -16,9 +16,10 @@ from core.indicators import enrich
 from core.instruments import Instrument, load_master
 from core.net import ProviderError, log
 from core.providers.base import DataKind, Quote
-from core.providers.registry import financial_provider, news_provider, price_provider
+from core.providers.registry import price_provider
 from core.quality import QualityReport, check
 from core.search import search
+from deep_ui import render_fundamental, render_news, render_ownership
 from tutor_ui import render_technical_tutor
 
 UP, DOWN, S1, S2 = "#e34948", "#0ca30c", "#2a78d6", "#eb6834"
@@ -74,14 +75,6 @@ def compact(v: float | None, unit: str, divisor: float = 1) -> str:
         if x >= size:
             return f"{x / size:,.1f}{suffix}"
     return f"{x:,.0f}"
-
-
-def fmt_fin(v: float, unit: str) -> str:
-    if pd.isna(v):
-        return "—"
-    if "/" in unit:                        # EPS
-        return f"{v:,.2f}"
-    return f"{v / 1e8:,.1f} 億" if unit == "TWD" else f"{v / 1e9:,.2f} B"
 
 
 # ---- 搜尋 --------------------------------------------------------------------
@@ -162,46 +155,6 @@ def render_chart(bars_frame: pd.DataFrame, title: str, tw: bool) -> None:
     st.plotly_chart(fig, width="stretch", theme="streamlit")
 
 
-def render_financials(inst: Instrument) -> None:
-    st.subheader("財報重點")
-    try:
-        fin = financial_provider(inst).get_financials(inst)
-    except ProviderError as e:
-        log.warning("財報取得失敗 %s：%s", inst.symbol, e)
-        st.info(f"⛔ 無法取得財報：{e.reason}")
-        return
-    if fin.kind == DataKind.UNAVAILABLE or not fin.items:
-        st.info(f"⛔ 無法取得財報。{fin.note}")
-        return
-    units = {i.metric: i.unit for i in fin.items}
-    t = fin.table().tail(8 if inst.market == "TW" else 5).iloc[::-1]
-    names = {"revenue": "營收", "gross_profit": "毛利", "operating_income": "營業利益", "net_income": "稅後淨利", "eps": "EPS"}
-    t = t[[c for c in names if c in t.columns]]
-    shown = pd.DataFrame({names[c]: [fmt_fin(v, units[c]) for v in t[c]] for c in t.columns},
-                         index=[f"{pe:%Y-%m-%d}（{p}）" for pe, p in t.index])
-    st.dataframe(shown, width="stretch")
-    unit_note = "金額單位：億元（新台幣）；EPS：元" if inst.market == "TW" else "金額單位：十億美元（B）；EPS：美元"
-    st.caption(f"⚪ 歷史資料　｜　來源：{fin.source}　｜　{fin.note}　｜　{unit_note}")
-
-
-def render_news(inst: Instrument) -> None:
-    st.subheader("相關新聞")
-    try:
-        items = news_provider(inst).get_news(inst, 8)
-    except ProviderError as e:
-        log.warning("新聞取得失敗 %s：%s", inst.symbol, e)
-        st.info(f"⛔ 無法取得新聞：{e.reason}")
-        return
-    if not items:
-        st.caption("目前沒有相關新聞。")
-        return
-    for n in items:
-        when = n.published_utc.astimezone(TAIPEI).strftime("%m/%d %H:%M") if n.published_utc else "時間不明"
-        st.markdown(f"- [{n.title}]({n.url})　<span style='color:gray;font-size:0.85em'>{when}（台北）・{n.source}</span>",
-                    unsafe_allow_html=True)
-    st.caption(f"來源：{news_provider(inst).name}。新聞只列標題與連結，內容請以原始網站為準。")
-
-
 def render_stock(inst: Instrument) -> None:
     st.button("← 回到搜尋", on_click=_clear)
     st.header(f"{inst.code} {inst.company_name}")
@@ -268,14 +221,11 @@ def render_stock(inst: Instrument) -> None:
         st.dataframe(table, width="stretch")
 
     st.divider()
-    render_technical_tutor(inst)
-    st.divider()
-
-    col_f, col_n = st.columns([1.2, 1])
-    with col_f:
-        render_financials(inst)
-    with col_n:
-        render_news(inst)
+    facets = {"📚 技術面": render_technical_tutor, "📑 財報與評價": render_fundamental, "🏦 法人與持股": render_ownership, "📰 新聞": render_news}
+    for tab, render in zip(st.tabs(list(facets), key=f"facet_{inst.symbol}", on_change="rerun"), facets.values()):
+        if tab.open:      # 只載入打開的面向
+            with tab:
+                render(inst)
     st.caption("本頁資料僅供學習與研究，不構成投資建議。")
 
 

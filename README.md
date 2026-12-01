@@ -16,6 +16,7 @@
 ├── market_overview.py  # 「儀表板」分頁：台股大盤與美股大盤
 ├── lessons.py          # 技術分析教學分頁（8 堂課、自動解讀、小測驗）
 ├── research.py         # 「個股研究」分頁：跨市場搜尋 → 個股研究頁（使用 Provider 層）
+├── deep_ui.py          # 個股研究頁的財報與評價、法人與持股、新聞
 ├── tutor_ui.py         # 個股研究頁的「技術分析教學」區塊（規則式解說＋AI 家教）
 ├── ui.py               # 儀表板與教學分頁共用的介面：選股、資料狀態列
 ├── core/               # 跨市場資料層（不依賴 Streamlit）
@@ -24,6 +25,8 @@
 │   ├── marketdata.py   #   抓日 K，產生原始價與還原價
 │   ├── validation.py   #   資料驗證：缺值、盤中、過期（含交易所假日）、異常跳動
 │   ├── indicators.py   #   技術指標
+│   ├── deep_data.py    #   財報、評價、籌碼的資料抓取
+│   ├── news_intel.py   #   新聞整理與總經官方公告
 │   ├── screener.py     #   每日篩選：條件、風險排除、歷史檢驗
 │   ├── market_index.py #   大盤指數（加權、櫃買、S&P 500、那斯達克、道瓊、費半、VIX）
 │   ├── providers/      #   Provider 層：base（統一介面）、sources（各家 API）、registry（台股／美股組合）
@@ -32,7 +35,7 @@
 │   ├── search.py       #   跨市場搜尋（代號、名稱、市場篩選）
 │   ├── calendars.py    #   交易日曆（台股用 FinMind 交易日清單）
 │   ├── net.py          #   限流、重試、快取、logging（遮蔽密鑰）
-│   ├── analysis/       #   分析模組：technical.py（8 大技術指標、多週期、歷史案例）
+│   ├── analysis/       #   分析模組：technical（技術面）、fundamental（財報與評價）、ownership（法人與持股）
 │   ├── ai/             #   AI 服務：facts（事實清單）、guard（數字查核）、tutor（AI 家教）、llm（廠商抽換）
 │   └── config_bridge.py #  從環境變數 / .env 讀 Key（只在伺服器端）
 ├── data/symbols/       # 代號主檔（證交所、櫃買中心、Nasdaq Trader 官方清單）
@@ -109,7 +112,8 @@ ua = get_key("SEC_USER_AGENT", required=True)   # 缺值會丟出 MissingKeyErro
 - 收盤價／最新價、成交量（台股以張與股顯示）、成交金額、資料日期，並標示時效：⚪ 歷史、🟡 延遲、⛔ 無法取得（免費來源都不是即時報價）
 - 資料時間同時顯示交易所當地時間與台北時間；資料來源與授權說明
 - 品質檢查結果，以及和第二來源的收盤價交叉比對（台股：證交所／櫃買中心官方；美股：FinMind）
-- 還原價／原始價 K 線、日 K 資料表、財報重點（台股季報、美股 10-K 年報）、相關新聞
+- 還原價／原始價 K 線、日 K 資料表
+- 四個面向分頁：技術面、財報與評價、法人與持股、新聞（只載入打開的那一個）
 - 網址可分享：`?symbol=TW:2330`、`?symbol=US:AAPL`
 - **📚 技術分析教學**：K 線、均線、MACD、RSI、KD、布林通道、成交量、支撐壓力。每一段都有原理、這檔股票的真實數據（規則式解讀）、不同可能性、已驗證事實表、小測驗；另有日／週／月多週期比較，以及這檔股票過去發生類似情況的歷史案例
 - **🤖 AI 家教**（選用、需要密碼）：設定 `GEMINI_API_KEY` 與 `AI_TUTOR_PASSWORD` 後，輸入密碼即可請 AI 用初學者的語言解釋；回答中的每個數字與日期都會被查核，對不上資料就不顯示。說明與 Gemini 使用限制見 [docs/AI.md](docs/AI.md)

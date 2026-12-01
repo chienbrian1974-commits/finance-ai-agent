@@ -61,6 +61,9 @@ LIMITS: dict[str, Limit] = {
     # Gemini：官方文件未公布這些模型的免費額度數字，先保守設定每 4 秒 1 次、每天 200 次（整個伺服器共用）
     "gemini": Limit(4.0, per_window=200, window=86400),
     "nasdaqtrader": Limit(1.0),
+    "tdcc": Limit(2.0),
+    "finra": Limit(1.0),
+    "macro": Limit(1.0),
 }
 
 

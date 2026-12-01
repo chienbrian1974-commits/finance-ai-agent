@@ -145,7 +145,7 @@ class FinMindNewsProvider(NewsDataProvider):
         for back in range(3):  # FinMind 每次只能查一天，往回最多查 3 天
             d = today - timedelta(days=back)
             for r in _finmind("TaiwanStockNews", data_id=inst.code, start_date=f"{d:%Y-%m-%d}"):
-                ts = pd.Timestamp(r["date"]).tz_localize(inst.timezone).tz_convert("UTC").to_pydatetime() if r.get("date") else None
+                ts = pd.Timestamp(r["date"]).tz_localize("UTC").to_pydatetime() if r.get("date") else None
                 items.append(NewsItem(r.get("title", ""), r.get("link", ""), ts, r.get("source") or self.name))
             if len(items) >= limit:
                 break
@@ -263,7 +263,7 @@ class YahooRssNewsProvider(NewsDataProvider):
                     ts = parsedate_to_datetime(e["published"]).astimezone(timezone.utc)
                 except (TypeError, ValueError):
                     ts = None
-            out.append(NewsItem(e.get("title", ""), e.get("link", ""), ts, self.name))
+            out.append(NewsItem(e.get("title", ""), e.get("link", ""), ts, self.name, e.get("summary", "")))
         return out
 
 

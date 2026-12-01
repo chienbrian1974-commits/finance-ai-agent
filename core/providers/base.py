@@ -106,6 +106,7 @@ class NewsItem:
     url: str
     published_utc: datetime | None
     source: str
+    summary: str = ""   # 來源提供的摘要
 
 
 class PriceProvider(ABC):
