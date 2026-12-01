@@ -1,0 +1,161 @@
+supplier,customer,item,source
+JP:6752,US:TSLA,電池芯,tsla10k
+CN:300750,US:TSLA,電池芯,tsla10k
+KR:005930,US:TSLA,合作製造 AI 推論與訓練晶片,tsla10k
+TW:2382,US:TSLA,,tn2024
+TW:4938,US:TSLA,,tn2024
+TW:5243,US:TSLA,,tn2024
+TW:3665,US:TSLA,,tn2024
+TW:3665,US:TSLA,電源管理線束、充電裝置,cna202007
+TW:1536,US:TSLA,減速齒輪箱關鍵零件（市場說法）,cna202007
+TW:1525,US:TSLA,傳動軸（經由廣州恩梯恩裕隆）,cna202007
+TW:1586,US:TSLA,繼電器底座,cna202007
+TW:4551,US:TSLA,,cna202002
+TW:2066,US:TSLA,,cna202002
+TW:3481,US:TSLA,,cna202002
+TW:2421,US:TSLA,,cna202002
+TW:2308,US:TSLA,,cna202002
+TW:2330,US:NVDA,晶圓代工,nvda10k
+KR:005930,US:NVDA,晶圓代工,nvda10k
+KR:000660,US:NVDA,記憶體,nvda10k
+US:MU,US:NVDA,記憶體,nvda10k
+KR:005930,US:NVDA,記憶體,nvda10k
+TW:2317,US:NVDA,組裝、測試與封裝,nvda10k
+TW:3231,US:NVDA,組裝、測試與封裝,nvda10k
+US:FN,US:NVDA,組裝、測試與封裝,nvda10k
+TW:2330,US:AMD,晶圓代工,amd10k
+US:GFS,US:AMD,晶圓代工,amd10k
+TW:2303,US:AMD,晶圓代工,amd10k
+KR:005930,US:AMD,晶圓代工（可程式邏輯產品）,amd10k
+CN:002156,US:AMD,封裝測試,amd10k
+TW:3711,US:AMD,封裝測試（子公司矽品 SPIL）,amd10k
+TW:2449,US:AMD,封裝測試,amd10k
+TW:2330,US:AVGO,晶圓代工,avgo10k
+TW:2330,US:AVGO,封裝測試,avgo10k
+TW:3711,US:AVGO,封裝測試,avgo10k
+TW:2317,US:AVGO,封裝測試,avgo10k
+US:AMKR,US:AVGO,封裝測試,avgo10k
+TW:2330,US:QCOM,晶圓代工,qcom10k
+KR:005930,US:QCOM,晶圓代工,qcom10k
+US:GFS,US:QCOM,晶圓代工,qcom10k
+US:MU,US:QCOM,記憶體,qcom10k
+KR:005930,US:QCOM,記憶體,qcom10k
+US:AMKR,US:QCOM,封裝測試,qcom10k
+TW:3711,US:QCOM,封裝測試,qcom10k
+X:STATS,US:QCOM,封裝測試,qcom10k
+US:GFS,US:CRUS,晶圓代工,crus10k
+TW:2330,US:CRUS,晶圓代工,crus10k
+TW:3711,US:CRUS,封裝測試,crus10k
+US:AMKR,US:CRUS,封裝測試,crus10k
+X:STATS,US:CRUS,封裝測試,crus10k
+X:SFA,US:CRUS,封裝測試,crus10k
+US:CRUS,US:AAPL,最大終端客戶（占營收約 91%，經由代工廠採購）,crus10k
+US:SWKS,US:AAPL,主要客戶（經由經銷商與代工廠）,swks10k
+US:AMKR,US:AAPL,封裝測試（占營收 29.8%）,amkr10k
+US:AMKR,US:QCOM,封裝測試（占營收 11.1%）,amkr10k
+US:QCOM,US:AAPL,主要客戶（占營收 10% 以上）,qcom10k
+US:QCOM,KR:005930,主要客戶（占營收 10% 以上）,qcom10k
+US:FN,US:CSCO,主要客戶（占營收 19.9%）,fn10k
+US:FN,US:NVDA,主要客戶（占營收 16.3%）,fn10k
+US:FN,US:NOK,主要客戶（占營收 10.7%）,fn10k
+US:FN,US:AMZN,主要客戶（占營收 10.5%）,fn10k
+US:LRCX,US:MU,半導體設備（主要客戶）,lrcx10k
+US:LRCX,KR:005930,半導體設備（主要客戶）,lrcx10k
+US:LRCX,KR:000660,半導體設備（主要客戶）,lrcx10k
+US:LRCX,TW:2330,半導體設備（主要客戶）,lrcx10k
+US:KLAC,TW:2330,製程控制設備（占營收 10% 以上）,klac10k
+US:ENTG,TW:2330,半導體材料（占營收 16%）,entg10k
+US:UCTT,US:AMAT,主要客戶（占營收 10% 以上）,uctt10k
+US:UCTT,US:LRCX,主要客戶（占營收 10% 以上）,uctt10k
+US:ICHR,US:LRCX,主要客戶,ichr10k
+US:ICHR,US:AMAT,主要客戶,ichr10k
+US:ICHR,US:ASML,主要客戶,ichr10k
+US:CRWV,US:MSFT,雲端運算（占營收約 67%）,crwv10k
+US:CRWV,US:META,雲端運算（合約客戶）,crwv10k
+US:CRWV,X:OPENAI,雲端運算（合約客戶）,crwv10k
+US:NVDA,US:CRWV,GPU 系統,crwv10k
+US:AVGO,US:ANET,交換器晶片,anet10k
+TW:2330,US:CRDO,晶圓代工,crdo10k
+TW:2330,US:ALAB,晶圓代工（唯一）,alab10k
+TW:2330,US:SIMO,晶圓代工,simo20f
+US:CLS,US:AMZN,通訊與雲端設備代工,cls10k
+US:CLS,US:META,通訊與雲端設備代工,cls10k
+US:CLS,US:GOOGL,通訊與雲端設備代工,cls10k
+US:CLS,US:CIEN,通訊與雲端設備代工,cls10k
+US:CLS,US:DELL,通訊與雲端設備代工,cls10k
+US:CLS,US:HPE,通訊與雲端設備代工,cls10k
+US:CLS,US:IBM,通訊與雲端設備代工,cls10k
+US:CLS,US:AMAT,先進技術代工,cls10k
+US:CLS,US:LRCX,先進技術代工,cls10k
+TW:2303,TW:2454,晶圓代工,umc20f
+TW:2303,TW:2379,晶圓代工,umc20f
+TW:2303,TW:3034,晶圓代工,umc20f
+TW:2303,US:TXN,晶圓代工,umc20f
+TW:2303,US:INTC,晶圓代工,umc20f
+US:AOSL,TW:2324,功率半導體,aosl10k
+US:AOSL,TW:2317,功率半導體,aosl10k
+US:AOSL,TW:2382,功率半導體,aosl10k
+US:AOSL,TW:3231,功率半導體,aosl10k
+US:AOSL,TW:2308,功率半導體,aosl10k
+US:AMD,X:OPENAI,GPU（採購合約）,amd10k
+US:AMD,US:SONY,遊戲主機半客製晶片,amd10k
+US:AMD,US:MSFT,遊戲主機半客製晶片,amd10k
+US:AMD,X:VALVE,遊戲主機半客製晶片,amd10k
+X:ABLECOM,US:SMCI,代工設計與製造,smci10k
+TW:2330,US:AAPL,,aapl_list
+TW:2317,US:AAPL,,aapl_list
+TW:4938,US:AAPL,,aapl_list
+TW:2382,US:AAPL,,aapl_list
+TW:2324,US:AAPL,,aapl_list
+TW:3231,US:AAPL,,aapl_list
+TW:3008,US:AAPL,,aapl_list
+TW:6456,US:AAPL,,aapl_list
+TW:2474,US:AAPL,,aapl_list
+TW:2308,US:AAPL,,aapl_list
+TW:2392,US:AAPL,,aapl_list
+TW:4958,US:AAPL,,aapl_list
+TW:3037,US:AAPL,,aapl_list
+TW:8046,US:AAPL,,aapl_list
+TW:6269,US:AAPL,,aapl_list
+TW:2313,US:AAPL,,aapl_list
+TW:2367,US:AAPL,,aapl_list
+TW:6176,US:AAPL,,aapl_list
+TW:2301,US:AAPL,,aapl_list
+TW:6121,US:AAPL,,aapl_list
+TW:3211,US:AAPL,,aapl_list
+TW:2327,US:AAPL,,aapl_list
+TW:4966,US:AAPL,,aapl_list
+TW:3376,US:AAPL,,aapl_list
+TW:4915,US:AAPL,,aapl_list
+TW:3406,US:AAPL,,aapl_list
+TW:3711,US:AAPL,,aapl_list
+US:AVGO,US:AAPL,,aapl_list
+US:QCOM,US:AAPL,,aapl_list
+US:SWKS,US:AAPL,,aapl_list
+US:CRUS,US:AAPL,,aapl_list
+US:TXN,US:AAPL,,aapl_list
+US:MU,US:AAPL,,aapl_list
+US:GLW,US:AAPL,,aapl_list
+US:COHR,US:AAPL,,aapl_list
+US:LITE,US:AAPL,,aapl_list
+US:AMKR,US:AAPL,,aapl_list
+US:ADI,US:AAPL,,aapl_list
+US:STM,US:AAPL,,aapl_list
+US:NXPI,US:AAPL,,aapl_list
+US:ON,US:AAPL,,aapl_list
+US:MMM,US:AAPL,,aapl_list
+US:INTC,US:AAPL,,aapl_list
+US:JBL,US:AAPL,,aapl_list
+US:WDC,US:AAPL,,aapl_list
+US:KN,US:AAPL,,aapl_list
+US:SONY,US:AAPL,,aapl_list
+JP:6762,US:AAPL,,aapl_list
+JP:6981,US:AAPL,,aapl_list
+JP:6770,US:AAPL,,aapl_list
+KR:000660,US:AAPL,,aapl_list
+KR:373220,US:AAPL,,aapl_list
+KR:009150,US:AAPL,,aapl_list
+CN:002475,US:AAPL,,aapl_list
+CN:002241,US:AAPL,,aapl_list
+X:BOSCH,US:AAPL,,aapl_list
+KR:005930,US:AAPL,,aapl_list

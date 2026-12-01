@@ -40,6 +40,6 @@ def test_failures_are_not_cached():
     assert memo(("t", 1), 60, lambda: 7) == 7
 
 
-@pytest.mark.parametrize("name", ["ui.py", "tutor_ui.py", "research.py", "market_overview.py", "lessons.py"])
+@pytest.mark.parametrize("name", ["ui.py", "tutor_ui.py", "research.py", "market_overview.py", "lessons.py", "overview_ui.py", "supply_ui.py"])
 def test_custom_classes_are_not_pickled_by_streamlit_cache(name):
     assert "st.cache_data" not in (ROOT / name).read_text().replace("不要用 st.cache_data", "")

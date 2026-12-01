@@ -224,6 +224,7 @@ def render_stock_chart() -> None:
 
 
 from focus import render_focus  # noqa: E402
+from supply_ui import render_supply_chain  # noqa: E402
 from market_overview import render_overview  # noqa: E402
 from research import render_research  # noqa: E402
 
@@ -243,6 +244,7 @@ TABS = {
     "📊 儀表板": (render_overview,),
     "⭐ 今日焦點股": (render_focus,),
     "🔎 個股研究": (render_research,),
+    "🔗 供應鏈": (render_supply_chain,),
     "📈 個股圖表": (render_stock_chart,),
     "🎓 技術分析教學": (render_learning, PERIODS),
 }

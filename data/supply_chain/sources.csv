@@ -1,0 +1,28 @@
+id,type,title,date,url
+tsla10k,公司文件,Tesla 2025 年度 10-K 年報,2026-01-29,https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm
+nvda10k,公司文件,NVIDIA 2026 會計年度 10-K 年報,2026-02-25,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+amd10k,公司文件,AMD 2025 年度 10-K 年報,2026-02-04,https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm
+avgo10k,公司文件,Broadcom 2025 會計年度 10-K 年報,2025-12-18,https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm
+qcom10k,公司文件,Qualcomm 2026 會計年度 10-K 年報,2026-11-04,https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm
+crus10k,公司文件,Cirrus Logic 2026 會計年度 10-K 年報,2026-05-21,https://www.sec.gov/Archives/edgar/data/772406/000077240626000018/crus-20260328.htm
+swks10k,公司文件,Skyworks 2026 會計年度 10-K 年報,2026-11-10,https://www.sec.gov/Archives/edgar/data/4127/000000412726000055/swks-20261002.htm
+amkr10k,公司文件,Amkor 2025 年度 10-K 年報,2026-02-20,https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/amkr-20251231.htm
+fn10k,公司文件,Fabrinet 2026 會計年度 10-K 年報,2026-08-18,https://www.sec.gov/Archives/edgar/data/1408710/000140871026000028/fn-20260626.htm
+lrcx10k,公司文件,Lam Research 2026 會計年度 10-K 年報,2026-08-07,https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm
+klac10k,公司文件,KLA 2026 會計年度 10-K 年報,2026-08-06,https://www.sec.gov/Archives/edgar/data/319201/000031920126000027/klac-20260630.htm
+entg10k,公司文件,Entegris 2025 年度 10-K 年報,2026-02-11,https://www.sec.gov/Archives/edgar/data/1101302/000110130226000012/entg-20251231.htm
+uctt10k,公司文件,Ultra Clean 2025 年度 10-K 年報,2026-02-23,https://www.sec.gov/Archives/edgar/data/1275014/000162828026010744/uctt-20251226.htm
+ichr10k,公司文件,Ichor 2025 年度 10-K 年報,2026-02-20,https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm
+crwv10k,公司文件,CoreWeave 2025 年度 10-K 年報,2026-03-02,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm
+anet10k,公司文件,Arista 2025 年度 10-K 年報,2026-02-17,https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm
+crdo10k,公司文件,Credo 2026 會計年度 10-K 年報,2026-06-15,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+alab10k,公司文件,Astera Labs 2025 年度 10-K 年報,2026-02-20,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/alab-20251231.htm
+cls10k,公司文件,Celestica 2025 年度 10-K 年報,2026-02-27,https://www.sec.gov/Archives/edgar/data/1030894/000103089426000011/cls-20251231.htm
+umc20f,公司文件,聯電 2025 年度 20-F 年報,2026-04-30,https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm
+simo20f,公司文件,慧榮 2025 年度 20-F 年報,2026-04-30,https://www.sec.gov/Archives/edgar/data/1329394/000119312526197184/d17718d20f.htm
+aosl10k,公司文件,Alpha & Omega 2026 會計年度 10-K 年報,2026-08-27,https://www.sec.gov/Archives/edgar/data/1387467/000162828026059261/aosl-20260630.htm
+smci10k,公司文件,Supermicro 2026 會計年度 10-K 年報,2026-08-31,https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm
+aapl_list,公司文件,Apple 供應商名單（2023 會計年度）,2024-04-01,https://s203.q4cdn.com/367071867/files/doc_downloads/2024/04/Apple-Supplier-List.pdf
+tn2024,媒體報導,科技新報：特斯拉台灣供應鏈,2024-11-28,https://finance.technews.tw/2024/11/28/teslas-taiwanese-supply-chain-is-under-pressure/
+cna202007,媒體報導,中央社：特斯拉台灣供應鏈,2020-07-03,https://www.cna.com.tw/news/afe/202007030036.aspx
+cna202002,媒體報導,中央社：特斯拉台灣供應鏈,2020-02-12,https://www.cna.com.tw/news/afe/202002120049.aspx

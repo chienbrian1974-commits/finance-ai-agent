@@ -20,6 +20,8 @@ from core.providers.registry import price_provider
 from core.quality import QualityReport, check
 from core.search import search
 from deep_ui import render_fundamental, render_news, render_ownership
+from overview_ui import render_overview_card
+from supply_ui import render_supply_facet
 from tutor_ui import render_technical_tutor
 
 UP, DOWN, S1, S2 = "#e34948", "#0ca30c", "#2a78d6", "#eb6834"
@@ -199,6 +201,9 @@ def render_stock(inst: Instrument) -> None:
     except ProviderError as e:
         st.caption(f"交叉比對：第二來源暫時無法取得（{e.reason}）。")
 
+    # 總覽放在圖表上方；先佔位、最後才填，抓資料時不會擋住下面的圖表
+    overview_slot = st.container()
+    st.divider()
     basis = "還原價" if base is bars.adjusted else "原始價"
     if adjusted and bars.adjusted is None:
         st.caption("無法取得還原係數，圖表改用原始價。")
@@ -221,11 +226,15 @@ def render_stock(inst: Instrument) -> None:
         st.dataframe(table, width="stretch")
 
     st.divider()
-    facets = {"📚 技術面": render_technical_tutor, "📑 財報與評價": render_fundamental, "🏦 法人與持股": render_ownership, "📰 新聞": render_news}
+    facets = {"📚 技術面": render_technical_tutor, "📑 財報與評價": render_fundamental, "🏦 法人與持股": render_ownership, "📰 新聞": render_news,
+              "🔗 供應鏈": render_supply_facet}
     for tab, render in zip(st.tabs(list(facets), key=f"facet_{inst.symbol}", on_change="rerun"), facets.values()):
         if tab.open:      # 只載入打開的面向
             with tab:
                 render(inst)
+    q = quote_from(bars.frame, inst, bars.source)
+    with overview_slot:
+        render_overview_card(inst, f"{q.price:,.2f} {inst.currency}", change, f"{q.session_date:%Y-%m-%d} {'盤中延遲' if q.kind == DataKind.DELAYED else '收盤'}")
     st.caption("本頁資料僅供學習與研究，不構成投資建議。")
 
 

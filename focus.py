@@ -55,7 +55,7 @@ def render_focus() -> None:
                "請把它當成研究的起點，點「研究 →」看完整資料後自己判斷。")
     market = {"台股": "TW", "美股": "US"}[st.radio("市場", ["台股", "美股"], horizontal=True, key="focus_market")]
     try:
-        with st.spinner("篩選中，第一次約需 10～20 秒…"):
+        with st.spinner("篩選中，第一次約需 30～60 秒…"):
             res = screen(market)
     except ProviderError as e:
         st.error(f"⛔ 目前無法產生名單：{e.reason}。資料不完整時不會列出股票。")
