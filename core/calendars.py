@@ -26,7 +26,7 @@ def tw_trading_days() -> tuple[date, date, frozenset[date]] | None:
     start = date.today() - timedelta(days=800)
     try:
         body = http_get("finmind", FINMIND_URL, params={"dataset": "TaiwanStockTradingDate",
-                                                        "start_date": f"{start:%Y-%m-%d}"}, timeout=60).json()
+                                                        "start_date": f"{start:%Y-%m-%d}"}, timeout=(6, 30)).json()
         days = frozenset(date.fromisoformat(r["date"]) for r in body.get("data", []))
     except (ProviderError, ValueError, KeyError) as e:
         log.warning("台股交易日清單取得失敗，改用 XTAI 行事曆：%s", e)

@@ -142,7 +142,7 @@ RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
 def http_get(source: str, url: str, *, params: dict | None = None, headers: dict | None = None,
-             timeout: float = 30, retries: int = 2) -> requests.Response:
+             timeout: float | tuple[float, float] = 30, retries: int = 2) -> requests.Response:
     """GET，含限流與暫時性錯誤重試。永久性錯誤（404、401…）直接拋出 ProviderError。"""
     last_err = ""
     for attempt in range(retries + 1):

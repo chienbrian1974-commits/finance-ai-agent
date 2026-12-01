@@ -15,6 +15,7 @@ from plotly.subplots import make_subplots
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 from core.indicators import enrich
+from core.net import cache as net_cache
 from ui import footer_master_note, load_prices, pick_instrument, render_status, validate
 
 warnings.filterwarnings("ignore")
@@ -123,15 +124,6 @@ from lessons import render_learning  # noqa: E402
 
 with st.sidebar:
     st.header("📈 市場儀表板")
-    st.caption("以下設定用在「儀表板」分頁；「技術分析教學」分頁有自己的代號欄位。")
-    raw = st.text_input("股票代號或名稱", value="AAPL",
-                        help="台股：2330、00631L、6488；美股：AAPL、BRK.B、SPY；也可以輸入公司名稱，例如 台積電")
-    dash_inst = pick_instrument(raw, "dash")
-    period_label = st.selectbox("期間", list(PERIODS), index=2)
-    adjusted = st.toggle("還原權值（除權息調整）", value=True,
-                         help="開啟：用還原價畫圖與計算指標，除息缺口不會被誤判成下跌（建議）。關閉：顯示交易所實際成交價。")
-    show_news = st.toggle("顯示新聞與情緒", value=True)
-    st.divider()
     btc = load_btc()
     if btc:
         st.metric(f"BTC/USDT（{btc[0]}）", f"{btc[1]:,.0f}")
@@ -139,13 +131,23 @@ with st.sidebar:
         st.caption("BTC 價格暫時抓不到")
     if st.button("重新整理資料"):
         st.cache_data.clear()
+        net_cache.clear()
         st.rerun()
-    st.caption("資料來源：Yahoo Finance、證交所、櫃買中心、Nasdaq Trader、交易所公開 API。僅供學習與研究，不構成投資建議。")
+    st.caption("資料來源：Yahoo Finance、證交所、櫃買中心、FinMind、Nasdaq Trader、交易所公開 API。僅供學習與研究，不構成投資建議。")
 
 
-def render_dashboard() -> None:
+def render_stock_chart() -> None:
+    """個股圖表：K 線、均線、RSI、MACD、除權息事件、新聞情緒。"""
+    c1, c2 = st.columns([2, 1])
+    raw = c1.text_input("股票代號或名稱", value="AAPL", key="dash_symbol",
+                        help="台股：2330、00631L、6488；美股：AAPL、BRK.B、SPY；也可以輸入公司名稱，例如 台積電")
+    period_label = c2.selectbox("期間", list(PERIODS), index=2, key="dash_period")
+    t1, t2 = st.columns(2)
+    adjusted = t1.toggle("還原權值（除權息調整）", value=True, key="dash_adj",
+                         help="開啟：用還原價畫圖與計算指標，除息缺口不會被誤判成下跌（建議）。關閉：顯示交易所實際成交價。")
+    show_news = t2.toggle("顯示新聞與情緒", value=True, key="dash_news")
+    dash_inst = pick_instrument(raw, "dash")
     if dash_inst is None:
-        st.info("請在左側輸入股票代號或公司名稱。")
         return
 
     with st.spinner("抓取資料中…"):
@@ -221,12 +223,15 @@ def render_dashboard() -> None:
     footer_master_note()
 
 
+from market_overview import render_overview  # noqa: E402
 from research import render_research  # noqa: E402
 
-tab_dash, tab_research, tab_learn = st.tabs(["📊 儀表板", "🔎 個股研究", "🎓 技術分析教學"])
+tab_dash, tab_research, tab_chart, tab_learn = st.tabs(["📊 儀表板", "🔎 個股研究", "📈 個股圖表", "🎓 技術分析教學"])
 with tab_dash:
-    render_dashboard()
+    render_overview()
 with tab_research:
     render_research()
+with tab_chart:
+    render_stock_chart()
 with tab_learn:
     render_learning(PERIODS)

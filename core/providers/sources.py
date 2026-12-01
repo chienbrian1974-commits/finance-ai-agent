@@ -79,7 +79,7 @@ FINMIND_URL = "https://api.finmindtrade.com/api/v4/data"
 def _finmind(dataset: str, **params) -> list[dict]:
     token = get_key("FINMIND_TOKEN")
     headers = {"Authorization": f"Bearer {token}"} if token else None
-    resp = http_get("finmind", FINMIND_URL, params={"dataset": dataset, **params}, headers=headers, timeout=60)
+    resp = http_get("finmind", FINMIND_URL, params={"dataset": dataset, **params}, headers=headers, timeout=(6, 30))
     body = resp.json()
     if body.get("status") != 200:
         # 402 = 超過 FinMind 免費額度

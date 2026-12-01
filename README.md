@@ -11,7 +11,8 @@
 ├── .env.example        # 變數名稱與說明（沒有值）
 ├── .gitignore
 ├── .mcp.json           # Claude Code 專案層級 MCP Server 設定（不含 Key 明文）
-├── app.py              # 市場儀表板（Streamlit 網頁 App）：儀表板＋技術分析教學兩個分頁
+├── app.py              # Streamlit 網頁 App：儀表板、個股研究、個股圖表、技術分析教學四個分頁
+├── market_overview.py  # 「儀表板」分頁：台股大盤與美股大盤
 ├── lessons.py          # 技術分析教學分頁（8 堂課、自動解讀、小測驗）
 ├── research.py         # 「個股研究」分頁：跨市場搜尋 → 個股研究頁（使用 Provider 層）
 ├── tutor_ui.py         # 個股研究頁的「技術分析教學」區塊（規則式解說＋AI 家教）
@@ -22,6 +23,7 @@
 │   ├── marketdata.py   #   抓日 K，產生原始價與還原價
 │   ├── validation.py   #   資料驗證：缺值、盤中、過期（含交易所假日）、異常跳動
 │   ├── indicators.py   #   技術指標
+│   ├── market_index.py #   大盤指數（加權、櫃買、S&P 500、那斯達克、道瓊、費半、VIX）
 │   ├── providers/      #   Provider 層：base（統一介面）、sources（各家 API）、registry（台股／美股組合）
 │   ├── normalize.py    #   各來源 → 統一欄位（股數、成交金額、UTC 時間、時效類別）
 │   ├── quality.py      #   正規化資料的品質檢查
@@ -76,10 +78,19 @@ ua = get_key("SEC_USER_AGENT", required=True)   # 缺值會丟出 MissingKeyErro
 
 會自動打開瀏覽器到 http://localhost:8501；要關掉就在終端機按 Ctrl+C。
 
-- 左側輸入代號：美股輸入代號（AAPL、NVDA），台股輸入數字（2330、0050；先試上市 `.TW`，再試上櫃 `.TWO`）
+### 儀表板分頁：台股與美股大盤
+
+- 台股：加權指數、櫃買指數（含成交金額，並與證交所／櫃買中心官方收盤比對）
+- 美股：S&P 500、那斯達克綜合、道瓊工業、費城半導體、VIX（Yahoo 的指數成交量口徑不一致，不顯示）
+- 各指數可看 K 線、月線、季線；另有台美股走勢比較（起點 = 100）
+- 每個指數獨立載入，其中一個來源失敗只會顯示「無法取得」
+
+### 個股圖表分頁
+
+- 輸入代號：美股輸入代號（AAPL、NVDA），台股輸入數字（2330、0050；先試上市 `.TW`，再試上櫃 `.TWO`）
 - K 線＋SMA20／SMA60、成交量、RSI(14)、MACD；顏色依台股慣例紅漲綠跌
 - Yahoo Finance 新聞標題＋VADER 情緒分數（只評英文標題）、BTC/USDT 即時價
-- 資料快取 5 分鐘，左側「重新整理資料」可強制更新
+- 資料快取 5～15 分鐘（官方收盤 30 分鐘），左側「重新整理資料」可強制更新
 - 盤中顯示的是即時價；Yahoo 偶爾會給當天不完整的資料（收盤價空白），這時會顯示前一個完整交易日
 
 ### 個股研究分頁
