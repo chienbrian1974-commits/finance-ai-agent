@@ -251,7 +251,9 @@ def _tw(inst: Instrument) -> SectionReport:
                             ["本益比高可能代表市場預期成長，也可能只是太貴；本益比低可能便宜，也可能是市場預期獲利下滑。",
                              "景氣循環股在獲利最高峰時本益比反而最低，容易誤判。"], fs))
     tables["quarters"] = pd.DataFrame({"營收（億元）": inc["Revenue"] / YI, "毛利率%": n["gross"], "營業利益率%": n["op"], "淨利率%": n["net"],
-                                       "EPS（元）": inc.get("EPS", np.nan)}, index=inc.index).tail(12)
+                                       "EPS（元）": inc.get("EPS", np.nan),
+                                       # 一般說的稅後純益是「歸屬母公司業主」，和 EPS 同一口徑
+                                       "稅後純益（億元）": own / YI if own is not None else np.nan}, index=inc.index).tail(12)
     out = [s for s in secs if s]
     return SectionReport(inst, inc.index[-1], out, b.all, tables, rep_un,
                          ["台股財報為單季；現金流量表原為年初至今累計，已還原成單季再加總近四季。", "FinMind 資料限非商業用途。"])
@@ -344,5 +346,6 @@ def _us(inst: Instrument) -> SectionReport:
         secs.append(Section("value", "評價", "本益比＝股價 ÷ 每股盈餘。這裡用最近一個「完整會計年度」的 EPS，如果之後幾季獲利變化很大，會和一般網站的近四季本益比不同。",
                             lines, ["本益比高可能代表市場預期成長，也可能只是太貴。", "景氣循環股在獲利最高峰時本益比反而最低，容易誤判。"], fs))
     t = pd.DataFrame({"營收（億美元）": rev / M, "毛利率%": m["gross"], "營業利益率%": m["op"], "淨利率%": m["net"],
-                      "EPS（USD）": eps.reindex(rev.index)}).tail(6)
+                      "EPS（USD）": eps.reindex(rev.index),
+                      "稅後純益（億美元）": ni.reindex(rev.index) / M}).tail(6)
     return SectionReport(inst, d, [s for s in secs if s], b.all, {"quarters": t}, un, ["美股使用 10-K 年報；同一段的數字都取自同一個會計年度。"])

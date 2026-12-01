@@ -21,6 +21,7 @@ from core.quality import QualityReport, check
 from core.search import search
 from deep_ui import render_fundamental, render_news, render_ownership
 from chat_ui import render_chat
+from infographic_ui import render_infographic
 from learn_ui import render_learn, render_quiz, render_report
 from overview_ui import render_overview_card
 from supply_ui import render_supply_facet
@@ -247,7 +248,8 @@ def render_stock(inst: Instrument) -> None:
 
     st.divider()
     facets = {"📚 技術面": render_technical_tutor, "📑 財報與評價": render_fundamental, "🏦 法人與持股": render_ownership, "📰 新聞": render_news,
-              "🔗 供應鏈": render_supply_facet, "📋 綜合報告": render_report, "💬 問 AI": render_chat}
+              "🔗 供應鏈": render_supply_facet, "🖼️ 財報圖卡": render_infographic,
+              "📋 綜合報告": render_report, "💬 問 AI": render_chat}
     for tab, render in zip(st.tabs(list(facets), key=f"facet_{inst.symbol}", on_change="rerun"), facets.values()):
         if tab.open:      # 只載入打開的面向
             with tab:
