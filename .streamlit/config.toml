@@ -23,7 +23,7 @@ backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f5f7fa"
 
 [theme.dark]
-primaryColor = "#7aa7ff"
+primaryColor = "#4a78dd"
 backgroundColor = "#0f1624"
 secondaryBackgroundColor = "#1a2436"
 textColor = "#e5e9f0"
