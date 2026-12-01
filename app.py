@@ -223,6 +223,7 @@ def render_stock_chart() -> None:
     footer_master_note()
 
 
+from focus import render_focus  # noqa: E402
 from market_overview import render_overview  # noqa: E402
 from research import render_research  # noqa: E402
 
@@ -240,6 +241,7 @@ def _safe(render, *args) -> None:
 # on_change="rerun"：只執行目前打開的分頁，其他分頁不會在背景抓資料
 TABS = {
     "📊 儀表板": (render_overview,),
+    "⭐ 今日焦點股": (render_focus,),
     "🔎 個股研究": (render_research,),
     "📈 個股圖表": (render_stock_chart,),
     "🎓 技術分析教學": (render_learning, PERIODS),

@@ -11,7 +11,8 @@
 ├── .env.example        # 變數名稱與說明（沒有值）
 ├── .gitignore
 ├── .mcp.json           # Claude Code 專案層級 MCP Server 設定（不含 Key 明文）
-├── app.py              # Streamlit 網頁 App：儀表板、個股研究、個股圖表、技術分析教學四個分頁
+├── app.py              # Streamlit 網頁 App：儀表板、今日焦點股、個股研究、個股圖表、技術分析教學
+├── focus.py            # 「今日焦點股」分頁（條件篩選，不是投資建議）
 ├── market_overview.py  # 「儀表板」分頁：台股大盤與美股大盤
 ├── lessons.py          # 技術分析教學分頁（8 堂課、自動解讀、小測驗）
 ├── research.py         # 「個股研究」分頁：跨市場搜尋 → 個股研究頁（使用 Provider 層）
@@ -23,6 +24,7 @@
 │   ├── marketdata.py   #   抓日 K，產生原始價與還原價
 │   ├── validation.py   #   資料驗證：缺值、盤中、過期（含交易所假日）、異常跳動
 │   ├── indicators.py   #   技術指標
+│   ├── screener.py     #   每日篩選：條件、風險排除、歷史檢驗
 │   ├── market_index.py #   大盤指數（加權、櫃買、S&P 500、那斯達克、道瓊、費半、VIX）
 │   ├── providers/      #   Provider 層：base（統一介面）、sources（各家 API）、registry（台股／美股組合）
 │   ├── normalize.py    #   各來源 → 統一欄位（股數、成交金額、UTC 時間、時效類別）
@@ -84,6 +86,13 @@ ua = get_key("SEC_USER_AGENT", required=True)   # 缺值會丟出 MissingKeyErro
 - 美股：S&P 500、那斯達克綜合、道瓊工業、費城半導體、VIX（Yahoo 的指數成交量口徑不一致，不顯示）
 - 各指數可看 K 線、月線、季線；另有台美股走勢比較（起點 = 100）
 - 每個指數獨立載入，其中一個來源失敗只會顯示「無法取得」
+
+### 今日焦點股分頁
+
+- 依固定、公開的條件篩選（趨勢偏強、量增上漲、跌深轉強、台股評價偏低），每檔列出符合的條件與風險
+- 台股排除官方注意股／處置股，且收盤必須與官方一致；取不到風險名單時不產生名單
+- 每個條件附上約 2 年的歷史檢驗，與「同一批股票任意一天」比較
+- 這是篩選結果，不是投資建議；美股範圍是 `data/symbols/us_large.csv` 的固定快照
 
 ### 個股圖表分頁
 

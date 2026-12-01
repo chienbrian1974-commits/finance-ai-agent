@@ -1,0 +1,101 @@
+code,name
+AAPL,Apple Inc.
+MSFT,Microsoft Corporation
+NVDA,NVIDIA Corporation
+GOOGL,Alphabet Inc.
+AMZN,"Amazon.com, Inc."
+META,"Meta Platforms, Inc."
+TSLA,"Tesla, Inc."
+AVGO,Broadcom Inc.
+LLY,Eli Lilly and Company
+BRK.B,Berkshire Hathaway Inc. New
+WMT,Walmart Inc.
+JPM,JP Morgan Chase & Co.
+SKHY,SK hynix Inc. - American Depositary Shares
+V,Visa Inc.
+MU,"Micron Technology, Inc."
+AMD,"Advanced Micro Devices, Inc."
+JNJ,Johnson & Johnson
+XOM,ExxonMobil Holdings Corporation
+MA,Mastercard Incorporated
+ABBV,AbbVie Inc.
+ASML,ASML Holding N.V. - New York Registry Shares
+COST,Costco Wholesale Corporation
+KO,Coca-Cola Company (The)
+PLTR,Palantir Technologies Inc.
+CVX,Chevron Corporation
+PG,Procter & Gamble Company (The)
+CSCO,"Cisco Systems, Inc."
+HD,"Home Depot, Inc. (The)"
+MRK,"Merck & Company, Inc. Common Stock (new)"
+BAC,Bank of America Corporation
+GE,GE Aerospace
+ORCL,Oracle Corporation
+UNH,UnitedHealth Group Incorporated Common Stock (DE)
+INTC,Intel Corporation
+PANW,"Palo Alto Networks, Inc."
+PM,Philip Morris International Inc
+NVS,Novartis AG
+AZN,AstraZeneca PLC
+HSBC,"HSBC Holdings, plc."
+SHEL,Shell PLC American Depositary Shares (each representing two (2) Ordinary Shares)
+RTX,RTX Corporation
+MS,Morgan Stanley
+RY,Royal Bank Of Canada
+TXN,Texas Instruments Incorporated
+CAT,"Caterpillar, Inc."
+AMGN,Amgen Inc.
+AMAT,"Applied Materials, Inc."
+TMO,Thermo Fisher Scientific Inc
+TM,Toyota Motor Corporation
+NFLX,"Netflix, Inc."
+WFC,Wells Fargo & Company
+SAP,SAP  SE ADS
+LIN,Linde plc
+LRCX,Lam Research Corporation
+IBM,International Business Machines Corporation
+GS,"Goldman Sachs Group, Inc. (The)"
+MUFG,"Mitsubishi UFJ Financial Group, Inc."
+CRWD,"CrowdStrike Holdings, Inc."
+BABA,Alibaba Group Holding Limited American Depositary Shares each representing eight Ordinary share
+ANET,"Arista Networks, Inc."
+GILD,"Gilead Sciences, Inc."
+DIS,Walt Disney Company (The)
+AXP,American Express Company
+DELL,Dell Technologies Inc.
+MCD,McDonald's Corporation
+PEP,"PepsiCo, Inc."
+VZ,Verizon Communications Inc.
+GEV,GE Vernova Inc.
+QCOM,QUALCOMM Incorporated
+C,"Citigroup, Inc."
+TD,Toronto Dominion Bank (The)
+TTE,TotalEnergies SE
+BHP,BHP Group Limited American Depositary Shares (Each representing two Ordinary Shares)
+ABT,Abbott Laboratories
+APH,Amphenol Corporation
+ARM,Arm Holdings plc - American Depositary Shares
+KLAC,KLA Corporation
+WELL,Welltower Inc.
+SHOP,Shopify Inc. - Class A Subordinate Voting Shares
+NVO,Novo Nordisk A/S
+TMUS,"T-Mobile US, Inc."
+BLK,"BlackRock, Inc."
+NEE,"NextEra Energy, Inc."
+UNP,Union Pacific Corporation
+DE,Deere & Company
+SAN,"Banco Santander, S.A. Sponsored ADR (Spain)"
+ADI,"Analog Devices, Inc."
+CRM,"Salesforce, Inc."
+SONY,Sony Group Corporation American Depositary Shares
+PFE,"Pfizer, Inc."
+SCHW,Charles Schwab Corporation (The)
+COP,ConocoPhillips
+DHR,Danaher Corporation
+TJX,"TJX Companies, Inc. (The)"
+T,AT&T Inc.
+BUD,Anheuser-Busch Inbev SA Sponsored ADR (Belgium)
+BX,Blackstone Inc.
+ISRG,"Intuitive Surgical, Inc."
+HDB,HDFC Bank Limited
+SMFG,Sumitomo Mitsui Financial Group Inc Unsponsored American Depositary Shares (Japan)
