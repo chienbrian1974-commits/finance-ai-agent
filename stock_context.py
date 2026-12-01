@@ -10,6 +10,7 @@ from core.net import ProviderError, log
 from core.providers.base import DataKind
 from core.providers.registry import price_provider
 from core.quality import check
+from design import status
 from design.components import empty_state
 from ui import pick_instrument
 
@@ -54,6 +55,7 @@ def price_args(inst: Instrument) -> tuple[str, float | None, str] | None:
         return None
     if bars.empty:
         return None
+    status.note(bars.fetched_at)
     adj = (bars.adjusted if bars.adjusted is not None else bars.frame)["close"]
     chg = (adj.iloc[-1] / adj.iloc[-2] - 1) * 100 if len(adj) > 1 else None
     last = bars.frame.iloc[-1]

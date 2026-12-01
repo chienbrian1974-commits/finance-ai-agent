@@ -14,9 +14,6 @@ PAGES = {"market": ("market_overview", "render_overview"), "focus": ("focus", "r
 def app(monkeypatch):
     import importlib
 
-    import ccxt
-    for ex in ("binance", "kraken", "okx"):
-        monkeypatch.setattr(ccxt, ex, None)
     for key, (mod, fn) in PAGES.items():
         monkeypatch.setattr(importlib.import_module(mod), fn, lambda *a, _k=key: st.header(f"PAGE {_k}"))
     return lambda: AppTest.from_file(APP, default_timeout=30)
@@ -84,3 +81,45 @@ def test_no_secret_in_theme_config():
     text = (Path(APP).parent / ".streamlit" / "config.toml").read_text().lower()
     assert "key" not in text and "password" not in text and "token" not in text.replace("tokens.py", "")
     assert ".streamlit/secrets.toml" in (Path(APP).parent / ".gitignore").read_text()
+
+
+def test_bitcoin_is_gone_from_the_site():
+    import ast
+    root = Path(APP).parent
+    for p in [*root.glob("*.py"), *(root / "core").rglob("*.py"), *(root / "design").glob("*.py")]:
+        if p.name == "test_setup.py":       # 環境檢查工具，不是網站
+            continue
+        text = p.read_text()
+        assert "load_btc" not in text and "BTC/USDT" not in text, p
+        names = {a.name for n in ast.walk(ast.parse(text)) if isinstance(n, ast.Import) for a in n.names}
+        assert "ccxt" not in names, p
+
+
+def test_sidebar_pages_and_hidden_chart_tool(app):
+    at = app().run()
+    shown(at)
+    side = " ".join(m.value for m in at.sidebar.markdown) + " ".join(c.value for c in at.sidebar.caption)
+    assert "台股" in side and "美股" in side and "抓取時間" in side and "BTC" not in side
+    text = Path(APP).read_text()
+    assert text.count('visibility="hidden"') == 1
+
+
+@pytest.mark.parametrize("now,market,expect", [
+    ("2026-12-02T15:00", "US", "盤中"), ("2026-12-02T13:00", "US", "盤前"), ("2026-12-02T22:00", "US", "已收盤"), ("2026-12-05T15:00", "US", "休市"),
+    ("2026-11-26T16:00", "US", "休市"), ("2026-11-27T17:00", "US", "盤中"), ("2026-11-27T18:30", "US", "已收盤")])     # 感恩節與翌日提早收盤（UTC）
+def test_us_status_uses_calendar_and_early_close(now, market, expect):
+    from datetime import datetime, timezone
+    from design.status import market_status
+    assert market_status(market, datetime.fromisoformat(now).replace(tzinfo=timezone.utc))[0] == expect
+
+
+def test_tw_status_is_unknown_without_reliable_calendar(monkeypatch):
+    from datetime import date, datetime, timezone
+    from design import status
+    now = datetime(2026, 12, 2, 2, 0, tzinfo=timezone.utc)       # 台北 10:00 週三
+    monkeypatch.setattr(status, "tw_trading_days", lambda: None)
+    assert status.market_status("TW", now)[0] == "未知"
+    monkeypatch.setattr(status, "tw_trading_days", lambda: (date(2026, 1, 1), date(2026, 12, 1), frozenset()))
+    assert status.market_status("TW", now)[0] == "未知"
+    monkeypatch.setattr(status, "tw_trading_days", lambda: (date(2026, 1, 1), date(2026, 12, 31), frozenset({date(2026, 12, 2)})))
+    assert status.market_status("TW", now)[0] == "盤中"

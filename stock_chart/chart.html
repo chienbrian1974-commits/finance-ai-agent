@@ -1,0 +1,14 @@
+<div class="wrap">
+ <div class="row head"><div class="title"></div>
+  <div class="seg" role="group" aria-label="圖表模式"><button data-mode="simple">簡易</button><button data-mode="advanced">進階</button></div></div>
+ <div class="row bar"><div class="scroll row ranges" role="group" aria-label="時間區間"></div>
+  <div class="row tools" role="group" aria-label="圖表操作"><button data-act="in" aria-label="放大" title="放大">＋</button><button data-act="out" aria-label="縮小" title="縮小">－</button>
+   <button data-act="left" class="adv" aria-label="往前平移" title="往前平移">‹</button><button data-act="right" class="adv" aria-label="往後平移" title="往後平移">›</button>
+   <button data-act="auto" class="adv" title="讓價格軸自動配合畫面">自動</button><button data-act="reset" title="回到預設範圍">重設</button>
+   <button data-act="full" title="全螢幕">全螢幕</button></div></div>
+ <details class="adv ind"><summary>技術指標與日期</summary><div class="chips" role="group" aria-label="技術指標"></div>
+  <div class="dates"><span>自訂日期</span><input type="date" class="from" aria-label="開始日期"><span>到</span><input type="date" class="to" aria-label="結束日期"><button data-act="dates">套用</button></div></details>
+ <div class="chartbox"><div class="legend"></div><div class="chart"></div></div>
+ <div class="slider adv" role="slider" aria-label="日期範圍" tabindex="0"><canvas></canvas></div>
+ <div class="msg" aria-live="polite"></div>
+</div>

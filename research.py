@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import streamlit as st
 
+import chart_view
 from core.instruments import Instrument, load_master
 from core.net import ProviderError, log
 from core.providers.base import DataKind, Quote
@@ -18,16 +19,16 @@ from core.providers.registry import price_provider
 from core.quality import QualityReport, check
 from core.search import search
 from core.validation import market_phase
-from design import nav
+from design import nav, status
 from design.components import card, disclaimer, empty_state, error_state, page_header, quote_hero, stat_grid
 from design.tokens import change_color, legend
 from overview_ui import render_overview_card
-from price_chart import OVERLAYS, PANELS, RANGES, prepare, window
-from price_chart import build as build_chart
+from price_chart import prepare
 from stock_tabs import render_ai_report, render_flows, render_fundamentals, render_news_sentiment, render_technical
 from supply_ui import render_supply_facet
 
-HISTORY_DAYS = 900        # 圖表最長 2 年，多抓一些才能算出期初的均線
+HISTORY_DAYS = 5 * 366 + 120        # 圖表到 5 年，多抓一些才能算出期初的均線
+FULL_START = date(1980, 1, 1)
 TAIPEI = ZoneInfo("Asia/Taipei")
 KIND_BADGE = {DataKind.REALTIME: "即時", DataKind.DELAYED: "延遲", DataKind.HISTORICAL: "歷史", DataKind.UNAVAILABLE: "無法取得"}
 MARKET_FILTER = {"全部": None, "台股": "TW", "美股": "US"}
@@ -151,18 +152,15 @@ def render_hero(q: Quote, change: float | None, amount: float | None) -> None:
                ("交易時段", f"{inst.info.open_time:%H:%M}–{inst.info.close_time:%H:%M}", inst.timezone)])
 
 
-def render_price_chart(inst: Instrument, data: pd.DataFrame, basis: str) -> None:
-    with card("chart"):
-        a, b = st.columns([3, 1], vertical_alignment="center")
-        span = a.segmented_control("期間", list(RANGES), default="6M", key="research_span", required=True, label_visibility="collapsed")
-        with b.popover("圖表設定", icon=":material/tune:", width="stretch"):
-            kind = st.segmented_control("圖形", ["K 線", "走勢線"], default="K 線", key="research_kind", required=True)
-            overlays = st.pills("疊加", OVERLAYS, default=["SMA20", "SMA50"], selection_mode="multi", key="research_overlays")
-            panels = st.pills("下方指標", PANELS, default=["成交量"], selection_mode="multi", key="research_panels")
-            st.toggle("還原權值（除權息調整）", value=True, key="research_adj", help="開啟：用還原價畫圖，除息缺口不會被誤判成下跌。關閉：交易所實際成交價。")
-        st.plotly_chart(build_chart(window(data, span), inst.market, kind, list(overlays), list(panels)), width="stretch", theme="streamlit",
-                        key=f"price_{inst.symbol}", config={"displayModeBar": False})
-        st.caption(f"日線・{basis}・{legend(inst.market)}。目前只有日線資料，沒有 1D 分時圖。")
+def load_bars(inst: Instrument, full: bool):
+    """行情（品質檢查後）。平常抓 5 年多，按 ALL 才抓完整歷史；來源與快取沿用原本的 Provider。"""
+    start = FULL_START if full else date.today() - timedelta(days=HISTORY_DAYS)
+    return check(price_provider(inst).get_daily(inst, start))[0]
+
+
+def chart_frame(bars, adjusted: bool) -> tuple[pd.DataFrame, bool]:
+    frame = bars.adjusted if adjusted and bars.adjusted is not None else bars.frame
+    return prepare(frame), DataKind(bars.frame["kind"].iloc[-1]) == DataKind.DELAYED
 
 
 def render_status(rep: QualityReport, bars, provider, inst: Instrument) -> None:
@@ -203,21 +201,26 @@ def _learn(view: str) -> None:
     nav.go("learn")
 
 
+def _tool(code: str) -> None:
+    st.session_state["dash_symbol"] = code
+    nav.go("chart")
+
+
 def render_stock(inst: Instrument) -> None:
     row = st.container(horizontal=True)
     row.button("換一檔", on_click=_clear, icon=":material/search:")
     row.button("用這檔學習", on_click=_learn, args=("個股學習（七步驟）",), icon=":material/school:")
+    row.button("圖表工具", on_click=_tool, args=(inst.code,), icon=":material/candlestick_chart:")
     row.button("測驗", on_click=_learn, args=("測驗",), icon=":material/quiz:")
     provider = price_provider(inst)
     try:
         with st.spinner("抓取行情中…"):
-            bars = provider.get_daily(inst, date.today() - timedelta(days=HISTORY_DAYS))
+            bars = load_bars(inst, False)
     except ProviderError as e:
         log.warning("行情取得失敗 %s：%s", inst.symbol, e)
         page_header(inst.label)
         error_state("行情", e.reason)
         return
-    bars, _ = check(bars)
     if bars.empty:
         page_header(inst.label)
         error_state("行情", f"{bars.source} 沒有回傳資料")
@@ -226,12 +229,15 @@ def render_stock(inst: Instrument) -> None:
     adj_close = (bars.adjusted if bars.adjusted is not None else bars.frame)["close"]
     change = (adj_close.iloc[-1] / adj_close.iloc[-2] - 1) * 100 if len(adj_close) > 1 else None
     amount = float(adj_close.iloc[-1] - adj_close.iloc[-2]) if len(adj_close) > 1 else None
+    status.note(bars.fetched_at)
     q = quote_from(bars.frame, inst, bars.source)
     render_hero(q, change, amount)
 
-    use_adj = st.session_state.get("research_adj", True) and bars.adjusted is not None
-    data = prepare(bars.adjusted if use_adj else bars.frame)
-    render_price_chart(inst, data, "還原價" if use_adj else "原始價" + ("（無法取得還原係數）" if bars.adjusted is None else ""))
+    wanted = st.toggle("還原權值（除權息調整）", value=True, key="research_adj", help="開啟：用還原價畫圖，除息缺口不會被誤判成下跌。關閉：交易所實際成交價。")
+    use_adj = wanted and bars.adjusted is not None
+    data, partial = chart_frame(bars, use_adj)
+    chart_view.render(inst, lambda full: chart_frame(load_bars(inst, True), use_adj) if full else (data, partial),
+                      "還原價" if use_adj else "原始價" + ("（無法取得還原係數）" if bars.adjusted is None else ""), "research")
     # 品質訊息只針對最近半年（圖表為了算均線會抓更長的歷史）
     cut = bars.frame.index[-1] - pd.Timedelta(days=183)
     recent = replace(bars, frame=bars.frame[bars.frame.index >= cut], adjusted=None if bars.adjusted is None else bars.adjusted[bars.adjusted.index >= cut])

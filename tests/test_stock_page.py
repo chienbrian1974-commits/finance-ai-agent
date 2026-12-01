@@ -18,8 +18,8 @@ def data(request):
 
 def test_moving_averages_are_complete_even_for_short_range(data):
     _, d = data
-    w = window(d, "1W")
-    assert 4 <= len(w) <= 6 and w[["SMA20", "SMA50", "SMA60", "RSI14", "MACD"]].notna().all().all()
+    w = window(d, "1M")
+    assert 18 <= len(w) <= 24 and w[["SMA20", "SMA50", "SMA60", "RSI14", "MACD"]].notna().all().all()
     assert w["SMA50"].iloc[-1] == pytest.approx(d["Close"].tail(50).mean())
 
 

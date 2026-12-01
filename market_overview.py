@@ -12,6 +12,7 @@ from core.instruments import MARKETS
 from core.market_index import INDICES, IndexSnapshot, load_index, reading, rebased
 from core.providers.base import DataKind
 from core.validation import fmt_display_time, market_phase
+from design import status
 from design.components import card, disclaimer, empty_state, page_header, quote_grid
 from design.tokens import AMBER, BLUE, NEUTRAL, ORANGE, TEAL, change_color, legend, up_down
 
@@ -117,6 +118,8 @@ def render_overview() -> None:
     page_header("市場總覽", "台股與美股大盤的位置與走勢。")
     with st.spinner("抓取大盤資料中…"):
         snaps = {k: load_index(k) for k in INDICES}
+    for s in snaps.values():
+        status.note(s.bars.fetched_at if s.ok else None)
     _market("TW", "台股大盤", snaps)
     _market("US", "美股大盤", snaps)
     st.subheader("走勢", anchor=False)

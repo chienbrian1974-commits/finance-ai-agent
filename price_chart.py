@@ -1,4 +1,4 @@
-"""個股研究的價格圖：K 線或走勢線、均線、成交量、RSI、MACD。只負責畫圖，指標沿用 core.indicators。"""
+"""價格圖的資料準備與 Plotly 備援圖。指標沿用 core.indicators，互動圖（stock_chart）與備援圖用同一份結果。"""
 from __future__ import annotations
 
 import pandas as pd
@@ -8,7 +8,7 @@ from plotly.subplots import make_subplots
 from core.indicators import enrich
 from design.tokens import AMBER, BLUE, NEUTRAL, ORANGE, TEAL, VIOLET, up_down
 
-RANGES = {"1W": 7, "1M": 31, "3M": 92, "6M": 183, "1Y": 366, "2Y": 731}
+RANGES = {"1M": 31, "3M": 92, "6M": 183, "1Y": 366, "2Y": 731, "5Y": 1827}
 OVERLAYS = ("SMA20", "SMA50", "SMA60", "布林通道")
 PANELS = ("成交量", "RSI", "MACD")
 _LINE = {"SMA20": BLUE, "SMA50": ORANGE, "SMA60": VIOLET}

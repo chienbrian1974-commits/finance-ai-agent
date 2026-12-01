@@ -25,7 +25,10 @@
 ├── learning_center.py  # 投資學習中心（課程、七步驟、測驗）
 ├── stock_context.py    # 共用的選股列與價格摘要
 ├── stock_tabs.py       # 個股研究的分頁內容（技術、基本面、籌碼、新聞、AI 研究報告）
-├── price_chart.py      # 個股研究的價格圖
+├── stock_chart/        # 互動股價圖元件（TradingView Lightweight Charts，Apache 2.0，見 vendor/NOTICE.md）
+├── chart_view.py       # 圖表區塊：互動圖＋備援圖，按 ALL 才抓完整歷史
+├── chart_data.py       # 把現有行情與指標整理給互動圖（不做新計算）
+├── price_chart.py      # 指標資料準備與 Plotly 備援圖
 ├── news_sentiment.py   # 英文新聞標題情緒分數
 ├── focus.py            # 「今日焦點股」分頁（條件篩選，不是投資建議）
 ├── market_overview.py  # 「儀表板」分頁：台股大盤與美股大盤
@@ -124,6 +127,12 @@ ua = get_key("SEC_USER_AGENT", required=True)   # 缺值會丟出 MissingKeyErro
 「📋 綜合報告」分成已驗證事實、規則解讀、不確定，可下載 Markdown。「💬 問 AI」需要密碼，買賣與股價預測類問題不交給 AI，改用固定回覆。
 學習進度、測驗紀錄、對話目前只保留在這次瀏覽；雲端保存的設計草案在 `docs/DATABASE_PLAN.md`（尚未建立）。
 
+### 互動圖表
+
+簡易模式：K 線、成交量、SMA20、SMA60，放大、縮小、重設、全螢幕與時間區間。進階模式另有 Range Slider、自訂日期、平移、價格軸自動與 SMA50／布林／RSI／MACD。
+縮放、平移、指標與模式都在瀏覽器完成；只有按 ALL 才向伺服器要完整歷史。設定存在這次瀏覽的 Session State。載入失敗時改用 Plotly 備援圖。
+側邊欄的市場狀態依交易日曆判斷，台股日曆取不到時顯示「未知」。
+
 ### 財報圖卡
 
 個股研究頁的「🖼️ 財報圖卡」把最新一期財報畫成直式圖，可下載 PNG。長條長度依數字計算；插圖由程式繪製，不使用照片或商標。
@@ -148,7 +157,7 @@ ua = get_key("SEC_USER_AGENT", required=True)   # 缺值會丟出 MissingKeyErro
 
 - 輸入代號：美股輸入代號（AAPL、NVDA），台股輸入數字（2330、0050；先試上市 `.TW`，再試上櫃 `.TWO`）
 - K 線＋SMA20／SMA60、成交量、RSI(14)、MACD；顏色依台股慣例紅漲綠跌
-- Yahoo Finance 新聞標題＋VADER 情緒分數（只評英文標題）、BTC/USDT 即時價
+- Yahoo Finance 新聞標題＋VADER 情緒分數（只評英文標題）
 - 資料快取 5～15 分鐘（官方收盤 30 分鐘），左側「重新整理資料」可強制更新
 - 盤中顯示的是即時價；Yahoo 偶爾會給當天不完整的資料（收盤價空白），這時會顯示前一個完整交易日
 
