@@ -20,6 +20,8 @@ from core.providers.registry import price_provider
 from core.quality import QualityReport, check
 from core.search import search
 from deep_ui import render_fundamental, render_news, render_ownership
+from chat_ui import render_chat
+from learn_ui import render_learn, render_quiz, render_report
 from overview_ui import render_overview_card
 from supply_ui import render_supply_facet
 from tutor_ui import render_technical_tutor
@@ -29,6 +31,7 @@ TAIPEI = ZoneInfo("Asia/Taipei")
 KIND_BADGE = {DataKind.REALTIME: "🟢 即時", DataKind.DELAYED: "🟡 延遲", DataKind.HISTORICAL: "⚪ 歷史",
               DataKind.UNAVAILABLE: "⛔ 無法取得"}
 RANGES = {"3 個月": 92, "6 個月": 183, "1 年": 366, "2 年": 731}
+MODES = {"🔬 研究": "直接看所有資料", "📖 學習": "七個步驟從頭學", "🧠 測驗": "考考自己"}
 MARKET_FILTER = {"全部": None, "台股": "TW", "美股": "US"}
 
 
@@ -164,6 +167,14 @@ def render_stock(inst: Instrument) -> None:
                f"幣別 {inst.currency}・交易所時區 {inst.timezone}・交易時段 "
                f"{inst.info.open_time:%H:%M}–{inst.info.close_time:%H:%M}（當地時間）")
 
+    mode = st.radio("模式", list(MODES), horizontal=True, key="research_mode", format_func=lambda m: f"{m}：{MODES[m]}")
+    if mode == "🧠 測驗":
+        render_quiz(inst)
+        st.divider()
+        render_chat(inst)
+        st.caption("本頁資料僅供學習與研究，不構成投資建議。")
+        return
+
     c1, c2 = st.columns([1, 1])
     span = c1.radio("期間", list(RANGES), index=1, horizontal=True, key="research_span")
     adjusted = c2.toggle("還原權值（除權息調整）", value=True, key="research_adj",
@@ -201,6 +212,15 @@ def render_stock(inst: Instrument) -> None:
     except ProviderError as e:
         st.caption(f"交叉比對：第二來源暫時無法取得（{e.reason}）。")
 
+    q = quote_from(bars.frame, inst, bars.source)
+    overview_args = (f"{q.price:,.2f} {inst.currency}", change, f"{q.session_date:%Y-%m-%d} {'盤中延遲' if q.kind == DataKind.DELAYED else '收盤'}")
+    if mode == "📖 學習":
+        render_learn(inst, overview_args)
+        st.divider()
+        render_chat(inst)
+        st.caption("本頁資料僅供學習與研究，不構成投資建議。")
+        return
+
     # 總覽放在圖表上方；先佔位、最後才填，抓資料時不會擋住下面的圖表
     overview_slot = st.container()
     st.divider()
@@ -227,14 +247,13 @@ def render_stock(inst: Instrument) -> None:
 
     st.divider()
     facets = {"📚 技術面": render_technical_tutor, "📑 財報與評價": render_fundamental, "🏦 法人與持股": render_ownership, "📰 新聞": render_news,
-              "🔗 供應鏈": render_supply_facet}
+              "🔗 供應鏈": render_supply_facet, "📋 綜合報告": render_report, "💬 問 AI": render_chat}
     for tab, render in zip(st.tabs(list(facets), key=f"facet_{inst.symbol}", on_change="rerun"), facets.values()):
         if tab.open:      # 只載入打開的面向
             with tab:
                 render(inst)
-    q = quote_from(bars.frame, inst, bars.source)
     with overview_slot:
-        render_overview_card(inst, f"{q.price:,.2f} {inst.currency}", change, f"{q.session_date:%Y-%m-%d} {'盤中延遲' if q.kind == DataKind.DELAYED else '收盤'}")
+        render_overview_card(inst, *overview_args)
     st.caption("本頁資料僅供學習與研究，不構成投資建議。")
 
 

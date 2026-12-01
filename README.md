@@ -12,6 +12,9 @@
 ├── .gitignore
 ├── .mcp.json           # Claude Code 專案層級 MCP Server 設定（不含 Key 明文）
 ├── app.py              # Streamlit 網頁 App：儀表板、今日焦點股、個股研究、供應鏈、個股圖表、技術分析教學
+├── learn_ui.py         # 學習模式（七步驟）、測驗模式、綜合報告
+├── chat_ui.py          # 問 AI 家教（需要密碼）
+├── indicator_charts.py # 技術指標教學圖
 ├── overview_ui.py      # 個股研究頁的總覽與體檢圖下載
 ├── supply_ui.py        # 「供應鏈」分頁與面向
 ├── packages.txt        # Streamlit Cloud 要安裝的系統套件（中文字型，體檢圖需要）
@@ -30,6 +33,10 @@
 │   ├── indicators.py   #   技術指標
 │   ├── deep_data.py    #   財報、評價、籌碼的資料抓取
 │   ├── news_intel.py   #   新聞整理與總經官方公告
+│   ├── bundle.py       #   收集一檔股票的所有面向
+│   ├── quiz.py         #   測驗題庫（資料題＋觀念題）
+│   ├── cases.py        #   學習案例（真實資料）
+│   ├── report.py       #   綜合研究報告
 │   ├── overview.py     #   個股總覽：各面向的支持／留意訊號（固定規則）
 │   ├── report_image.py #   個股綜合體檢圖 PNG
 │   ├── supply_chain.py #   供應鏈關係與批次報價
@@ -100,6 +107,12 @@ ua = get_key("SEC_USER_AGENT", required=True)   # 缺值會丟出 MissingKeyErro
 
 個股研究頁最上面整理技術面、財報與評價、法人與持股、新聞、大盤環境的「支持／要留意／參考」訊號，並可下載成 PNG。
 規則寫在 `core/overview.py`；不加總成分數、不給買賣結論，新聞不判斷好壞，拿不到的面向會寫明原因。
+
+### 研究／學習／測驗模式
+
+個股研究頁可以切換三種模式：**研究**（所有資料）、**學習**（七個步驟，每步有教學、真實數據、圖表、案例、重點與小測驗）、**測驗**。
+「📋 綜合報告」分成已驗證事實、規則解讀、不確定，可下載 Markdown。「💬 問 AI」需要密碼，買賣與股價預測類問題不交給 AI，改用固定回覆。
+學習進度、測驗紀錄、對話目前只保留在這次瀏覽；雲端保存的設計草案在 `docs/DATABASE_PLAN.md`（尚未建立）。
 
 ### 供應鏈分頁
 

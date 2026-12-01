@@ -14,19 +14,20 @@ from core.ai.tutor import explain
 from core.analysis.technical import TechnicalReport, analyze
 from core.instruments import Instrument
 from core.net import ProviderError, log, memo
+from indicator_charts import indicator_chart
 
 
 def _report(inst: Instrument) -> TechnicalReport:
     return memo(("tutor.report", inst.symbol), 900, lambda: analyze(inst))
 
 
-def _facts_table(sheet, ids: list[str] | None = None) -> pd.DataFrame:
+def facts_table(sheet, ids: list[str] | None = None) -> pd.DataFrame:
     facts = [sheet.facts[i] for i in ids if i in sheet.facts] if ids else list(sheet.facts.values())
     return pd.DataFrame([{"項目": f.label, "數值": f.display(), "資料日期": f.as_of, "時效": f.kind, "來源": f.source}
                          for f in facts])
 
 
-def _ai_gate(key: str) -> bool:
+def ai_gate(key: str) -> bool:
     """AI 家教需要密碼；其他功能（規則式解說、測驗）不受影響。"""
     pw = configured_password()
     if not pw:
@@ -56,7 +57,7 @@ def _ai_gate(key: str) -> bool:
 
 
 def _render_ai(rep: TechnicalReport, section) -> None:
-    if not _ai_gate(section.key):
+    if not ai_gate(section.key):
         return
     backend = get_backend()
     key = f"ai_{rep.instrument.symbol}_{section.key}_{rep.as_of}"
@@ -75,7 +76,7 @@ def _render_ai(rep: TechnicalReport, section) -> None:
         st.warning(f"⚠️ AI 的回答沒有通過資料查核（{ans.reason}），因此不顯示。請參考上方依資料產生的解說，或再試一次。")
         return
     st.markdown("**✅ 已驗證事實**（AI 引用的資料）")
-    st.dataframe(_facts_table(rep.facts, ans.facts_used), hide_index=True, width="stretch")
+    st.dataframe(facts_table(rep.facts, ans.facts_used), hide_index=True, width="stretch")
     st.markdown("**🤖 AI 解讀**（依上述事實的說明，不是預測）")
     st.write(ans.explanation)
     for p in ans.possibilities:
@@ -102,7 +103,7 @@ def render_section(rep, section) -> None:
     for p in section.possibilities:
         st.markdown(f"- {p}")
     with st.expander("這一段用到的資料（已驗證事實）"):
-        st.dataframe(_facts_table(section.facts), hide_index=True, width="stretch")
+        st.dataframe(facts_table(section.facts), hide_index=True, width="stretch")
     if section.quiz:
         q = section.quiz
         st.markdown(f"**🧠 小測驗：{q.question}**")
@@ -130,6 +131,9 @@ def render_technical_tutor(inst: Instrument) -> None:
     pick = st.radio("選擇要學的指標", titles, horizontal=True, key=f"ta_pick_{inst.symbol}")
     section = rep.sections[titles.index(pick)]
 
+    if rep.daily is not None:
+        st.plotly_chart(indicator_chart(rep.daily, section.key, rep.facts, inst.market == "TW"), width="stretch", theme="streamlit",
+                        key=f"ind_{inst.symbol}_{section.key}")
     render_section(rep, section)
 
     st.markdown("#### 比較不同時間週期")
