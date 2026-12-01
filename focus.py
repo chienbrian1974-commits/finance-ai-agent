@@ -5,12 +5,7 @@ import streamlit as st
 
 from core.net import ProviderError
 from core.screener import HOLD, MAX_PICKS, STRATEGIES, Pick, ScreenResult, screen
-
-
-def _open(symbol: str) -> None:
-    st.session_state["research_symbol"] = symbol
-    st.session_state["main_tab"] = "🔎 個股研究"
-    st.query_params["symbol"] = symbol
+from design.nav import open_stock
 
 
 def _pick(p: Pick, key: str) -> None:
@@ -24,7 +19,7 @@ def _pick(p: Pick, key: str) -> None:
             a.caption(f"成交金額 {p.turnover / 1e8:,.1f} 億元")
         b.markdown("✅ " + "　·　".join(p.reasons))
         b.markdown("⚠️ " + "　·　".join(p.cautions) if p.cautions else ":gray[沒有觸發自動檢查的風險項目（不代表沒有風險）]")
-        c.button("研究 →", key=f"focus_{key}_{i.symbol}", on_click=_open, args=(i.symbol,), width="stretch")
+        c.button("研究 →", key=f"focus_{key}_{i.symbol}", on_click=open_stock, args=(i.symbol,), width="stretch")
 
 
 def _strategy(res: ScreenResult, key: str) -> None:

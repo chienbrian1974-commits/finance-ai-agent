@@ -16,6 +16,7 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 from core.indicators import enrich
 from core.net import cache as net_cache, log
+from design import nav, theme
 from ui import footer_master_note, load_prices, pick_instrument, render_status, validate
 
 warnings.filterwarnings("ignore")
@@ -29,7 +30,8 @@ GUIDE = "#8a8984"   # 參考線（RSI 30/70）
 
 PERIODS = {"1 個月": "1mo", "3 個月": "3mo", "6 個月": "6mo", "1 年": "1y", "2 年": "2y", "5 年": "5y"}
 
-st.set_page_config(page_title="市場儀表板", page_icon="📈", layout="wide")
+st.set_page_config(page_title="TradePilot", page_icon="assets/icon.svg", layout="wide")
+theme.apply()
 
 
 # ---- 資料 ----------------------------------------------------------------
@@ -120,24 +122,8 @@ def build_chart(df: pd.DataFrame, symbol: str) -> go.Figure:
 
 
 # ---- 介面 ----------------------------------------------------------------
-from lessons import render_learning  # noqa: E402
-
-with st.sidebar:
-    st.header("📈 市場儀表板")
-    btc = load_btc()
-    if btc:
-        st.metric(f"BTC/USDT（{btc[0]}）", f"{btc[1]:,.0f}")
-    else:
-        st.caption("BTC 價格暫時抓不到")
-    if st.button("重新整理資料"):
-        st.cache_data.clear()
-        net_cache.clear()
-        st.rerun()
-    st.caption("資料來源：Yahoo Finance、證交所、櫃買中心、FinMind、Nasdaq Trader、交易所公開 API。僅供學習與研究，不構成投資建議。")
-
-
 def render_stock_chart() -> None:
-    """個股圖表：K 線、均線、RSI、MACD、除權息事件、新聞情緒。"""
+    """圖表工具：K 線、均線、RSI、MACD、除權息事件、新聞情緒。"""
     c1, c2 = st.columns([2, 1])
     raw = c1.text_input("股票代號或名稱", value="AAPL", key="dash_symbol",
                         help="台股：2330、00631L、6488；美股：AAPL、BRK.B、SPY；也可以輸入公司名稱，例如 台積電")
@@ -223,33 +209,54 @@ def render_stock_chart() -> None:
     footer_master_note()
 
 
+from ai_research import render_ai_research  # noqa: E402
 from focus import render_focus  # noqa: E402
-from supply_ui import render_supply_chain  # noqa: E402
+from learning_center import render_learning_center  # noqa: E402
 from market_overview import render_overview  # noqa: E402
 from research import render_research  # noqa: E402
+from supply_ui import render_supply_chain  # noqa: E402
 
 
+def _page(render, *args):
+    """一個頁面出錯只影響那一頁；細節寫進 log，畫面不顯示技術訊息。"""
+    def run() -> None:
+        try:
+            render(*args)
+        except Exception as e:  # noqa: BLE001  Streamlit 的 rerun／stop 不是 Exception，不會被攔截
+            log.exception("頁面發生錯誤：%s", type(e).__name__)
+            st.error(f"這一頁暫時無法顯示（{type(e).__name__}）。請按側邊欄的「重新整理資料」或重新整理網頁；其他頁面不受影響。",
+                     icon=":material/error:")
+    return run
 
-def _safe(render, *args) -> None:
-    """一個分頁出錯只影響那一頁；細節寫進 log，畫面不顯示技術訊息。"""
-    try:
-        render(*args)
-    except Exception as e:  # noqa: BLE001  Streamlit 的 rerun／stop 不是 Exception，不會被攔截
-        log.exception("分頁發生錯誤：%s", type(e).__name__)
-        st.error(f"這一頁暫時無法顯示（{type(e).__name__}）。請按左側「重新整理資料」或重新整理網頁；其他分頁不受影響。")
 
-
-# on_change="rerun"：只執行目前打開的分頁，其他分頁不會在背景抓資料
-TABS = {
-    "📊 儀表板": (render_overview,),
-    "⭐ 今日焦點股": (render_focus,),
-    "🔎 個股研究": (render_research,),
-    "🔗 供應鏈": (render_supply_chain,),
-    "📈 個股圖表": (render_stock_chart,),
-    "🎓 技術分析教學": (render_learning, PERIODS),
+PAGES = {
+    "market": st.Page(_page(render_overview), title="市場總覽", icon=":material/monitoring:", default=True),
+    "focus": st.Page(_page(render_focus), title="今日焦點股", icon=":material/filter_alt:", url_path="focus"),
+    "research": st.Page(_page(render_research), title="個股研究", icon=":material/search:", url_path="research"),
+    "chart": st.Page(_page(render_stock_chart), title="圖表工具", icon=":material/candlestick_chart:", url_path="chart"),
+    "ai": st.Page(_page(render_ai_research), title="AI 研究中心", icon=":material/auto_awesome:", url_path="ai"),
+    "supply": st.Page(_page(render_supply_chain), title="產業與供應鏈", icon=":material/account_tree:", url_path="supply"),
+    "learn": st.Page(_page(render_learning_center, PERIODS), title="投資學習中心", icon=":material/school:", url_path="learn"),
 }
-default_tab = "🔎 個股研究" if st.query_params.get("symbol") else "📊 儀表板"   # 分享連結直接開到研究頁
-for tab, (render, *args) in zip(st.tabs(list(TABS), key="main_tab", on_change="rerun", default=default_tab), TABS.values()):
-    if tab.open:
-        with tab:
-            _safe(render, *args)
+st.logo("assets/logo.svg", size="large", icon_image="assets/icon.svg")
+current = st.navigation({"市場": [PAGES["market"], PAGES["focus"]], "研究": [PAGES[k] for k in ("research", "chart", "ai", "supply")],
+                         "學習": [PAGES["learn"]]}, expanded=True)
+pending = st.session_state.pop(nav.PENDING, None)
+if pending:
+    st.switch_page(PAGES[pending[0]], query_params=pending[1])
+if current.url_path == "" and st.query_params.get("symbol"):     # 舊的分享連結 /?symbol=TW:2330
+    st.switch_page(PAGES["research"], query_params={"symbol": st.query_params["symbol"]})
+
+with st.sidebar:
+    btc = load_btc()
+    if btc:
+        st.caption(f"BTC/USDT（{btc[0]}）　**{btc[1]:,.0f}**")
+    else:
+        st.caption("BTC 價格暫時抓不到")
+    if st.button("重新整理資料", icon=":material/refresh:", width="stretch"):
+        st.cache_data.clear()
+        net_cache.clear()
+        st.rerun()
+    st.caption("資料來源：Yahoo Finance、證交所、櫃買中心、FinMind、Nasdaq Trader、交易所公開 API。僅供學習與研究，不構成投資建議。")
+
+current.run()

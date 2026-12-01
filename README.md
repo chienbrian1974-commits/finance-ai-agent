@@ -19,6 +19,11 @@
 ├── overview_ui.py      # 個股研究頁的總覽與體檢圖下載
 ├── supply_ui.py        # 「供應鏈」分頁與面向
 ├── packages.txt        # Streamlit Cloud 要安裝的系統套件（中文字型，體檢圖需要）
+├── design/             # TradePilot 設計系統：顏色、CSS、共用元件、跳轉
+├── .streamlit/config.toml  # 淺色／深色主題（不放密鑰）
+├── ai_research.py      # AI 研究中心（集中體檢圖、圖卡、報告、問答）
+├── learning_center.py  # 投資學習中心（課程、七步驟、測驗）
+├── stock_context.py    # 共用的選股列與價格摘要
 ├── focus.py            # 「今日焦點股」分頁（條件篩選，不是投資建議）
 ├── market_overview.py  # 「儀表板」分頁：台股大盤與美股大盤
 ├── lessons.py          # 技術分析教學分頁（8 堂課、自動解讀、小測驗）

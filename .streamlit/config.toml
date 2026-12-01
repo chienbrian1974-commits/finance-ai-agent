@@ -1,0 +1,35 @@
+# TradePilot 主題。顏色只在這裡與 design/tokens.py 定義；密鑰不要放在這個檔案。
+[theme]
+font = "-apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif"
+baseRadius = "12px"
+buttonRadius = "10px"
+headingFontSizes = ["1.75rem", "1.4rem", "1.2rem", "1.05rem", "1rem", "0.9rem"]
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+metricValueFontSize = "1.5rem"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#6250d6"]
+
+[theme.light]
+primaryColor = "#1e3a8a"
+backgroundColor = "#f5f7fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1f2937"
+borderColor = "#e2e7ee"
+linkColor = "#1d4ed8"
+
+[theme.light.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f7fa"
+
+[theme.dark]
+primaryColor = "#7aa7ff"
+backgroundColor = "#0f1624"
+secondaryBackgroundColor = "#1a2436"
+textColor = "#e5e9f0"
+borderColor = "#2c3950"
+linkColor = "#8fb6ff"
+
+[theme.dark.sidebar]
+backgroundColor = "#131c2c"
+secondaryBackgroundColor = "#1a2436"

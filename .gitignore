@@ -12,3 +12,6 @@ outputs/
 
 # Claude Code 個人設定
 .claude/settings.local.json
+
+# Streamlit 密鑰
+.streamlit/secrets.toml

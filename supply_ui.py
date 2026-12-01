@@ -9,22 +9,12 @@ import streamlit as st
 from core import supply_chain as sc
 from core.instruments import Instrument
 from core.net import ProviderError, log
+from design.nav import open_chain, open_stock
 
 UP, DOWN, GREY, LINE = "#e34948", "#0ca30c", "#8a8984", "rgba(138,137,132,0.35)"
 POPULAR = ("US:TSLA", "US:AAPL", "US:NVDA", "US:AMD", "US:AVGO", "US:QCOM", "TW:2330", "TW:2317", "TW:2303")
 PER_COLUMN = 16
 OLD_YEARS = 2
-
-
-def _open(symbol: str) -> None:
-    st.session_state["research_symbol"] = symbol
-    st.session_state["main_tab"] = "🔎 個股研究"
-    st.query_params["symbol"] = symbol
-
-
-def _focus(key: str) -> None:
-    st.session_state["sc_company"] = key
-    st.session_state["main_tab"] = "🔗 供應鏈"
 
 
 def _color(p: sc.Price | None) -> str:
@@ -126,9 +116,9 @@ def _cards(partners: list[sc.Partner], px: dict[str, sc.Price], where: str, here
                 st.caption(_badge(p) + (f"　｜　{_stamp(q)}" if q else ""))
                 a, b = st.columns(2)
                 if c.instrument:
-                    a.button("研究 →", key=f"sc_r_{here}_{where}_{c.key}", on_click=_open, args=(c.instrument.symbol,), width="stretch")
+                    a.button("研究 →", key=f"sc_r_{here}_{where}_{c.key}", on_click=open_stock, args=(c.instrument.symbol,), width="stretch")
                 if sc.upstream(c.key) or len(sc.downstream(c.key)) > 1:
-                    b.button("看它的鏈", key=f"sc_f_{here}_{where}_{c.key}", on_click=_focus, args=(c.key,), width="stretch")
+                    b.button("看它的鏈", key=f"sc_f_{here}_{where}_{c.key}", on_click=open_chain, args=(c.key,), width="stretch")
 
 
 def _chain(key: str, here: str) -> None:
@@ -190,7 +180,7 @@ def render_supply_chain() -> None:
         st.session_state["sc_company"] = last if last in options else options[0]
     quick = st.columns(5)
     for i, k in enumerate(POPULAR[:5]):
-        quick[i].button(cs[k].name, key=f"sc_q_{k}", on_click=_focus, args=(k,), width="stretch",
+        quick[i].button(cs[k].name, key=f"sc_q_{k}", on_click=open_chain, args=(k,), width="stretch",
                         type="primary" if st.session_state["sc_company"] == k else "secondary")
     key = st.selectbox(f"或從收錄的 {len(options)} 家公司中選擇（可輸入代號或名稱）", options, key="sc_company",
                        format_func=lambda k: f"{cs[k].label}（上游 {len(sc.upstream(k))}・下游 {len(sc.downstream(k))}）")
