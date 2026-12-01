@@ -13,12 +13,11 @@ from core.ai.llm import get_backend
 from core.ai.tutor import explain
 from core.analysis.technical import TechnicalReport, analyze
 from core.instruments import Instrument
-from core.net import ProviderError, log
+from core.net import ProviderError, log, memo
 
 
-@st.cache_data(ttl=900, show_spinner=False)
 def _report(inst: Instrument) -> TechnicalReport:
-    return analyze(inst)
+    return memo(("tutor.report", inst.symbol), 900, lambda: analyze(inst))
 
 
 def _facts_table(sheet, ids: list[str] | None = None) -> pd.DataFrame:

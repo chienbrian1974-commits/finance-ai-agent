@@ -15,7 +15,7 @@ from plotly.subplots import make_subplots
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 from core.indicators import enrich
-from core.net import cache as net_cache
+from core.net import cache as net_cache, log
 from ui import footer_master_note, load_prices, pick_instrument, render_status, validate
 
 warnings.filterwarnings("ignore")
@@ -226,12 +226,26 @@ def render_stock_chart() -> None:
 from market_overview import render_overview  # noqa: E402
 from research import render_research  # noqa: E402
 
-tab_dash, tab_research, tab_chart, tab_learn = st.tabs(["📊 儀表板", "🔎 個股研究", "📈 個股圖表", "🎓 技術分析教學"])
-with tab_dash:
-    render_overview()
-with tab_research:
-    render_research()
-with tab_chart:
-    render_stock_chart()
-with tab_learn:
-    render_learning(PERIODS)
+
+
+def _safe(render, *args) -> None:
+    """一個分頁出錯只影響那一頁；細節寫進 log，畫面不顯示技術訊息。"""
+    try:
+        render(*args)
+    except Exception as e:  # noqa: BLE001  Streamlit 的 rerun／stop 不是 Exception，不會被攔截
+        log.exception("分頁發生錯誤：%s", type(e).__name__)
+        st.error(f"這一頁暫時無法顯示（{type(e).__name__}）。請按左側「重新整理資料」或重新整理網頁；其他分頁不受影響。")
+
+
+# on_change="rerun"：只執行目前打開的分頁，其他分頁不會在背景抓資料
+TABS = {
+    "📊 儀表板": (render_overview,),
+    "🔎 個股研究": (render_research,),
+    "📈 個股圖表": (render_stock_chart,),
+    "🎓 技術分析教學": (render_learning, PERIODS),
+}
+default_tab = "🔎 個股研究" if st.query_params.get("symbol") else "📊 儀表板"   # 分享連結直接開到研究頁
+for tab, (render, *args) in zip(st.tabs(list(TABS), key="main_tab", on_change="rerun", default=default_tab), TABS.values()):
+    if tab.open:
+        with tab:
+            _safe(render, *args)

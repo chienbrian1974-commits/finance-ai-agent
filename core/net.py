@@ -116,6 +116,20 @@ class TTLCache:
 cache = TTLCache()
 
 
+def memo(key: tuple, ttl: float, fn: Callable[[], Any]) -> Any:
+    """程序內快取一個計算結果。
+
+    自訂類別（PriceData、TechnicalReport…）請用這個，不要用 st.cache_data：
+    後者會 pickle 物件，Streamlit 熱更新只重載部分模組時會出現
+    「not the same object」的 PicklingError。失敗不會被快取。
+    """
+    hit = cache.get(key)
+    if hit is None:
+        hit = fn()
+        cache.set(key, hit, ttl)
+    return hit
+
+
 def cached(ttl: float) -> Callable:
     """方法快取：key = (類別名稱, 方法名稱, 參數)。失敗（拋出例外）不會被快取。"""
 

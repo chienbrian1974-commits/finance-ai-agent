@@ -5,22 +5,17 @@ import streamlit as st
 
 from core.instruments import Instrument, load_master, master_updated_at, resolve
 from core.marketdata import PriceData, fetch_daily, probe_yahoo
+from core.net import memo
 from core.validation import DataStatus, fmt_display_time, validate
 
 
-@st.cache_data(ttl=300, show_spinner=False)
 def load_prices(inst: Instrument, period: str) -> PriceData:
-    return fetch_daily(inst, period)
+    return memo(("ui.prices", inst.symbol, inst.yahoo, period), 300, lambda: fetch_daily(inst, period))
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
 def _probe(raw: str) -> Instrument | None:
-    return probe_yahoo(raw)
-
-
-@st.cache_resource(show_spinner=False)
-def _master():
-    return load_master()
+    # 包成 tuple：查不到（None）也要快取，避免重複詢問 Yahoo
+    return memo(("ui.probe", raw.strip().upper()), 3600, lambda: (probe_yahoo(raw),))[0]
 
 
 def pick_instrument(raw: str, key: str) -> Instrument | None:
@@ -28,7 +23,7 @@ def pick_instrument(raw: str, key: str) -> Instrument | None:
     if not raw.strip():
         st.info("請輸入股票代號或公司名稱。")
         return None
-    res = resolve(raw, _master())
+    res = resolve(raw, load_master())
     if res.instrument and len(res.candidates) <= 1:
         return res.instrument
     if res.candidates:
