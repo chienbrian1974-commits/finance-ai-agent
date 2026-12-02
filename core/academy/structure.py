@@ -102,10 +102,17 @@ class Break:
     volume_ok: bool | None
 
 
-def evaluate(d: pd.DataFrame, start: int, upto: int, neck: float, invalid: float, up: bool) -> Break:
-    """從 start 到 upto（含），依規則判斷突破或失效；只看收盤。"""
+def evaluate(d: pd.DataFrame, start: int, upto: int, neck: float, invalid: float, up: bool,
+             slope: float = 0.0, origin: int | None = None) -> Break:
+    """從 start 到 upto（含），依規則判斷突破或失效；只看收盤。
+
+    頸線可以傾斜：第 j 根的頸線＝neck + slope × (j − origin)（雙底、雙頂 slope＝0）。
+    """
+    base = neck
+    origin = start if origin is None else origin
     end = min(upto, start + CONFIRM_BARS - 1, len(d) - 1)
     for j in range(start, end + 1):
+        neck = base + slope * (j - origin)
         c, a = d["Close"].iloc[j], d["ATR"].iloc[j]
         if (up and c < invalid) or (not up and c > invalid):
             return Break("已失效", j, None)
@@ -113,7 +120,7 @@ def evaluate(d: pd.DataFrame, start: int, upto: int, neck: float, invalid: float
             vol_ok = bool(d["Volume"].iloc[j] >= VOL_RATIO * d["VOL20"].iloc[j]) if pd.notna(d["VOL20"].iloc[j]) else None
             # 假突破：之後 FAIL_BARS 根內收回頸線內
             for m in range(j + 1, min(j + FAIL_BARS, upto) + 1):
-                cm = d["Close"].iloc[m]
+                cm, neck = d["Close"].iloc[m], base + slope * (m - origin)
                 if (up and cm < neck) or (not up and cm > neck):
                     return Break("已失效", m, vol_ok)
             return Break("已確認" if vol_ok else "已確認但量未增", j, vol_ok)

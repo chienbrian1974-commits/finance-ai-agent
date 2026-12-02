@@ -29,6 +29,9 @@ class Reference:
     atr: float
     decision: int                    # 題目停在第幾根
     reasons: list[str] = field(default_factory=list)   # 不成立的原因
+    checks: dict[str, bool] = field(default_factory=dict)   # 每項結構條件是否成立（證據清單的對錯）
+    neck_pts: tuple | None = None    # 斜的頸線：((位置, 價格), (位置, 價格))；水平頸線為 None
+    slope: str = "水平"               # 頸線方向：水平／向上／向下
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -57,6 +60,8 @@ def reference(d: pd.DataFrame, p3: tuple[Pivot, Pivot, Pivot], decision: int, bo
         reasons.append(f"中間{'反彈' if bottom else '回檔'}的兩段只有 {legs[0]} 根和 {legs[1]} 根，太短（各至少 {MIN_LEG} 根）")
     if not prior_trend(d, a.i, -1 if bottom else 1, a.price):
         reasons.append(f"之前沒有明顯的{'下跌' if bottom else '上漲'}")
+    checks = {"prior": prior_trend(d, a.i, -1 if bottom else 1, a.price), "same": gap <= SAME_ATR * at,
+              "gap": MIN_GAP <= c.i - a.i <= MAX_GAP, "legs": min(b.i - a.i, c.i - b.i) >= MIN_LEG}
     valid = not reasons
     if valid:
         br = evaluate(d, c.i + 1, decision, neck, invalid, bottom)
@@ -64,7 +69,7 @@ def reference(d: pd.DataFrame, p3: tuple[Pivot, Pivot, Pivot], decision: int, bo
     else:
         status, status_at, vol = "不成立", None, None
     return Reference("double_bottom" if bottom else "double_top", valid, [a.i, b.i, c.i], [a.price, b.price, c.price],
-                     neck, confirm, invalid, status, status_at, vol, at, decision, reasons)
+                     neck, confirm, invalid, status, status_at, vol, at, decision, reasons, checks)
 
 
 def candidates(d: pd.DataFrame) -> list[tuple[str, tuple[Pivot, Pivot, Pivot]]]:

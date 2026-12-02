@@ -5,6 +5,7 @@ const T = (i) => BASE + i * DAY, I = (t) => Math.round((t - BASE) / DAY);
 const TOOLS = { pivot: "轉折點", neck: "頸線", confirm: "確認價", invalid: "失效價" };
 const LINE = { neck: "#2a78d6", confirm: "#1baf7a", invalid: "#c0392b" };
 const MAX_PIVOTS = 6;
+const EMPTY = { pivots: [], neck: null, neck_line: null, confirm: null, invalid: null };
 
 function cssVar(el, n, f) { return (getComputedStyle(el).getPropertyValue(n) || "").trim() || f; }
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -30,6 +31,9 @@ class MarkChart {
     this.candles = this.chart.addSeries(LW.CandlestickSeries, { priceLineVisible: false, lastValueVisible: false });
     this.vol = this.chart.addSeries(LW.HistogramSeries, { priceLineVisible: false, lastValueVisible: false, priceFormat: { type: "custom", formatter: (v) => v.toFixed(1) + "×" } }, 1);
     this.marker = LW.createSeriesMarkers(this.candles, []);
+    const lineOpt = { lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, pointMarkersVisible: false };
+    this.neckS = this.chart.addSeries(LW.LineSeries, { ...lineOpt, color: LINE.neck });            // 斜的頸線（兩點）
+    this.refNeckS = this.chart.addSeries(LW.LineSeries, { ...lineOpt, color: LINE.neck, lineWidth: 1, lineStyle: 2 });
     this.chart.panes()[1]?.setStretchFactor(0.28);
     this.chart.subscribeClick((p) => this.click(p));
     this.chart.subscribeCrosshairMove((p) => this.legend(p));
@@ -43,7 +47,7 @@ class MarkChart {
     this.data = data;
     this.theme();
     if (fresh) {
-      this.marks = JSON.parse(JSON.stringify(data.marks || { pivots: [], neck: null, confirm: null, invalid: null }));
+      this.marks = JSON.parse(JSON.stringify(data.marks || EMPTY));
       this.hist = []; this.sel = null; this.build();
       this.chart.timeScale().fitContent();
     } else if (grew) { this.data = data; this.build(); }
@@ -89,6 +93,15 @@ class MarkChart {
         this.marks.pivots.push([i, kind === "H" ? hi : lo, kind]); this.marks.pivots.sort((a, b) => a[0] - b[0]);
         this.sel = { kind: "pivot", i }; this.say(`第 ${i} 根 ${kind === "H" ? "高點" : "低點"} ${(kind === "H" ? hi : lo).toFixed(2)}（‹ › 可以前後微調）`);
       }
+    } else if (this.tool === "neck" && this.data.neck_mode === "line") {
+      if (i < 0 || i >= n) { this.say("頸線的兩點要點在題目範圍內"); return; }
+      this.push();
+      let pt = [i, r2(price)];                               // 靠近已標的轉折點（±1 根、0.25 ATR）時對齊
+      for (const [pi, pp] of this.marks.pivots) if (Math.abs(pi - i) <= 1 && Math.abs(pp - price) <= 0.25 * this.data.atr) pt = [pi, pp];
+      const nl = this.marks.neck_line;
+      if (!nl || nl.length === 2) { this.marks.neck_line = [pt]; this.say(`頸線第一點：第 ${pt[0]} 根 ${pt[1].toFixed(2)}，再點第二點`); }
+      else if (nl[0][0] === pt[0]) { this.hist.pop(); this.say("第二點要在不同的 K 線上"); return; }
+      else { this.marks.neck_line = [nl[0], pt].sort((a, b) => a[0] - b[0]); this.sel = { kind: "line", key: "neck" }; this.say(`頸線：第 ${this.marks.neck_line[0][0]} 根到第 ${this.marks.neck_line[1][0]} 根（▲▼ 可以整條上下微調，再點兩下可以重畫）`); }
     } else {
       this.push();
       let v = price;                                         // 靠近已標轉折點的價位時自動對齊
@@ -101,15 +114,19 @@ class MarkChart {
   push() { this.hist.push(JSON.stringify(this.marks)); if (this.hist.length > 50) this.hist.shift(); }
   button(e) {
     const b = e.target.closest("button"); if (!b || this.data?.readonly) return;
-    if (b.dataset.tool) { this.tool = b.dataset.tool; this.say(this.tool === "pivot" ? "點 K 線標轉折點（自動對齊高點或低點），再點一次可以移除" : `點圖上的價位設定${TOOLS[this.tool]}`); this.draw(); return; }
+    if (b.dataset.tool) { this.tool = b.dataset.tool; this.say(this.tool === "pivot" ? "點 K 線標轉折點（自動對齊高點或低點），再點一次可以移除" : this.tool === "neck" && this.data.neck_mode === "line" ? "頸線要點兩下：第一個谷（峰）、第二個谷（峰），會連成一條線延伸到決定日"
+      : `點圖上的價位設定${TOOLS[this.tool]}`); this.draw(); return; }
     const a = b.dataset.act, s = this.sel, n = this.data.o.length;
     if (a === "undo") { const h = this.hist.pop(); if (h) this.marks = JSON.parse(h); else this.say("沒有可以復原的動作"); }
-    else if (a === "clear") { this.push(); this.marks = { pivots: [], neck: null, confirm: null, invalid: null }; this.sel = null; }
+    else if (a === "clear") { this.push(); this.marks = JSON.parse(JSON.stringify(EMPTY)); this.sel = null; }
     else if ((a === "left" || a === "right") && s?.kind === "pivot") {
       const k = this.marks.pivots.findIndex((x) => x[0] === s.i), j = s.i + (a === "left" ? -1 : 1);
       if (k < 0 || j < 0 || j >= n || this.marks.pivots.some((x) => x[0] === j)) return;
       this.push(); const kind = this.marks.pivots[k][2]; this.marks.pivots[k] = [j, kind === "H" ? this.data.h[j] : this.data.l[j], kind]; this.sel = { kind: "pivot", i: j };
       this.say(`轉折點移到第 ${j} 根`);
+    } else if ((a === "up" || a === "down") && s?.key === "neck" && this.marks.neck_line?.length === 2) {
+      this.push(); const dv = (a === "up" ? 1 : -1) * 0.1 * this.data.atr; this.marks.neck_line = this.marks.neck_line.map(([i, p]) => [i, r2(p + dv)]);
+      this.say("頸線整條移動 0.1 ATR");
     } else if ((a === "up" || a === "down") && s?.kind === "line" && this.marks[s.key] != null) {
       this.push(); this.marks[s.key] = r2(this.marks[s.key] + (a === "up" ? 1 : -1) * 0.1 * this.data.atr); this.say(`${TOOLS[s.key]} ${this.marks[s.key].toFixed(2)}`);
     } else if (a === "left" || a === "right") { this.say("先點一個轉折點再微調"); return; }
@@ -129,9 +146,15 @@ class MarkChart {
       this.lines.push(this.candles.createPriceLine({ price: m[key], color: LINE[key], lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: TOOLS[key] }));
     if (ref) {
       ref.pivots.forEach((i, j) => ms.push({ time: T(i), position: "atPriceMiddle", price: ref.pivot_prices[j], shape: "circle", color: "#e8a20c", text: "參考" }));
-      for (const key of ["neck", "confirm", "invalid"]) if (ref[key] != null)
+      for (const key of ["neck", "confirm", "invalid"]) if (ref[key] != null && !(key === "neck" && ref.neck_pts))
         this.lines.push(this.candles.createPriceLine({ price: ref[key], color: LINE[key], lineWidth: 1, lineStyle: 2, axisLabelVisible: false, title: "參考" + TOOLS[key] }));
     }
+    const last = this.data.o.length - 1 + (this.data.future ? this.data.future.o.length : 0);
+    const seg = (pts) => { if (!pts || pts.length !== 2) return []; const [[i1, p1], [i2, p2]] = pts, k = (p2 - p1) / (i2 - i1);
+      return [{ time: T(i1), value: p1 }, { time: T(Math.max(last, i2)), value: p1 + k * (Math.max(last, i2) - i1) }]; };
+    this.neckS.setData(seg(m.neck_line));
+    if (m.neck_line?.length === 1) ms.push({ time: T(m.neck_line[0][0]), position: "atPriceMiddle", price: m.neck_line[0][1], shape: "square", color: LINE.neck, text: "頸線起點" });
+    this.refNeckS.setData(ref?.neck_pts ? seg(ref.neck_pts) : []);
     if (this.data.future) ms.push({ time: T(this.data.o.length - 1), position: "aboveBar", shape: "square", color: "#8a94a6", text: "決定日" });
     ms.sort((a, b) => a.time - b.time);
     try { this.marker.setMarkers(ms); } catch { this.marker.setMarkers(ms.filter((x) => x.position !== "atPriceMiddle")); }

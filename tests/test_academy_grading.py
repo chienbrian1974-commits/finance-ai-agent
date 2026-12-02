@@ -149,3 +149,56 @@ def test_export_import_roundtrip_and_validation():
     for bad in ("not json", '{"format": "x", "log": []}', '{"format": "%s", "log": [{"type": "hack", "at": "2026-01-01"}]}' % sk.FORMAT):
         with pytest.raises(ValueError):
             sk.load(bad)
+
+
+# ---- 頭肩 ----
+from core.academy import hs  # noqa: E402
+from tests.test_academy_hs import TOP  # noqa: E402
+
+
+def hs_ref(points=TOP):
+    d = series(points)
+    p5 = [p for k, p in hs.candidates(d) if k == "hs_top"][0]
+    return d, ref_dict(hs.reference(d, p5, len(d) - 1, True))
+
+
+def hs_perfect(ref):
+    a = perfect(ref)
+    a.slope = ref["slope"]
+    a.evidence = {"prior", "head", "shoulders", "legs", "neck", "broke"}
+    a.note = "頭比兩肩高，收盤跌破頸線；收盤站回頭部之上就放棄"
+    return a
+
+
+def test_hs_perfect_answer_scores_100():
+    d, ref = hs_ref()
+    assert ref["neck_pts"] and len(ref["pivots"]) == 5
+    r = g.grade(hs_perfect(ref), ref, d, family="hs_top")
+    assert r.total == 100 and r.passed, [(i.label, i.got, i.why) for i in r.items if i.got < i.full]
+
+
+def test_hs_reversed_and_slope():
+    d, ref = hs_ref([(0, 80), (60, 110), (75, 100), (90, 118), (105, 102.2), (120, 111), (150, 88)])
+    assert ref["slope"] == "向上"
+    a = hs_perfect(ref); a.slope = "水平"
+    assert g.grade(a, ref, d).sections["頸線與重要位置"] == 16
+    a = hs_perfect(ref); a.pattern = "hs_bottom"
+    assert "reversed" in g.grade(a, ref, d).major
+    a = hs_perfect(ref); a.pattern = "double_top"        # 同方向但型態不同：不是重大錯誤，只是名稱不對
+    r = g.grade(a, ref, d)
+    assert "reversed" not in r.major and r.sections["型態辨識"] == 8
+
+
+def test_hs_invalid_must_be_above_confirm_for_top():
+    d, ref = hs_ref()
+    a = hs_perfect(ref); a.invalid = ref["confirm"] - 3
+    assert "wrong_side" in g.grade(a, ref, d).major
+
+
+def test_hs_lookalike_and_family_evidence():
+    d, ref = hs_ref([(0, 80), (60, 110), (75, 100), (90, 111), (105, 100.5), (120, 110.5), (145, 88)])
+    assert not ref["valid"] and not ref["checks"]["head"]
+    a = g.Answer(pattern=g.NONE, rule=g.RULES[0], volume=g.VOLUME[2], role=g.ROLES[0], evidence={"prior", "shoulders"}, note="頭不夠高，不是頭肩頂")
+    r = g.grade(a, ref, d, family="hs_top")
+    assert r.passed and set(r.truth) == {e.id for e in g.evidence_list("hs_top")}
+    assert set(g.truth(None, d, "hs_top")) == set(r.truth)

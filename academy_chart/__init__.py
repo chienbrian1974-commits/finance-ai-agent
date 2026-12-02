@@ -13,7 +13,7 @@ import streamlit as st
 from stock_chart import LIB
 
 HERE = Path(__file__).resolve().parent
-EMPTY = {"pivots": [], "neck": None, "confirm": None, "invalid": None}
+EMPTY = {"pivots": [], "neck": None, "neck_line": None, "confirm": None, "invalid": None}
 
 
 def _js() -> str:
@@ -44,7 +44,24 @@ def clean_marks(m, n_bars: int) -> dict:
     out["pivots"] = sorted(dict((p[0], p) for p in piv).values())[:6]
     for k in ("neck", "confirm", "invalid"):
         out[k] = _num(m.get(k), 0, 1e6)
+    nl = m.get("neck_line")
+    if isinstance(nl, (list, tuple)) and len(nl) == 2:
+        pts = []
+        for q in nl:
+            if isinstance(q, (list, tuple)) and len(q) == 2 and isinstance(q[0], int) and 0 <= q[0] < n_bars and _num(q[1], 0, 1e6) is not None:
+                pts.append((q[0], float(q[1])))
+        if len(pts) == 2 and pts[0][0] != pts[1][0]:
+            out["neck_line"] = sorted(pts)
     return out
+
+
+def neck_value(marks: dict, at: int) -> float | None:
+    """頸線在第 at 根的價位：斜線用兩點延伸，水平線直接用 neck。"""
+    nl = marks.get("neck_line")
+    if nl:
+        (i1, p1), (i2, p2) = nl
+        return p1 + (p2 - p1) / (i2 - i1) * (at - i1)
+    return marks.get("neck")
 
 
 def render(payload: dict, key: str) -> dict:

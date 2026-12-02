@@ -9,7 +9,9 @@ import re
 from dataclasses import dataclass, field
 
 NONE = "none"
-PATTERNS = {"double_bottom": "雙底", "double_top": "雙頂", NONE: "沒有可確認的型態"}
+PATTERNS = {"double_bottom": "雙底", "double_top": "雙頂", "hs_top": "頭肩頂", "hs_bottom": "頭肩底", NONE: "沒有可確認的型態"}
+BULLISH = {"double_bottom": True, "double_top": False, "hs_bottom": True, "hs_top": False}   # 突破方向：向上為 True
+INVALID_RULE = {"double_bottom": "較低的底 − 0.5 ATR", "double_top": "較高的頂 ＋ 0.5 ATR", "hs_top": "頭部的高點", "hs_bottom": "頭部的低點"}
 STATUSES = ("形成中", "已確認", "已確認但量未增", "已失效", "不成立")
 ADJACENT = {frozenset(("已確認", "已確認但量未增"))}
 VOLUME = ("放量（≥ 1.3 倍均量）", "未放量", "尚未突破")
@@ -40,15 +42,22 @@ class Evidence:
 
 def evidence_list(pattern: str) -> list[Evidence]:
     """可以由程式驗證的證據；學習者勾選，對錯可以客觀計算。"""
-    top = pattern == "double_top"
-    w, d, up = ("頂", "上漲", "漲破") if top else ("底", "下跌", "跌破")
+    bull = BULLISH.get(pattern, True)
+    d, up = ("下跌", "跌破") if bull else ("上漲", "漲破")
+    broke = Evidence("broke", f"收盤已{'突破' if bull else '跌破'}頸線至少 0.3 ATR")
+    tail = [broke, Evidence("volume", "突破當天成交量 ≥ 1.3 倍 20 日均量"), Evidence("invalid", f"收盤已{up}失效價")]
+    if pattern.startswith("hs_"):
+        w, v = ("低", "峰") if bull else ("高", "谷")
+        return [Evidence("prior", f"型態之前有明顯的{d}（40 根內淨{d} ≥ 3 ATR）"),
+                Evidence("head", f"頭比兩肩{w}至少 1 ATR"),
+                Evidence("shoulders", "兩肩相差不超過 1.5 ATR"),
+                Evidence("legs", "五個轉折之間每段至少 3 根"),
+                Evidence("neck", f"頸線不陡（兩個{v}相差不超過 2 ATR）"), *tail]
+    w = "底" if bull else "頂"
     return [Evidence("prior", f"型態之前有明顯的{d}（40 根內淨{d} ≥ 3 ATR）"),
             Evidence("same", f"兩個{w}相差小於 1 ATR"),
             Evidence("gap", f"兩個{w}相隔 10～120 根"),
-            Evidence("legs", f"中間{'回檔' if top else '反彈'}的兩段各至少 5 根"),
-            Evidence("broke", f"收盤已{'跌破' if top else '突破'}頸線至少 0.3 ATR"),
-            Evidence("volume", "突破當天成交量 ≥ 1.3 倍 20 日均量"),
-            Evidence("invalid", f"收盤已{up}失效價")]
+            Evidence("legs", f"中間{'反彈' if bull else '回檔'}的兩段各至少 5 根"), *tail]
 
 
 @dataclass
@@ -106,35 +115,31 @@ class Result:
         return {"total": self.total, "sections": self.sections, "major": self.major, "hints": self.hints, "passed": self.passed}
 
 
-def truth(ref: dict | None, bars) -> dict[str, bool]:
-    """證據在決定日是否為真。ref 為 None（沒有型態）時全部為假。"""
+def truth(ref: dict | None, bars, family: str = "double_bottom") -> dict[str, bool]:
+    """證據在決定日是否為真。ref 為 None（沒有型態）時，以 family 的證據清單全部為假。"""
     if ref is None:
-        return {e.id: False for e in evidence_list("double_bottom")}
+        return {e.id: False for e in evidence_list(family)}
     r = ref
-    legs = (r["pivots"][1] - r["pivots"][0], r["pivots"][2] - r["pivots"][1])
-    reasons = " ".join(r["reasons"])
     broke = r["status"] in ("已確認", "已確認但量未增") or (r["status"] == "已失效" and r["volume_ok"] is not None)
     close = float(bars["Close"].iloc[-1])
-    bottom = r["pattern"] == "double_bottom"
-    return {"prior": "沒有明顯" not in reasons,
-            "same": "超過 1 ATR" not in reasons,
-            "gap": "不在 10～120 根" not in reasons,
-            "legs": min(legs) >= 5,
-            "broke": broke,
-            "volume": bool(r["volume_ok"]) if broke else False,
-            "invalid": (close < r["invalid"]) if bottom else (close > r["invalid"])}
+    bull = BULLISH[r["pattern"]]
+    out = {e.id: bool(r.get("checks", {}).get(e.id, False)) for e in evidence_list(r["pattern"])}
+    out.update(broke=broke, volume=bool(r["volume_ok"]) if broke else False,
+               invalid=(close < r["invalid"]) if bull else (close > r["invalid"]))
+    return out
 
 
 def _near(diff: float, atr: float, full: float, half: float, partial: float) -> float:
     return full if diff <= 0.5 * atr else partial if diff <= 1.0 * atr else half
 
 
-def grade(ans: Answer, ref: dict | None, bars, hints: int = 0) -> Result:
-    """ref：cases.shift_ref 的參考答案（沒有型態時為 None）；bars：題目看得到的 K 線（題目座標）。"""
+def grade(ans: Answer, ref: dict | None, bars, hints: int = 0, family: str = "double_bottom") -> Result:
+    """ref：cases.shift_ref 的參考答案（沒有型態時為 None）；bars：題目看得到的 K 線（題目座標）；
+    family：這一課的型態（沒有型態的題目用來決定證據清單）。"""
     items: list[Item] = []
     major: list[str] = []
     add = lambda s, l, g, f, w: items.append(Item(s, l, g, f, w))   # noqa: E731
-    tr = truth(ref, bars)
+    tr = truth(ref, bars, family)
     real = ref is not None and ref["valid"]                     # 參考答案：型態成立
     ref_pat = ref["pattern"] if real else NONE
     ref_status = ref["status"] if ref is not None else None
@@ -147,7 +152,7 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0) -> Result:
         add(S, "型態名稱", 12, 12, f"正確：{PATTERNS[ref_pat]}" + ("（外觀像，但規則不成立）" if ref is not None and not real else ""))
     else:
         add(S, "型態名稱", 0, 12, f"參考答案是「{PATTERNS[ref_pat]}」，你的答案是「{PATTERNS.get(ans.pattern, ans.pattern)}」")
-        if real and ans.pattern != NONE and ans.pattern != ref_pat:
+        if real and ans.pattern in BULLISH and BULLISH[ans.pattern] != BULLISH[ref_pat]:
             major.append("reversed")
     if not real:
         ok = not claims
@@ -194,7 +199,9 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0) -> Result:
         else:
             g = _near(abs(ans.neck - ref["neck"]), atr, 10, 0, 5)
             add(S, "頸線價位", g, 10, f"參考頸線 {ref['neck']:.2f}，你的 {ans.neck:.2f}（差 {abs(ans.neck - ref['neck']) / atr:.1f} ATR）")
-        add(S, "頸線斜率", 4 if ans.slope == "水平" else 0, 4, "雙底／雙頂的頸線是中間那個高點（低點）的水平線")
+        ok = ans.slope == ref.get("slope", "水平")
+        why = "雙底／雙頂的頸線是中間那個高點（低點）的水平線" if ref["pattern"].startswith("double") else f"頸線連接兩個{'谷' if ref['pattern'] == 'hs_top' else '峰'}，這張圖的方向是「{ref.get('slope', '水平')}」"
+        add(S, "頸線方向", 4 if ok else 0, 4, ("正確：" if ok else "") + why)
         if ans.confirm is None:
             add(S, "確認價", 0, 6, "沒有寫確認價")
         else:
@@ -218,20 +225,20 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0) -> Result:
     # ⑤ 分析理由與失效條件
     S = SECTIONS[4]
     if real:
-        bottom = ref["pattern"] == "double_bottom"
+        bull = BULLISH[ref["pattern"]]
         if ans.invalid is None:
             add(S, "失效價", 0, 10, "沒有寫失效價")
             if claims:
                 major.append("no_invalid")
         else:
-            ok_side = ans.invalid < min(ref["pivot_prices"][0], ref["pivot_prices"][2]) if bottom else ans.invalid > max(ref["pivot_prices"][0], ref["pivot_prices"][2])
+            ok_side = ans.invalid < ref["confirm"] if bull else ans.invalid > ref["confirm"]
             if not ok_side:
-                add(S, "失效價", 0, 10, f"失效價應該在兩個{'底的下方' if bottom else '頂的上方'}")
+                add(S, "失效價", 0, 10, f"失效價應該在確認價的{'下方' if bull else '上方'}（看錯時才會碰到的位置）")
                 if claims:
                     major.append("wrong_side")
             else:
                 g = _near(abs(ans.invalid - ref["invalid"]), atr, 10, 3, 6)
-                add(S, "失效價", g, 10, f"參考失效價 {ref['invalid']:.2f}（較低的底 − 0.5 ATR）" if bottom else f"參考失效價 {ref['invalid']:.2f}（較高的頂 + 0.5 ATR）")
+                add(S, "失效價", g, 10, f"參考失效價 {ref['invalid']:.2f}（{INVALID_RULE[ref['pattern']]}），你的 {ans.invalid:.2f}")
     else:
         add(S, "失效價", 10 if not claims else 0, 10, "沒有成立的型態，不需要失效價" if not claims else "型態不成立")
     good = [e for e in ans.evidence if tr.get(e)]

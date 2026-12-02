@@ -7,27 +7,39 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import double
+from . import double, hs
 from .structure import RULE_VERSION, Pivot, prepare
 
 FILE = Path(__file__).resolve().parents[2] / "data" / "academy" / "cases.json"
 KINDS = {"confirmed": "已確認", "failed": "已失效", "lookalike": "外觀像但不成立", "forming": "形成中", "none": "沒有型態"}
-BEFORE, MAX_BARS = 60, 200
+BEFORE, MAX_BARS = 60, 260
 
 
 @dataclass(frozen=True)
 class Case:
     id: str
     symbol: str              # 例如 TW:2330
-    pattern: str             # double_bottom / double_top / none
+    pattern: str             # double_bottom / double_top / hs_top / hs_bottom / none
     kind: str                # confirmed / failed / lookalike / forming / none
     start: str               # 圖的第一天
     decision: str            # 題目停在哪一天
-    pivots: tuple[str, ...]  # 三個關鍵轉折的日期（沒有型態時為空）
+    pivots: tuple[str, ...]  # 關鍵轉折的日期（雙底 3 個、頭肩 5 個；沒有型態時為空）
     status: str              # 產生時算出的狀態；使用時重算，不一致就不出這題
     rule_version: str = RULE_VERSION
     reviewed: bool = False   # 人工檢查過才可以當考題
     note: str = ""
+    lesson: str = "double"   # 屬於哪一課（double／hs）；沒有型態的題目也要知道是哪一課的
+
+
+# 每個型態：偵測模組、旗標（雙底 True／頭肩頂 True）、轉折種類順序
+PATTERNS = {"double_bottom": (double, True, "LHL"), "double_top": (double, False, "HLH"),
+            "hs_top": (hs, True, "HLHLH"), "hs_bottom": (hs, False, "LHLHL")}
+LESSONS = {"double": ("double_bottom", "double_top"), "hs": ("hs_top", "hs_bottom")}
+
+
+def reference(d: pd.DataFrame, pattern: str, pivots: tuple, decision: int) -> double.Reference:
+    mod, flag, _ = PATTERNS[pattern]
+    return mod.reference(d, pivots, decision, flag)
 
 
 def load(path: Path = FILE) -> list[Case]:
@@ -68,10 +80,9 @@ def build(case: Case, raw: pd.DataFrame) -> Built | None:
         ids = [_idx(d, x) for x in case.pivots]
         if None in ids:
             return None
-        bottom = case.pattern == "double_bottom"
-        kinds = "LHL" if bottom else "HLH"
-        p3 = tuple(Pivot(i, float(d["Low" if k == "L" else "High"].iloc[i]), k, i) for i, k in zip(ids, kinds))
-        ref = double.reference(d, p3, t, bottom)
+        kinds = PATTERNS[case.pattern][2]
+        pts = tuple(Pivot(i, float(d["Low" if k == "L" else "High"].iloc[i]), k, i) for i, k in zip(ids, kinds))
+        ref = reference(d, case.pattern, pts, t)
         if ref.status != case.status:
             return None
     k = 100 / float(d["Close"].iloc[t])
@@ -91,4 +102,5 @@ def ref_dict(r: double.Reference, offset: int = 0, k: float = 1.0) -> dict:
     return {"pattern": r.pattern, "valid": r.valid, "pivots": [i - offset for i in r.pivots], "pivot_prices": [p * k for p in r.pivot_prices],
             "neck": r.neck * k, "confirm": r.confirm * k, "invalid": r.invalid * k, "status": r.status,
             "status_at": None if r.status_at is None else r.status_at - offset, "volume_ok": r.volume_ok, "atr": r.atr * k,
-            "reasons": list(r.reasons)}
+            "reasons": list(r.reasons), "checks": {x: bool(v) for x, v in r.checks.items()}, "slope": r.slope,
+            "neck_pts": None if r.neck_pts is None else [[i - offset, p * k] for i, p in r.neck_pts]}
