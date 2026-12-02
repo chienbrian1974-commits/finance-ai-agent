@@ -13,6 +13,7 @@ import pandas as pd
 import streamlit as st
 
 import academy_chart
+import academy_store
 from core.academy import cases as cs, grading as g, skills as sk
 from academy_lessons import LESSONS, Lesson
 from core.instruments import load_master
@@ -110,7 +111,9 @@ def _teach(L: Lesson) -> None:
         picks = {}
         for n, i in enumerate(order, 1):
             _, q, opts, _, _ = L.concepts[i]
-            picks[i] = st.radio(f"{n}. {q}", opts, index=None, key=f"aq_{L.key}_{st.session_state.get(rk, 0)}_{i}")
+            shown = opts[:]                                   # 選項順序每一輪打亂（正解不會固定在第一個）
+            random.Random(f"{L.key}-{st.session_state.get(rk, 0)}-{i}").shuffle(shown)
+            picks[i] = st.radio(f"{n}. {q}", shown, index=None, key=f"aq_{L.key}_{st.session_state.get(rk, 0)}_{i}")
         sent = st.form_submit_button("送出概念檢查", type="primary")
     if sent:
         if any(v is None for v in picks.values()):
@@ -374,7 +377,7 @@ def _skills() -> None:
     else:
         st.caption("還沒有實戰或考試紀錄。")
     st.markdown("#### 保存學習紀錄")
-    st.caption("紀錄目前只存在這個瀏覽器分頁；關掉分頁或重新整理後會消失。請下載保存，下次再上傳接續。")
+    st.caption(academy_store.status_note())
     c1, c2 = st.columns(2)
     c1.download_button("下載學習紀錄（JSON）", sk.dump(_log()), file_name=f"tradepilot-academy-{datetime.now():%Y%m%d}.json",
                        mime="application/json", width="stretch", disabled=not _log())
@@ -389,6 +392,14 @@ def _skills() -> None:
             st.session_state["academy_upload_done"] = up.file_id
             st.success(f"已匯入 {len(got)} 筆紀錄。")
             st.rerun()
+    if _log():
+        with st.expander("清除這個瀏覽器的學習紀錄"):
+            st.caption("清除後無法復原。如果之後還想用，請先按上面的「下載學習紀錄」保存一份。")
+            sure = st.checkbox(f"我確定要刪除這個瀏覽器裡的全部 {len(_log())} 筆紀錄", key="academy_clear_sure")
+            if st.button("刪除全部紀錄", type="primary", disabled=not sure, key="academy_clear"):
+                academy_store.request_clear(LOG)
+                st.session_state.pop("academy_clear_sure", None)
+                st.rerun()
 
 
 def render_academy() -> None:
@@ -409,3 +420,4 @@ def render_academy() -> None:
         _question(L, "exam")
     else:
         _skills()
+    academy_store.sync(LOG)
