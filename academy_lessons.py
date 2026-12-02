@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from core.academy import hs, tri
+from core.academy import hs, tri, wedge
 from core.academy.structure import BREAK_ATR, CONFIRM_BARS, FAIL_BARS, PRIOR_ATR, PRIOR_BARS, VOL_RATIO
 
 Concept = tuple[str, str, list[str], int, str]      # (能力, 題目, 選項, 正解位置, 解說)
@@ -227,4 +227,59 @@ TRI = Lesson(
     min_pivots=4, boundaries=True,
 )
 
-LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS, "tri": TRI}
+# ---- 第四課：楔形 --------------------------------------------------------------
+def _wedge_demo(ref: dict) -> list[str]:
+    rise = ref["pattern"] == "wedge_rise"
+    name = "上升楔形" if rise else "下降楔形"
+    piv = "、".join(f"第 {i} 根 {p:.2f}" for i, p in zip(ref["pivots"], ref["pivot_prices"]))
+    w = "上升" if rise else "下降"
+    return [
+        f"先看大方向：高點和低點都在{w}。光是這樣只是一段{w}走勢——要判斷是不是楔形，得看兩條線有沒有**收斂**。",
+        f"四個轉折：{piv}。高點連線「{ref['upper_slope']}」、低點連線「{ref['lower_slope']}」，"
+        f"{'下方線比上方線陡' if rise else '上方線比下方線陡'}，兩條線越來越近，所以是**{name}**，不是平行的通道。",
+        f"上邊界在決定日 {ref['upper']:.2f}、下邊界 {ref['lower']:.2f}。確認價＝{'下邊界 − ' if rise else '上邊界 ＋ '}0.3 ATR＝{ref['confirm']:.2f}："
+        f"{name}{'向下跌破才確認，代表上漲動能減弱' if rise else '向上突破才確認，代表下跌動能減弱'}。",
+        f"失效價＝{'上邊界 ＋ ' if rise else '下邊界 − '}0.3 ATR＝{ref['invalid']:.2f}，而且要**站穩 3 根**才算失效（楔形常會短暫刺穿邊界）。",
+        _status_text(ref) + (f"突破方向：{'向上' if ref.get('direction') == 'up' else '向下'}。" if ref.get("direction") else ""),
+        "淡色是決定日之後的 30 根。楔形只是說「原來方向的力道在減弱」，確認之後的走勢一樣有好有壞。",
+    ]
+
+
+WEDGE = Lesson(
+    key="wedge", title="楔形", patterns=("wedge_rise", "wedge_fall"), neck_mode="none",
+    heading="上升楔形與下降楔形",
+    teach=(f"- **上升楔形**：高點、低點都在上升，但下方線比上方線陡，兩條線**收斂**。價格雖然創高，每次上漲的幅度卻越來越小，代表動能減弱。\n"
+           f"- **下降楔形**：鏡像——高點、低點都在下降，上方線比下方線陡，兩條線收斂。\n"
+           f"- **方向和名字相反**：上升楔形是**向下**跌破才確認（偏向轉弱），下降楔形是**向上**突破才確認（偏向轉強）。\n"
+           f"- **型態成立的條件**（本課的規則）：\n"
+           f"  1. 兩個高點、兩個低點交替，高點和低點同方向移動（各超過 {tri.FLAT_ATR:g} ATR）。\n"
+           f"  2. 兩條線收斂：最後一個轉折時的寬度不超過開始時的 {int(wedge.CONVERGE * 100)}%。接近平行的是**通道**，不是楔形。\n"
+           f"  3. 每段至少 {tri.MIN_LEG} 根、最長一段不超過最短的 {tri.BALANCE} 倍；第一到最後一個轉折 {tri.MIN_SPAN}～{tri.MAX_SPAN} 根；開始時兩線至少相距 {tri.MIN_HEIGHT_ATR:g} ATR。\n"
+           f"  4. **確認**：上升楔形收盤跌破「當天」下邊界 {BREAK_ATR} ATR；下降楔形收盤突破上邊界 {BREAK_ATR} ATR。\n"
+           f"  5. **失效**：往反方向越過另一條線 {BREAK_ATR} ATR **並站穩 {FAIL_BARS} 根**；或確認後 {FAIL_BARS} 根內收回；或到兩線交會的尖端（最多 {CONFIRM_BARS} 根）都沒有突破。\n"
+           "- **常見誤判**：把平行的上升通道當成楔形；把任何一段上漲都畫成楔形；以為上升楔形會繼續上漲。"),
+    note="楔形講的是「力道減弱」，不是「一定反轉」。用本平台的真實資料看，楔形確認後失敗、或一直沒有突破的例子都不少。",
+    concepts=[
+        ("pattern", "上升楔形和上升通道最大的差別是？", ["楔形的兩條線收斂，通道的兩條線接近平行", "楔形的高點比較高", "沒有差別"], 0,
+         "兩條線越來越近才是楔形；平行的是通道。"),
+        ("pattern", "上升楔形通常往哪個方向確認？", ["向下：收盤跌破下方線", "向上：收盤突破上方線", "兩邊都可以"], 0,
+         "上升楔形代表上漲動能減弱，確認方向和名字相反。"),
+        ("trend", "上升楔形裡，哪一條線比較陡？", ["下方線（低點墊高得比較快）", "上方線", "一樣陡"], 0,
+         "低點上升得比高點快，兩條線才會收斂。"),
+        ("trend", "只看到價格一路上漲，可以直接畫成上升楔形嗎？", ["不行：要有兩個高點、兩個低點，而且兩線收斂", "可以", "只要漲超過 10% 就可以"], 0,
+         "把任何上漲都畫成楔形是常見誤判。"),
+        ("sr", "下降楔形的確認價是？", [f"當天上邊界再往上 {BREAK_ATR} ATR，看收盤", "第一個高點", "下邊界"], 0, "邊界是斜的，要用當天的位置。"),
+        SHARED[0], SHARED[1], SHARED[2],
+        ("risk", "上升楔形收盤刺穿上方線一天就跌回來，算失效嗎？", [f"不算：要站穩 {FAIL_BARS} 根才算失效", "算", "要等 30 根"], 0,
+         "楔形常常短暫刺穿邊界，本課要求站穩 3 根才判定失效。"),
+        SHARED[3],
+    ],
+    demo_steps=("看高低點的方向", "標出兩個高點與兩個低點", "畫兩條線與確認價", "寫下失效價", "判斷決定日的狀態", "揭曉之後 30 根"),
+    demo_text=_wedge_demo,
+    look_for=lambda ref: ("找找看有沒有高點、低點同方向移動，而且兩條線越來越近的區段；如果兩線平行或找不到，答案可能是沒有型態。" if ref is None else
+                          "先看高點、低點是一起上升還是一起下降，再比較兩條線哪一條比較陡、有沒有收斂。"),
+    reversed_fix="回到「示範」比較上升楔形與下降楔形（確認方向和名字相反），再做 2 題實戰。",
+    min_pivots=4, boundaries=True,
+)
+
+LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS, "tri": TRI, "wedge": WEDGE}

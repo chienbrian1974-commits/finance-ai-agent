@@ -10,12 +10,15 @@ from dataclasses import dataclass, field
 
 NONE = "none"
 PATTERNS = {"double_bottom": "雙底", "double_top": "雙頂", "hs_top": "頭肩頂", "hs_bottom": "頭肩底",
-            "tri_asc": "上升三角形", "tri_desc": "下降三角形", "tri_sym": "對稱三角形", NONE: "沒有可確認的型態"}
+            "tri_asc": "上升三角形", "tri_desc": "下降三角形", "tri_sym": "對稱三角形",
+            "wedge_rise": "上升楔形", "wedge_fall": "下降楔形", NONE: "沒有可確認的型態"}
 # 突破方向：向上為 True；對稱三角形方向未定（None）。對稱三角形的 confirm／invalid 是「上方／下方確認價」，上方一定比下方高
-BULLISH = {"double_bottom": True, "double_top": False, "hs_bottom": True, "hs_top": False, "tri_asc": True, "tri_desc": False, "tri_sym": None}
+BULLISH = {"double_bottom": True, "double_top": False, "hs_bottom": True, "hs_top": False, "tri_asc": True, "tri_desc": False, "tri_sym": None,
+           "wedge_rise": False, "wedge_fall": True}   # 上升楔形向下跌破才確認（偏空）
 DIRECTIONS = ("向上", "向下", "尚未突破")
 INVALID_RULE = {"double_bottom": "較低的底 − 0.5 ATR", "double_top": "較高的頂 ＋ 0.5 ATR", "hs_top": "頭部的高點", "hs_bottom": "頭部的低點",
-                "tri_asc": "下邊界 − 0.3 ATR", "tri_desc": "上邊界 ＋ 0.3 ATR", "tri_sym": "下邊界 − 0.3 ATR"}
+                "tri_asc": "下邊界 − 0.3 ATR", "tri_desc": "上邊界 ＋ 0.3 ATR", "tri_sym": "下邊界 − 0.3 ATR",
+                "wedge_rise": "上邊界 ＋ 0.3 ATR，並站穩 3 根", "wedge_fall": "下邊界 − 0.3 ATR，並站穩 3 根"}
 STATUSES = ("形成中", "已確認", "已確認但量未增", "已失效", "不成立")
 ADJACENT = {frozenset(("已確認", "已確認但量未增"))}
 VOLUME = ("放量（≥ 1.3 倍均量）", "未放量", "尚未突破")
@@ -48,6 +51,8 @@ def evidence_list(pattern: str) -> list[Evidence]:
     """可以由程式驗證的證據；學習者勾選，對錯可以客觀計算。"""
     if pattern.startswith("tri_"):
         return _tri_evidence(pattern)
+    if pattern.startswith("wedge_"):
+        return _wedge_evidence(pattern)
     bull = BULLISH.get(pattern, True)
     d, up = ("下跌", "跌破") if bull else ("上漲", "漲破")
     broke = Evidence("broke", f"收盤已{'突破' if bull else '跌破'}頸線至少 0.3 ATR")
@@ -64,6 +69,17 @@ def evidence_list(pattern: str) -> list[Evidence]:
             Evidence("same", f"兩個{w}相差小於 1 ATR"),
             Evidence("gap", f"兩個{w}相隔 10～120 根"),
             Evidence("legs", f"中間{'反彈' if bull else '回檔'}的兩段各至少 5 根"), *tail]
+
+
+def _wedge_evidence(pattern: str) -> list[Evidence]:
+    rise = pattern == "wedge_rise"
+    w = "高" if rise else "低"
+    return [Evidence("highs", f"高點一個比一個{w}"), Evidence("lows", f"低點一個比一個{w}"),
+            Evidence("converge", "兩條線收斂（不是平行的通道）"), Evidence("span", "第一個到最後一個轉折相隔 10～120 根"),
+            Evidence("legs", "每段至少 3 根，而且長短不會差太多（不超過 4 倍）"), Evidence("wide", "開始時上下線至少相距 2 ATR"),
+            Evidence("broke", f"收盤已{'跌破下' if rise else '突破上'}邊界至少 0.3 ATR"),
+            Evidence("volume", "突破當天成交量 ≥ 1.3 倍 20 日均量"),
+            Evidence("invalid", f"收盤已{'站上上' if rise else '跌破下'}邊界並維持 3 根（失效）")]
 
 
 def _tri_evidence(pattern: str) -> list[Evidence]:

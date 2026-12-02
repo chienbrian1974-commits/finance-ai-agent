@@ -328,7 +328,8 @@ def _question(L: Lesson, mode: str) -> None:
     st.caption(("考試題目（股票與日期在送出後公開）" if exam else f"{case.symbol}　{case.start} 到 {case.decision}")
                + "　價格以決定日收盤＝100 換算；下方是成交量相對 20 日均量的倍數。")
     with st.expander("怎麼標？", expanded=False):
-        neck_how = ("選「上邊界」點兩個高點、「下邊界」點兩個低點，各自連成一條線並延伸到決定日；對稱三角形的「失效價」填向下跌破的確認價；" if L.boundaries
+        neck_how = ("選「上邊界」點兩個高點、「下邊界」點兩個低點，各自連成一條線並延伸到決定日；"
+                    + ("對稱三角形的「失效價」填向下跌破的確認價；" if "tri_sym" in L.patterns else "") if L.boundaries
                     else "選「頸線」後點兩下：第一個谷（峰）、第二個谷（峰），會連成一條可以傾斜的線並延伸到決定日；" if L.neck_mode == "line"
                     else "選「頸線」點圖上的價位；")
         st.markdown("1. 選「轉折點」，點 K 線：會自動對齊那根的最高或最低價；再點一次可以移除，‹ › 可以前後移一根。\n"

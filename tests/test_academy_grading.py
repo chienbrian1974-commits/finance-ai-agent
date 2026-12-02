@@ -256,3 +256,35 @@ def test_tri_boundaries_scored_separately():
     d, ref = tri_ref(ASC, "tri_asc")
     a = tri_perfect(ref); a.lower = None; a.upper_slope = "向下"
     assert g.grade(a, ref, d).sections["頸線與重要位置"] == 20 - 5 - 2
+
+
+# ---- 楔形 ----
+from core.academy import wedge  # noqa: E402
+from tests.test_academy_wedge import RISE  # noqa: E402
+
+
+def wedge_ref(points, kind, end=55):
+    d = series(points)
+    p4 = min((p for k, p in wedge.candidates(d) if k == kind), key=lambda p: abs(p[-1].i - end))
+    return d, ref_dict(wedge.reference(d, p4, len(d) - 1, kind))
+
+
+def test_wedge_perfect_answers_and_reversal():
+    for pts, kind in ((RISE + [(75, 97)], "wedge_rise"), ([(t, 210 - p) for t, p in RISE + [(75, 97)]], "wedge_fall")):
+        d, ref = wedge_ref(pts, kind)
+        a = tri_perfect(ref)
+        a.evidence = {"highs", "lows", "converge", "legs", "broke"}
+        r = g.grade(a, ref, d, family="wedge_rise")
+        assert r.total == 100 and r.passed, (kind, [(i.label, i.got, i.why) for i in r.items if i.got < i.full])
+    d, ref = wedge_ref(RISE + [(75, 97)], "wedge_rise")
+    a = tri_perfect(ref); a.pattern = "wedge_fall"
+    assert "reversed" in g.grade(a, ref, d).major
+    a = tri_perfect(ref); a.invalid = ref["confirm"] - 2        # 上升楔形的失效價要在確認價上方
+    assert "wrong_side" in g.grade(a, ref, d).major
+
+
+def test_wedge_channel_answered_as_none_passes():
+    d, ref = wedge_ref([(0, 105), (10, 100), (25, 110), (40, 105), (55, 115), (75, 97)], "wedge_rise")
+    assert not ref["valid"]
+    a = g.Answer(pattern=g.NONE, rule=g.RULES[0], volume=g.VOLUME[2], role=g.ROLES[0], evidence={"highs", "lows"}, note="兩線平行，是通道不是楔形")
+    assert g.grade(a, ref, d, family="wedge_rise").passed

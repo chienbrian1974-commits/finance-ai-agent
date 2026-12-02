@@ -97,7 +97,7 @@ def reference(d: pd.DataFrame, p4: tuple[Pivot, ...], decision: int, pattern: st
     valid = not reasons
     status, status_at, vol, direction = "不成立", None, None, None
     if valid:
-        status, status_at, vol, direction = _evaluate(d, last.i + 1, decision, upper, lower, pattern, apex)
+        status, status_at, vol, direction = evaluate(d, last.i + 1, decision, upper, lower, CONFIRM_DIR[pattern], apex)
     U, L = upper(decision), lower(decision)
     if pattern == "tri_desc":
         confirm, invalid = L - BREAK_ATR * at, U + BREAK_ATR * at
@@ -108,8 +108,15 @@ def reference(d: pd.DataFrame, p4: tuple[Pivot, ...], decision: int, pattern: st
                      checks, None, "水平", tuple(hpts), tuple(lpts), U, L, _word(ku, at, span), _word(kl, at, span), direction)
 
 
-def _evaluate(d: pd.DataFrame, start: int, upto: int, upper, lower, pattern: str, apex: float | None):
-    """突破／失效；只看收盤。上升三角形只認向上、下降只認向下、對稱兩邊都可以。"""
+CONFIRM_DIR = {"tri_asc": "up", "tri_desc": "down", "tri_sym": "both"}
+
+
+def evaluate(d: pd.DataFrame, start: int, upto: int, upper, lower, confirm: str, apex: float | None, hold: int = 0):
+    """兩條邊界型態的突破／失效；只看收盤。
+
+    confirm：up（只認向上突破）、down（只認向下跌破）、both（兩邊都可以，例如對稱三角形）。
+    hold：反方向突破要站穩幾根才算失效（三角形 0＝立即失效；楔形 3）。
+    """
     limit = start + CONFIRM_BARS - 1
     if apex is not None and apex > start:
         limit = min(limit, int(apex))
@@ -118,10 +125,16 @@ def _evaluate(d: pd.DataFrame, start: int, upto: int, upper, lower, pattern: str
         c, a = float(d["Close"].iloc[j]), float(d["ATR"].iloc[j])
         U, L = upper(j), lower(j)
         up, down = c >= U + BREAK_ATR * a, c <= L - BREAK_ATR * a
-        if pattern == "tri_asc" and down or pattern == "tri_desc" and up:
-            return "已失效", j, None, None
-        if up and pattern != "tri_desc" or down and pattern != "tri_asc":
-            go_up = up and pattern != "tri_desc"
+        against = confirm == "up" and down or confirm == "down" and up
+        if against:
+            if hold == 0:
+                return "已失效", j, None, None
+            stay = range(j + 1, min(j + hold, upto) + 1)
+            if len(stay) == hold and all((float(d["Close"].iloc[m]) > upper(m)) if up else (float(d["Close"].iloc[m]) < lower(m)) for m in stay):
+                return "已失效", j + hold, None, None
+            continue
+        if up and confirm != "down" or down and confirm != "up":
+            go_up = up and confirm != "down"
             vr = d["VOL20"].iloc[j]
             vol_ok = bool(d["Volume"].iloc[j] >= VOL_RATIO * vr) if pd.notna(vr) else None
             for m in range(j + 1, min(j + FAIL_BARS, upto) + 1):
