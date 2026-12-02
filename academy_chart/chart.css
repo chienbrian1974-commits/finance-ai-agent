@@ -1,0 +1,20 @@
+:host{display:block}
+.wrap{--line:var(--st-border-color,#dfe5ee);--ink:var(--st-text-color,#1f2937);--card:var(--st-secondary-background-color,#fff);--accent:var(--st-primary-color,#1e3a8a);
+ color:var(--ink);font-family:var(--st-font,system-ui);display:flex;flex-direction:column;gap:8px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+button{font:inherit;font-size:.86rem;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;min-height:38px;min-width:38px;padding:0 12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg button{border:0;border-radius:0}
+button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chartbox{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.chart{width:100%;height:440px}
+.legend{position:absolute;left:8px;top:6px;z-index:5;font-size:.76rem;pointer-events:none;font-variant-numeric:tabular-nums}
+.msg{font-size:.84rem;min-height:1.3em}
+.ro .tools{display:none}
+[hidden]{display:none!important}
+@media (max-width:640px){
+ .chart{height:360px} button{min-height:44px;min-width:44px}
+ .seg{flex:1 1 100%}.seg button{flex:1 1 25%;padding:0 4px}.nudge{width:100%}.nudge button{flex:1 1 14%;padding:0 4px}
+}

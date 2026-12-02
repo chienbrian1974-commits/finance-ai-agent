@@ -1,0 +1,151 @@
+"""評分器與能力模型（離線；合成資料）。"""
+from datetime import date, datetime, timedelta
+
+import pytest
+
+from core.academy import double, grading as g, skills as sk
+from core.academy.cases import ref_dict
+from tests.test_academy_structure import DB, find, series
+
+
+@pytest.fixture
+def confirmed():
+    d = series(DB)
+    p3 = find(d, "double_bottom")[0]
+    r = double.reference(d, p3, len(d) - 1, True)
+    return d, ref_dict(r)
+
+
+def perfect(ref) -> g.Answer:
+    return g.Answer(pattern=ref["pattern"], status=ref["status"], pivots=list(zip(ref["pivots"], ref["pivot_prices"])),
+                    neck=ref["neck"], slope="水平", confirm=ref["confirm"], rule=g.RULES[0],
+                    volume=g.VOLUME[0] if ref["volume_ok"] else g.VOLUME[1], role=g.ROLES[0], invalid=ref["invalid"],
+                    evidence={"prior", "same", "gap", "legs", "broke"}, note="兩個底接近、收盤越過頸線，跌破失效價就放棄這個判斷")
+
+
+def test_perfect_answer_scores_100(confirmed):
+    d, ref = confirmed
+    r = g.grade(perfect(ref), ref, d)
+    assert r.total == 100 and r.passed and not r.major, [(i.label, i.got, i.why) for i in r.items if i.got < i.full]
+
+
+def test_hints_cost_points_and_are_capped(confirmed):
+    d, ref = confirmed
+    assert g.grade(perfect(ref), ref, d, hints=5).total == 100 - 2 * g.HINT_COST
+
+
+def test_reversed_direction_is_major(confirmed):
+    d, ref = confirmed
+    a = perfect(ref); a.pattern = "double_top"
+    r = g.grade(a, ref, d)
+    assert "reversed" in r.major and not r.passed
+
+
+def test_confirm_before_breakout_is_major():
+    d = series(DB)
+    p3 = find(d, "double_bottom")[0]
+    ref = ref_dict(double.reference(d, p3, p3[2].confirmed_at, True))
+    assert ref["status"] == "形成中"
+    a = perfect(ref); a.status = "已確認"; a.evidence = {"prior", "same"}
+    r = g.grade(a, ref, d.iloc[:p3[2].confirmed_at + 1])
+    assert "early_confirm" in r.major
+
+
+def test_invalid_on_wrong_side_and_missing(confirmed):
+    d, ref = confirmed
+    a = perfect(ref); a.invalid = ref["neck"] + 5
+    assert "wrong_side" in g.grade(a, ref, d).major
+    a.invalid = None
+    assert "no_invalid" in g.grade(a, ref, d).major
+
+
+def test_prediction_words_are_major(confirmed):
+    d, ref = confirmed
+    a = perfect(ref); a.note = "型態成立所以一定會漲"
+    assert "predict" in g.grade(a, ref, d).major
+    a = perfect(ref); a.role = g.ROLES[1]
+    assert "predict" in g.grade(a, ref, d).major
+
+
+def test_pivot_tolerance_and_extra_points(confirmed):
+    d, ref = confirmed
+    atr = ref["atr"]
+    a = perfect(ref)
+    a.pivots = [(i + 5, p + 0.8 * atr) for i, p in a.pivots] + [(1, 140.0)]
+    sec = g.grade(a, ref, d).sections["波段高低點"]
+    assert sec == pytest.approx(10 - 2)          # 三個都只對一半，多標一個扣 2
+
+
+def test_false_evidence_costs_points(confirmed):
+    d, ref = confirmed
+    a = perfect(ref); a.evidence = a.evidence | {"invalid"}
+    assert g.grade(a, ref, d).sections["分析理由與失效條件"] == 20 - 2
+
+
+def test_lookalike_answered_as_none_scores_well():
+    d = series([(0, 100), (40, 100.2), (60, 100), (80, 115), (100, 100.5), (125, 125)])
+    ref = ref_dict(double.reference(d, find(d, "double_bottom")[0], len(d) - 1, True))
+    assert not ref["valid"]
+    a = g.Answer(pattern=g.NONE, rule=g.RULES[0], volume=g.VOLUME[2], role=g.ROLES[0], evidence={"same", "gap", "legs"}, note="之前沒有下跌，不是反轉型態")
+    r = g.grade(a, ref, d)
+    assert r.passed and r.total >= 90, r.items
+    claim = perfect(ref); claim.status = "已確認"
+    assert "no_prior" in g.grade(claim, ref, d).major
+
+
+def test_no_pattern_chart():
+    d = series([(0, 100), (150, 130)], noise=0.3)
+    a = g.Answer(pattern=g.NONE, rule=g.RULES[0], volume=g.VOLUME[2], role=g.ROLES[0], note="趨勢向上，沒有反轉結構")
+    assert g.grade(a, None, d).total == 100
+    a.pattern, a.status = "double_bottom", "形成中"
+    assert g.grade(a, None, d).sections["型態辨識"] == 0
+
+
+# ---- 能力模型 ----
+def ev(mode, score, case="c1", sym="TW:2330", major=(), hints=0, days_ago=0):
+    t = datetime(2026, 12, 1) - timedelta(days=days_ago)
+    return {"type": mode, "case": case, "symbol": sym, "at": t.isoformat(), "sections": {s: score for s in g.SECTIONS},
+            "total": score * 5, "major": list(major), "hints": hints}
+
+
+def knows(skill="pattern", n=10, ok=10):
+    return [sk.concept(skill, f"q{i}", i < ok, datetime(2026, 11, 1)) for i in range(n)]
+
+
+def test_levels_require_order():
+    lv = sk.levels([ev("exam", 20, f"c{i}", f"S{i}") for i in range(5)], date(2026, 12, 2))["pattern"]
+    assert lv.level is None                       # 沒有概念題，就算考試高分也不顯示能應用
+    lv = sk.levels(knows(ok=7), date(2026, 12, 2))["pattern"]
+    assert not lv.know and "答對 7 題" in lv.next_step
+
+
+def test_full_path_to_apply_and_stale_and_demote():
+    log = knows() + [ev("practice", 17, hints=1)] * 3
+    assert sk.levels(log, date(2026, 12, 2))["pattern"].level == "能解釋"
+    log += [ev("exam", 18, "a", "TW:2330"), ev("exam", 17, "b", "US:AAPL"), ev("exam", 16, "c", "US:AAPL")]
+    lv = sk.levels(log, date(2026, 12, 2))["pattern"]
+    assert lv.level == "能應用" and not lv.stale
+    assert sk.levels(log, date(2027, 2, 1))["pattern"].stale
+    demoted = sk.levels(log + [ev("exam", 10, "d"), ev("exam", 11, "e")], date(2026, 12, 2))["pattern"]
+    assert demoted.level == "能解釋" and demoted.demoted
+
+
+def test_practice_with_many_hints_does_not_count():
+    log = knows() + [ev("practice", 20, hints=2)] * 5
+    assert sk.levels(log, date(2026, 12, 2))["pattern"].level == "知道"
+
+
+def test_related_major_error_blocks_apply():
+    log = knows("risk") + [ev("practice", 18)] * 3 + [ev("exam", 18, c, s) for c, s in (("a", "A"), ("b", "B"), ("c", "B"))]
+    assert sk.levels(log, date(2026, 12, 2))["risk"].level == "能應用"
+    log.append(ev("exam", 18, "d", "B", major=["wrong_side"]))
+    assert sk.levels(log, date(2026, 12, 2))["risk"].level == "能解釋"
+
+
+def test_export_import_roundtrip_and_validation():
+    log = knows() + [ev("exam", 18)]
+    back = sk.load(sk.dump(log))
+    assert back == log and sk.merge(log, back) == sorted(log, key=lambda e: e["at"])
+    for bad in ("not json", '{"format": "x", "log": []}', '{"format": "%s", "log": [{"type": "hack", "at": "2026-01-01"}]}' % sk.FORMAT):
+        with pytest.raises(ValueError):
+            sk.load(bad)

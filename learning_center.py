@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from academy_ui import render_academy
 from chat_ui import render_chat
 from design.components import card, disclaimer, error_state, page_header
 from glossary_ui import render_glossary
@@ -12,9 +13,10 @@ from stock_context import choose, price_args
 from trader_course import render_trader_course
 
 CATS = ("課程", "名詞解釋")
-VIEWS = ("操盤手訓練", "技術分析基礎", "個股學習（七步驟）", "測驗")
+VIEWS = ("操盤手訓練", "技術分析基礎", "技術分析學院", "個股學習（七步驟）", "測驗")
 ABOUT = {"操盤手訓練": "像操盤手一樣思考：機率、風險、計畫、模擬、檢討。",
          "技術分析基礎": "看懂 K 線與 8 種常用指標；操盤手訓練的先修。",
+         "技術分析學院": "在真實圖表上標結構、寫條件，規則評分（第一課：雙底與雙頂）。",
          "個股學習（七步驟）": "用一檔真實股票，從公司到籌碼走一遍研究流程。",
          "測驗": "檢查自己理解了多少。"}
 
@@ -22,9 +24,12 @@ ABOUT = {"操盤手訓練": "像操盤手一樣思考：機率、風險、計畫
 def _course(periods: dict[str, str]) -> None:
     st.session_state.setdefault("learning_view", VIEWS[0])
     view = st.segmented_control("課程", VIEWS, key="learning_view", required=True, label_visibility="collapsed")
-    st.caption(f"{ABOUT[view]}　建議順序：技術分析基礎 → 操盤手訓練 → 個股學習 → 測驗。看不懂的詞到「名詞解釋」查。")
+    st.caption(f"{ABOUT[view]}　建議順序：技術分析基礎 → 技術分析學院 → 操盤手訓練 → 個股學習 → 測驗。看不懂的詞到「名詞解釋」查。")
     if view == "操盤手訓練":
         render_trader_course()
+        return
+    if view == "技術分析學院":
+        render_academy()
         return
     if view == "技術分析基礎":
         with card("ta-goal"):

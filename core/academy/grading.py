@@ -1,0 +1,250 @@
+"""雙底／雙頂的 100 分制評分（規格：docs/academy/06）。
+
+全部由規則計算、可重現；每一個扣分都附上原因，回饋頁直接顯示。AI 不參與給分。
+座標一律是「題目座標」：位置以圖的第一根為 0，價格以決定日收盤＝100（cases.shift_ref 的輸出）。
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+NONE = "none"
+PATTERNS = {"double_bottom": "雙底", "double_top": "雙頂", NONE: "沒有可確認的型態"}
+STATUSES = ("形成中", "已確認", "已確認但量未增", "已失效", "不成立")
+ADJACENT = {frozenset(("已確認", "已確認但量未增"))}
+VOLUME = ("放量（≥ 1.3 倍均量）", "未放量", "尚未突破")
+ROLES = ("量能是加分的確認，不是保證", "有放量就一定會成功")
+SLOPES = ("水平", "向上", "向下")
+RULES = ("收盤越過確認價", "盤中碰到就算")
+HINT_COST, MAX_HINTS = 10, 2
+PREDICT = re.compile(r"一定|保證|必定|必然|穩賺|必漲|必跌|肯定會|絕對會|穩了")
+SECTIONS = ("型態辨識", "波段高低點", "頸線與重要位置", "成交量與確認條件", "分析理由與失效條件")
+SKILL_OF = {"型態辨識": "pattern", "波段高低點": "trend", "頸線與重要位置": "sr", "成交量與確認條件": "volume", "分析理由與失效條件": "risk"}
+
+# 重大觀念錯誤（出現任一項一律補考），以及主要相關的能力
+MAJOR = {
+    "early_confirm": ("還沒突破就判定「已確認」", "pattern"),
+    "wrong_side": ("失效價放在錯的一邊", "risk"),
+    "reversed": ("把型態的方向弄反（雙底當雙頂，或反過來）", "pattern"),
+    "no_invalid": ("判定型態成立，卻沒有寫失效價", "risk"),
+    "no_prior": ("沒有前置趨勢，仍判定型態成立", "trend"),
+    "predict": ("用預測或保證的語句當理由", "risk"),
+}
+
+
+@dataclass(frozen=True)
+class Evidence:
+    id: str
+    text: str
+
+
+def evidence_list(pattern: str) -> list[Evidence]:
+    """可以由程式驗證的證據；學習者勾選，對錯可以客觀計算。"""
+    top = pattern == "double_top"
+    w, d, up = ("頂", "上漲", "漲破") if top else ("底", "下跌", "跌破")
+    return [Evidence("prior", f"型態之前有明顯的{d}（40 根內淨{d} ≥ 3 ATR）"),
+            Evidence("same", f"兩個{w}相差小於 1 ATR"),
+            Evidence("gap", f"兩個{w}相隔 10～120 根"),
+            Evidence("legs", f"中間{'回檔' if top else '反彈'}的兩段各至少 5 根"),
+            Evidence("broke", f"收盤已{'跌破' if top else '突破'}頸線至少 0.3 ATR"),
+            Evidence("volume", "突破當天成交量 ≥ 1.3 倍 20 日均量"),
+            Evidence("invalid", f"收盤已{up}失效價")]
+
+
+@dataclass
+class Answer:
+    pattern: str = NONE
+    status: str | None = None
+    pivots: list[tuple[int, float]] = field(default_factory=list)
+    neck: float | None = None
+    slope: str | None = None
+    confirm: float | None = None
+    rule: str | None = None
+    volume: str | None = None
+    role: str | None = None
+    invalid: float | None = None
+    evidence: set[str] = field(default_factory=set)
+    note: str = ""
+
+
+@dataclass
+class Item:
+    section: str
+    label: str
+    got: float
+    full: float
+    why: str
+
+
+@dataclass
+class Result:
+    items: list[Item]
+    major: list[str]          # MAJOR 的 key
+    hints: int
+    truth: dict[str, bool]    # 每項證據在圖上是否為真
+
+    @property
+    def sections(self) -> dict[str, float]:
+        out = {s: 0.0 for s in SECTIONS}
+        for it in self.items:
+            out[it.section] += it.got
+        return {s: round(max(0.0, min(20.0, v)), 1) for s, v in out.items()}
+
+    @property
+    def penalty(self) -> int:
+        return HINT_COST * min(self.hints, MAX_HINTS)
+
+    @property
+    def total(self) -> float:
+        return round(max(0.0, sum(self.sections.values()) - self.penalty), 1)
+
+    @property
+    def passed(self) -> bool:
+        return self.total >= 80 and not self.major
+
+    def to_dict(self) -> dict:
+        return {"total": self.total, "sections": self.sections, "major": self.major, "hints": self.hints, "passed": self.passed}
+
+
+def truth(ref: dict | None, bars) -> dict[str, bool]:
+    """證據在決定日是否為真。ref 為 None（沒有型態）時全部為假。"""
+    if ref is None:
+        return {e.id: False for e in evidence_list("double_bottom")}
+    r = ref
+    legs = (r["pivots"][1] - r["pivots"][0], r["pivots"][2] - r["pivots"][1])
+    reasons = " ".join(r["reasons"])
+    broke = r["status"] in ("已確認", "已確認但量未增") or (r["status"] == "已失效" and r["volume_ok"] is not None)
+    close = float(bars["Close"].iloc[-1])
+    bottom = r["pattern"] == "double_bottom"
+    return {"prior": "沒有明顯" not in reasons,
+            "same": "超過 1 ATR" not in reasons,
+            "gap": "不在 10～120 根" not in reasons,
+            "legs": min(legs) >= 5,
+            "broke": broke,
+            "volume": bool(r["volume_ok"]) if broke else False,
+            "invalid": (close < r["invalid"]) if bottom else (close > r["invalid"])}
+
+
+def _near(diff: float, atr: float, full: float, half: float, partial: float) -> float:
+    return full if diff <= 0.5 * atr else partial if diff <= 1.0 * atr else half
+
+
+def grade(ans: Answer, ref: dict | None, bars, hints: int = 0) -> Result:
+    """ref：cases.shift_ref 的參考答案（沒有型態時為 None）；bars：題目看得到的 K 線（題目座標）。"""
+    items: list[Item] = []
+    major: list[str] = []
+    add = lambda s, l, g, f, w: items.append(Item(s, l, g, f, w))   # noqa: E731
+    tr = truth(ref, bars)
+    real = ref is not None and ref["valid"]                     # 參考答案：型態成立
+    ref_pat = ref["pattern"] if real else NONE
+    ref_status = ref["status"] if ref is not None else None
+    atr = ref["atr"] if ref is not None else float((bars["High"] - bars["Low"]).tail(20).mean())
+    claims = ans.pattern != NONE and ans.status != "不成立"       # 學習者主張型態成立
+
+    # ① 型態辨識
+    S = SECTIONS[0]
+    if ans.pattern == ref_pat or (not real and not claims and (ans.pattern == NONE or ref is None or ans.pattern == ref["pattern"])):
+        add(S, "型態名稱", 12, 12, f"正確：{PATTERNS[ref_pat]}" + ("（外觀像，但規則不成立）" if ref is not None and not real else ""))
+    else:
+        add(S, "型態名稱", 0, 12, f"參考答案是「{PATTERNS[ref_pat]}」，你的答案是「{PATTERNS.get(ans.pattern, ans.pattern)}」")
+        if real and ans.pattern != NONE and ans.pattern != ref_pat:
+            major.append("reversed")
+    if not real:
+        ok = not claims
+        add(S, "狀態", 8 if ok else 0, 8, "正確：沒有成立的型態" if ok else "這張圖沒有成立的型態，不應判定任何狀態")
+    elif ans.status == ref_status:
+        add(S, "狀態", 8, 8, f"正確：{ref_status}")
+    elif ans.status and frozenset((ans.status, ref_status)) in ADJACENT:
+        add(S, "狀態", 4, 8, f"接近：參考答案是「{ref_status}」，差在突破日的量是否 ≥ 1.3 倍均量")
+    else:
+        add(S, "狀態", 0, 8, f"參考答案是「{ref_status}」，你的答案是「{ans.status or '未作答'}」")
+    if claims and ans.status in ("已確認", "已確認但量未增") and not tr["broke"]:
+        major.append("early_confirm")
+    if claims and ref is not None and not tr["prior"]:
+        major.append("no_prior")
+
+    # ② 波段高低點
+    S = SECTIONS[1]
+    want = list(zip(ref["pivots"], ref["pivot_prices"])) if real or (ref is not None and ans.pattern != NONE) else []
+    used: set[int] = set()
+    hit = 0.0
+    for wi, wp in want:
+        best, bi = 0.0, None
+        for k, (i, p) in enumerate(ans.pivots):
+            if k in used:
+                continue
+            s = 1.0 if abs(i - wi) <= 3 and abs(p - wp) <= 0.5 * atr else 0.5 if abs(i - wi) <= 6 and abs(p - wp) <= atr else 0.0
+            if s > best:
+                best, bi = s, k
+        if bi is not None:
+            used.add(bi)
+        hit += best
+    extra = len(ans.pivots) - len(used)
+    base = 20 * hit / len(want) if want else 20.0
+    add(S, "關鍵轉折", round(base, 1), 20, f"對到 {hit:g} / {len(want)} 個（±3 根、±0.5 ATR 全對；±6 根、±1 ATR 一半）" if want
+        else "這張圖沒有需要標的型態轉折")
+    if extra:
+        add(S, "多標的轉折", -min(6, 2 * extra), 0, f"多標了 {extra} 個與型態無關的點")
+
+    # ③ 頸線與重要位置
+    S = SECTIONS[2]
+    if real:
+        if ans.neck is None:
+            add(S, "頸線價位", 0, 10, "沒有畫頸線")
+        else:
+            g = _near(abs(ans.neck - ref["neck"]), atr, 10, 0, 5)
+            add(S, "頸線價位", g, 10, f"參考頸線 {ref['neck']:.2f}，你的 {ans.neck:.2f}（差 {abs(ans.neck - ref['neck']) / atr:.1f} ATR）")
+        add(S, "頸線斜率", 4 if ans.slope == "水平" else 0, 4, "雙底／雙頂的頸線是中間那個高點（低點）的水平線")
+        if ans.confirm is None:
+            add(S, "確認價", 0, 6, "沒有寫確認價")
+        else:
+            g = _near(abs(ans.confirm - ref["confirm"]), atr, 6, 0, 3)
+            add(S, "確認價", g, 6, f"參考確認價 {ref['confirm']:.2f}（頸線 ± 0.3 ATR），你的 {ans.confirm:.2f}")
+    else:
+        ok = ans.neck is None
+        add(S, "頸線與重要位置", 20 if ok else 10, 20, "沒有成立的型態，不需要頸線" if ok else "沒有成立的型態，畫出的頸線不適用")
+
+    # ④ 成交量與確認條件
+    S = SECTIONS[3]
+    add(S, "確認條件", 8 if ans.rule == RULES[0] else 0, 8, "以收盤越過為準，盤中碰到容易被假突破騙" if ans.rule != RULES[0] else "正確：以收盤為準")
+    want_vol = VOLUME[2] if not (real and tr["broke"]) else (VOLUME[0] if ref["volume_ok"] else VOLUME[1])
+    if not real:
+        want_vol = VOLUME[2]
+    add(S, "量能判斷", 6 if ans.volume == want_vol else 0, 6, f"參考答案：{want_vol}")
+    add(S, "量能的角色", 6 if ans.role == ROLES[0] else 0, 6, "量能只是提高可信度，不是保證")
+    if ans.role == ROLES[1]:
+        major.append("predict")
+
+    # ⑤ 分析理由與失效條件
+    S = SECTIONS[4]
+    if real:
+        bottom = ref["pattern"] == "double_bottom"
+        if ans.invalid is None:
+            add(S, "失效價", 0, 10, "沒有寫失效價")
+            if claims:
+                major.append("no_invalid")
+        else:
+            ok_side = ans.invalid < min(ref["pivot_prices"][0], ref["pivot_prices"][2]) if bottom else ans.invalid > max(ref["pivot_prices"][0], ref["pivot_prices"][2])
+            if not ok_side:
+                add(S, "失效價", 0, 10, f"失效價應該在兩個{'底的下方' if bottom else '頂的上方'}")
+                if claims:
+                    major.append("wrong_side")
+            else:
+                g = _near(abs(ans.invalid - ref["invalid"]), atr, 10, 3, 6)
+                add(S, "失效價", g, 10, f"參考失效價 {ref['invalid']:.2f}（較低的底 − 0.5 ATR）" if bottom else f"參考失效價 {ref['invalid']:.2f}（較高的頂 + 0.5 ATR）")
+    else:
+        add(S, "失效價", 10 if not claims else 0, 10, "沒有成立的型態，不需要失效價" if not claims else "型態不成立")
+    good = [e for e in ans.evidence if tr.get(e)]
+    bad = [e for e in ans.evidence if e in tr and not tr[e]]
+    if any(tr.values()):
+        add(S, "證據", min(8, 2 * len(good)) - 2 * len(bad), 8, f"勾對 {len(good)} 項、勾錯 {len(bad)} 項")
+    else:
+        add(S, "證據", 8 - 2 * len(bad), 8, "這張圖上列出的證據都不成立" + (f"，勾錯 {len(bad)} 項" if bad else ""))
+    note = ans.note.strip()
+    if note and PREDICT.search(note):
+        major.append("predict")
+        add(S, "一句話說明", 0, 2, "說明裡有預測或保證的字眼")
+    else:
+        add(S, "一句話說明", 2 if note else 0, 2, "有寫，沒有預測字眼" if note else "沒有寫說明")
+
+    return Result(items, list(dict.fromkeys(major)), min(hints, MAX_HINTS), tr)
