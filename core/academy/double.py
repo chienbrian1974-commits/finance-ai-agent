@@ -32,6 +32,14 @@ class Reference:
     checks: dict[str, bool] = field(default_factory=dict)   # 每項結構條件是否成立（證據清單的對錯）
     neck_pts: tuple | None = None    # 斜的頸線：((位置, 價格), (位置, 價格))；水平頸線為 None
     slope: str = "水平"               # 頸線方向：水平／向上／向下
+    # 三角形等「兩條邊界」的型態：上下邊界的兩點座標、決定日的價位、方向；對稱三角形另記突破方向
+    upper_pts: tuple | None = None
+    lower_pts: tuple | None = None
+    upper: float | None = None
+    lower: float | None = None
+    upper_slope: str | None = None
+    lower_slope: str | None = None
+    direction: str | None = None     # up／down（已突破的方向）
 
     def to_dict(self) -> dict:
         return asdict(self)

@@ -75,7 +75,7 @@ def _payload(b: cs.Built, version: str, L: Lesson, *, exam: bool, readonly: bool
     col = lambda x, k: [round(float(y), 3) for y in x[k]]                                               # noqa: E731
     p = {"version": version, "o": col(v, "Open"), "h": col(v, "High"), "l": col(v, "Low"), "c": col(v, "Close"), "v": ratio(v),
          "atr": float(v["ATR"].iloc[-1]), "up": up, "down": down, "accent": BLUE, "readonly": readonly, "marks": marks or academy_chart.EMPTY,
-         "neck_mode": L.neck_mode}
+         "neck_mode": L.neck_mode, "tools": L.tools}
     if future:
         p["future"] = {"o": col(f, "Open"), "h": col(f, "High"), "l": col(f, "Low"), "c": col(f, "Close"), "v": ratio(f)}
     if ref:
@@ -135,9 +135,22 @@ def _teach(L: Lesson) -> None:
 
 
 # ---- 2 示範 ------------------------------------------------------------------
+def _demo_case(L: Lesson, pool: list[cs.Case]) -> str | None:
+    """示範用的題目。有上下邊界的型態挑決定日時兩條邊界還離得夠遠的（太靠近尖端的突破可信度低，不適合當示範）。"""
+    if not L.boundaries:
+        return next((c.id for c in pool if _built(c.id)), None)
+    best, gap = None, -1.0
+    for c in pool[:8]:
+        b = _built(c.id)
+        r = cs.shift_ref(b) if b else None
+        if r and r.get("upper") is not None and (w := (r["upper"] - r["lower"]) / r["atr"]) > gap:
+            best, gap = c.id, w
+    return best
+
+
 def _demo(L: Lesson) -> None:
     bank = [c for c in _bank(L) if c.kind == "confirmed"]
-    choices = {f"{g.PATTERNS[p]}範例": next((c.id for c in bank if c.pattern == p and _built(c.id)), None) for p in L.patterns}
+    choices = {f"{g.PATTERNS[p]}範例": _demo_case(L, [c for c in bank if c.pattern == p]) for p in L.patterns}
     choices = {k: v for k, v in choices.items() if v}
     if not choices:
         st.info("示範題目暫時無法載入（資料來源沒有回應），請稍後再試。")
@@ -157,9 +170,11 @@ def _demo(L: Lesson) -> None:
         st.rerun()
     marks = dict(academy_chart.EMPTY)
     if k >= 1:
-        marks["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["pivots"], ref["pivot_prices"], cs.PATTERNS[ref["pattern"]][2])]
+        marks["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["pivots"], ref["pivot_prices"], b.case.kinds or cs.PATTERNS[ref["pattern"]][2])]
     if k >= 2:
-        if L.neck_mode == "line" and ref.get("neck_pts"):
+        if L.boundaries:
+            marks["upper_line"], marks["lower_line"] = ref["upper_pts"], ref["lower_pts"]
+        elif L.neck_mode == "line" and ref.get("neck_pts"):
             marks["neck_line"] = ref["neck_pts"]
         else:
             marks["neck"] = ref["neck"]
@@ -198,7 +213,13 @@ def _answer_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> g.Answer | N
     status = st.radio("決定日的狀態", g.STATUSES, index=None, horizontal=True, key=f"st_{key}", disabled=pat == g.NONE,
                       help="選「沒有可確認的型態」時不用選狀態")
     c1, c2 = st.columns(2)
-    slope = c1.radio("頸線的方向", g.SLOPES, index=None, horizontal=True, key=f"sl_{key}")
+    slope = up_s = lo_s = direction = None
+    if L.boundaries:
+        up_s = c1.radio("上邊界的方向", g.SLOPES, index=None, horizontal=True, key=f"us_{key}")
+        lo_s = c2.radio("下邊界的方向", g.SLOPES, index=None, horizontal=True, key=f"ls_{key}")
+        direction = c1.radio("突破方向", g.DIRECTIONS, index=None, horizontal=True, key=f"dr_{key}", disabled=pat == g.NONE)
+    else:
+        slope = c1.radio("頸線的方向", g.SLOPES, index=None, horizontal=True, key=f"sl_{key}")
     rule = c2.radio("怎樣才算突破", g.RULES, index=None, horizontal=True, key=f"ru_{key}")
     vol = c1.radio("突破當天的量", g.VOLUME, index=None, key=f"vo_{key}")
     role = c2.radio("量能的角色", g.ROLES, index=None, key=f"ro_{key}")
@@ -207,11 +228,14 @@ def _answer_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> g.Answer | N
     cols = st.columns(2)
     chosen = {e.id for n, e in enumerate(evs) if cols[n % 2].checkbox(e.text, key=f"ev_{key}_{e.id}")}
     note = st.text_input("一句話說明（只寫看到的證據與條件）", key=f"nt_{key}", max_chars=200)
-    neck = academy_chart.neck_value(marks, len(b.bars) - 1)
-    shown = {"neck": neck, "confirm": marks["confirm"], "invalid": marks["invalid"]}
+    at = len(b.bars) - 1
+    neck = None if L.boundaries else academy_chart.neck_value(marks, at)
+    upper, lower = (academy_chart.line_value(marks, "upper", at), academy_chart.line_value(marks, "lower", at)) if L.boundaries else (None, None)
+    shown = {"neck": neck, "upper": upper, "lower": lower, "confirm": marks["confirm"], "invalid": marks["invalid"]}
+    items = ((("upper", "上邊界（決定日）"), ("lower", "下邊界（決定日）")) if L.boundaries
+             else (("neck", "頸線（決定日的位置）" if L.neck_mode == "line" else "頸線"),)) + (("confirm", "確認價"), ("invalid", "失效價"))
     st.caption("圖上標的：" + ("、".join(f"{k}{n} 第 {i} 根 {p:.2f}" for i, p, k, n in _numbered(marks["pivots"])) or "還沒有轉折點")
-               + "；" + "、".join(f"{t} {'—' if shown[k] is None else f'{shown[k]:.2f}'}" for k, t in
-                                 (("neck", "頸線（決定日的位置）" if L.neck_mode == "line" else "頸線"), ("confirm", "確認價"), ("invalid", "失效價"))))
+               + "；" + "、".join(f"{t} {'—' if shown[k] is None else f'{shown[k]:.2f}'}" for k, t in items))
     missing = [t for ok, t in ((pat is not None, "型態"), (pat == g.NONE or status is not None, "狀態"),
                                (pat == g.NONE or marks["invalid"] is not None, "失效價（在圖上用「失效價」工具點）"),
                                (pat == g.NONE or len(marks["pivots"]) >= L.min_pivots, f"至少 {L.min_pivots} 個轉折點")) if not ok]
@@ -221,7 +245,8 @@ def _answer_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> g.Answer | N
         st.warning("送出前請補上：" + "、".join(missing))
         return None
     return g.Answer(pattern=pat, status=None if pat == g.NONE else status, pivots=[(i, p) for i, p, _ in marks["pivots"]], neck=neck,
-                    slope=slope, confirm=marks["confirm"], rule=rule, volume=vol, role=role, invalid=marks["invalid"], evidence=chosen, note=note)
+                    slope=slope, confirm=marks["confirm"], rule=rule, volume=vol, role=role, invalid=marks["invalid"], evidence=chosen, note=note,
+                    upper=upper, lower=lower, upper_slope=up_s, lower_slope=lo_s, direction=None if pat == g.NONE else direction)
 
 
 def _numbered(pivots):
@@ -303,7 +328,8 @@ def _question(L: Lesson, mode: str) -> None:
     st.caption(("考試題目（股票與日期在送出後公開）" if exam else f"{case.symbol}　{case.start} 到 {case.decision}")
                + "　價格以決定日收盤＝100 換算；下方是成交量相對 20 日均量的倍數。")
     with st.expander("怎麼標？", expanded=False):
-        neck_how = ("選「頸線」後點兩下：第一個谷（峰）、第二個谷（峰），會連成一條可以傾斜的線並延伸到決定日；" if L.neck_mode == "line"
+        neck_how = ("選「上邊界」點兩個高點、「下邊界」點兩個低點，各自連成一條線並延伸到決定日；對稱三角形的「失效價」填向下跌破的確認價；" if L.boundaries
+                    else "選「頸線」後點兩下：第一個谷（峰）、第二個谷（峰），會連成一條可以傾斜的線並延伸到決定日；" if L.neck_mode == "line"
                     else "選「頸線」點圖上的價位；")
         st.markdown("1. 選「轉折點」，點 K 線：會自動對齊那根的最高或最低價；再點一次可以移除，‹ › 可以前後移一根。\n"
                     f"2. {neck_how}「確認價」「失效價」也是點圖上的價位。靠近已標的轉折點會自動對齊，▲▼ 可以微調。\n"

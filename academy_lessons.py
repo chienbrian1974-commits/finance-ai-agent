@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from core.academy import hs
+from core.academy import hs, tri
 from core.academy.structure import BREAK_ATR, CONFIRM_BARS, FAIL_BARS, PRIOR_ATR, PRIOR_BARS, VOL_RATIO
 
 Concept = tuple[str, str, list[str], int, str]      # (能力, 題目, 選項, 正解位置, 解說)
@@ -18,7 +18,7 @@ class Lesson:
     key: str                       # 題庫的 lesson 欄位
     title: str
     patterns: tuple[str, ...]      # 這一課的型態（作答選項，另加「沒有可確認的型態」）
-    neck_mode: str                 # flat：一點的水平頸線；line：兩點連線
+    neck_mode: str                 # flat：一點的水平頸線；line：兩點連線；none：沒有頸線（用上下邊界）
     heading: str
     teach: str                     # 教學內容（Markdown）
     note: str                      # 真實資料的提醒
@@ -28,6 +28,14 @@ class Lesson:
     look_for: Callable[[dict | None], str]     # 第二個提示：看什麼
     reversed_fix: str                          # 方向弄反時的補強
     min_pivots: int
+    boundaries: bool = False       # 上下兩條邊界（三角形等），作答時要畫兩條線、選兩個方向與突破方向
+
+    @property
+    def tools(self) -> list[list[str]]:
+        """標記圖的工具列：[鍵, 名稱, 種類]。"""
+        if self.boundaries:
+            return [["pivot", "轉折點", "pivot"], ["upper", "上邊界", "line"], ["lower", "下邊界", "line"], ["confirm", "確認價", "level"], ["invalid", "失效價", "level"]]
+        return [["pivot", "轉折點", "pivot"], ["neck", "頸線", "line" if self.neck_mode == "line" else "level"], ["confirm", "確認價", "level"], ["invalid", "失效價", "level"]]
 
 
 SHARED = [
@@ -157,4 +165,66 @@ HS = Lesson(
     min_pivots=5,
 )
 
-LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS}
+# ---- 第三課：三角形 ------------------------------------------------------------
+TRI_NAMES = {"tri_asc": "上升三角形", "tri_desc": "下降三角形", "tri_sym": "對稱三角形"}
+
+
+def _tri_demo(ref: dict) -> list[str]:
+    kind = ref["pattern"]
+    name = TRI_NAMES[kind]
+    piv = "、".join(f"第 {i} 根 {p:.2f}" for i, p in zip(ref["pivots"], ref["pivot_prices"]))
+    if kind == "tri_sym":
+        conf = (f"上方確認價＝上邊界 ＋ 0.3 ATR＝{ref['confirm']:.2f}；下方確認價＝下邊界 − 0.3 ATR＝{ref['invalid']:.2f}。"
+                "對稱三角形方向未定，兩個方向都要先寫好。")
+        inv = f"往哪邊突破就以那邊確認。向上突破時，收盤跌破 {ref['invalid']:.2f} 就代表向上的看法錯了；向下突破時反過來。"
+    else:
+        up = kind == "tri_asc"
+        conf = f"確認價＝{'上' if up else '下'}邊界{'＋' if up else '－'} 0.3 ATR＝{ref['confirm']:.2f}（用決定日邊界的位置），要看**收盤**。"
+        inv = f"失效價＝{'下' if up else '上'}邊界{'－' if up else '＋'} 0.3 ATR＝{ref['invalid']:.2f}。收盤{'跌破' if up else '漲破'}另一邊，代表{'買方' if up else '賣方'}沒有守住，三角形就不成立。"
+    status = _status_text(ref) + (f"突破方向：{'向上' if ref.get('direction') == 'up' else '向下'}。" if ref.get("direction") else "")
+    return [
+        f"三角形是**整理**型態：價格在一段區間裡來回，而且越擠越窄。它不需要前置趨勢，但要看得出「高點」和「低點」各自的方向。",
+        f"四個轉折：{piv}。高點連線「{ref['upper_slope']}」、低點連線「{ref['lower_slope']}」，所以是**{name}**。",
+        f"上邊界在決定日 {ref['upper']:.2f}、下邊界 {ref['lower']:.2f}。{conf}",
+        inv,
+        status,
+        "淡色是決定日之後的 30 根。三角形突破後也常常失敗，所以每一次都要先寫好另一邊的條件。",
+    ]
+
+
+TRI = Lesson(
+    key="tri", title="三角形", patterns=("tri_asc", "tri_desc", "tri_sym"), neck_mode="none",
+    heading="上升、下降、對稱三角形",
+    teach=(f"- **上升三角形**：上方是接近水平的壓力（兩個高點相差 ≤ {tri.FLAT_ATR:g} ATR），下方的低點一個比一個高。賣方在同一價位賣、買方願意用越來越高的價格買。\n"
+           f"- **下降三角形**：鏡像——下方水平支撐，上方的高點一個比一個低。\n"
+           f"- **對稱三角形**：高點越來越低、低點越來越高，兩條邊界收斂；**方向未定**，往哪邊突破就以那邊確認。\n"
+           f"- **型態成立的條件**（本課的規則）：\n"
+           f"  1. 至少兩個高點、兩個低點交替；每段至少 {tri.MIN_LEG} 根，最長的一段不超過最短的 {tri.BALANCE} 倍（第一段若是一大段趨勢，後面只是小整理，不算三角形）。\n"
+           f"  2. 第一個到最後一個轉折相隔 {tri.MIN_SPAN}～{tri.MAX_SPAN} 根；開始時上下邊界至少相距 {tri.MIN_HEIGHT_ATR:g} ATR。\n"
+           f"  3. **確認**：收盤越過「當天」邊界的位置再多 {BREAK_ATR} ATR（邊界是斜的，每天的位置都不同）。突破日量 ≥ {VOL_RATIO} 倍均量比較可信。\n"
+           f"  4. **失效**：上升三角形收盤跌破下邊界 {BREAK_ATR} ATR（下降三角形反過來）；突破後 {FAIL_BARS} 根內收回；或到兩線交會的尖端（最多 {CONFIRM_BARS} 根）都沒有突破。\n"
+           "- **作答方式**：畫上邊界、下邊界兩條線，各選方向。**對稱三角形**的「確認價」填向上突破的價位、「失效價」填向下跌破的價位——兩個方向的條件都要寫。\n"
+           "- **常見誤判**：只有一個低點就畫上升線；邊界不夠平就當成上升（下降）三角形；預設對稱三角形一定往原來的趨勢方向突破。"),
+    note="三角形是很常見的整理型態，但用本平台的真實資料看，突破後收回、或一直沒有突破的例子很多。這一課教的是畫對邊界、寫出兩邊的條件，不是猜方向。",
+    concepts=[
+        ("pattern", "上升三角形的上邊界長什麼樣子？", ["接近水平：兩個高點差不多高", "向上傾斜", "向下傾斜"], 0, "上升三角形是「水平壓力＋墊高的低點」。"),
+        ("pattern", "高點越來越低、低點越來越高，是哪一種？", ["對稱三角形", "上升三角形", "下降三角形"], 0, "兩條邊界都在收斂，方向未定。"),
+        ("trend", "對稱三角形之前是上漲，突破方向一定是向上嗎？", ["不一定：要等收盤真的越過邊界才知道", "一定向上", "一定向下"], 0,
+         "預設方向是三角形最常見的誤判；本課兩個方向的條件都要寫。"),
+        ("trend", "第一段是一大段上漲，後面只有幾根小整理，算三角形嗎？", ["不算：各段長短差太多，比較像趨勢後的小休息", "算", "看量能決定"], 0,
+         "三角形是一段時間的來回整理，各段長度不會差太多。"),
+        ("sr", "邊界是斜線，確認價要用哪一天的邊界位置？", ["當天（決定日）邊界延伸到的位置", "第一個轉折的價位", "四個轉折的平均"], 0,
+         "斜線每一天的位置都不同，要延伸到當天再比較。"),
+        SHARED[0], SHARED[1], SHARED[2],
+        ("risk", "上升三角形的失效價放在哪裡？", ["下邊界再往下 0.3 ATR", "上邊界上方", "第一個高點"], 0, "跌破墊高的低點連線，代表買方沒有守住。"),
+        SHARED[3],
+    ],
+    demo_steps=("看整理區間", "標出兩個高點與兩個低點", "畫上下邊界與確認價", "寫下另一邊的條件", "判斷決定日的狀態", "揭曉之後 30 根"),
+    demo_text=_tri_demo,
+    look_for=lambda ref: ("找找看有沒有一段來回整理、高低點越擠越窄的區間；如果找不到，答案可能是沒有型態。" if ref is None else
+                          "分別看兩個高點、兩個低點：哪一邊是水平的？哪一邊在移動？"),
+    reversed_fix="回到「示範」比較上升與下降三角形（哪一邊是水平的），再做 2 題實戰。",
+    min_pivots=4, boundaries=True,
+)
+
+LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS, "tri": TRI}

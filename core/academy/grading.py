@@ -9,9 +9,13 @@ import re
 from dataclasses import dataclass, field
 
 NONE = "none"
-PATTERNS = {"double_bottom": "雙底", "double_top": "雙頂", "hs_top": "頭肩頂", "hs_bottom": "頭肩底", NONE: "沒有可確認的型態"}
-BULLISH = {"double_bottom": True, "double_top": False, "hs_bottom": True, "hs_top": False}   # 突破方向：向上為 True
-INVALID_RULE = {"double_bottom": "較低的底 − 0.5 ATR", "double_top": "較高的頂 ＋ 0.5 ATR", "hs_top": "頭部的高點", "hs_bottom": "頭部的低點"}
+PATTERNS = {"double_bottom": "雙底", "double_top": "雙頂", "hs_top": "頭肩頂", "hs_bottom": "頭肩底",
+            "tri_asc": "上升三角形", "tri_desc": "下降三角形", "tri_sym": "對稱三角形", NONE: "沒有可確認的型態"}
+# 突破方向：向上為 True；對稱三角形方向未定（None）。對稱三角形的 confirm／invalid 是「上方／下方確認價」，上方一定比下方高
+BULLISH = {"double_bottom": True, "double_top": False, "hs_bottom": True, "hs_top": False, "tri_asc": True, "tri_desc": False, "tri_sym": None}
+DIRECTIONS = ("向上", "向下", "尚未突破")
+INVALID_RULE = {"double_bottom": "較低的底 − 0.5 ATR", "double_top": "較高的頂 ＋ 0.5 ATR", "hs_top": "頭部的高點", "hs_bottom": "頭部的低點",
+                "tri_asc": "下邊界 − 0.3 ATR", "tri_desc": "上邊界 ＋ 0.3 ATR", "tri_sym": "下邊界 − 0.3 ATR"}
 STATUSES = ("形成中", "已確認", "已確認但量未增", "已失效", "不成立")
 ADJACENT = {frozenset(("已確認", "已確認但量未增"))}
 VOLUME = ("放量（≥ 1.3 倍均量）", "未放量", "尚未突破")
@@ -42,6 +46,8 @@ class Evidence:
 
 def evidence_list(pattern: str) -> list[Evidence]:
     """可以由程式驗證的證據；學習者勾選，對錯可以客觀計算。"""
+    if pattern.startswith("tri_"):
+        return _tri_evidence(pattern)
     bull = BULLISH.get(pattern, True)
     d, up = ("下跌", "跌破") if bull else ("上漲", "漲破")
     broke = Evidence("broke", f"收盤已{'突破' if bull else '跌破'}頸線至少 0.3 ATR")
@@ -60,6 +66,18 @@ def evidence_list(pattern: str) -> list[Evidence]:
             Evidence("legs", f"中間{'反彈' if bull else '回檔'}的兩段各至少 5 根"), *tail]
 
 
+def _tri_evidence(pattern: str) -> list[Evidence]:
+    highs = {"tri_asc": "兩個高點相差不超過 0.75 ATR（上邊界水平）", "tri_desc": "高點一個比一個低", "tri_sym": "高點一個比一個低"}[pattern]
+    lows = {"tri_asc": "低點一個比一個高", "tri_desc": "兩個低點相差不超過 0.75 ATR（下邊界水平）", "tri_sym": "低點一個比一個高"}[pattern]
+    out = [Evidence("highs", highs), Evidence("lows", lows), Evidence("span", "第一個到最後一個轉折相隔 10～120 根"),
+           Evidence("legs", "每段至少 3 根，而且長短不會差太多（不超過 4 倍）"), Evidence("wide", "開始時上下邊界至少相距 2 ATR"),
+           Evidence("broke", "收盤已越過邊界至少 0.3 ATR" if pattern == "tri_sym" else f"收盤已{'突破上' if pattern == 'tri_asc' else '跌破下'}邊界至少 0.3 ATR"),
+           Evidence("volume", "突破當天成交量 ≥ 1.3 倍 20 日均量")]
+    if pattern != "tri_sym":
+        out.append(Evidence("invalid", f"收盤已{'跌破' if pattern == 'tri_asc' else '漲破'}失效價"))
+    return out
+
+
 @dataclass
 class Answer:
     pattern: str = NONE
@@ -74,6 +92,11 @@ class Answer:
     invalid: float | None = None
     evidence: set[str] = field(default_factory=set)
     note: str = ""
+    upper: float | None = None          # 兩條邊界的型態（三角形等）：上下邊界在決定日的價位與方向
+    lower: float | None = None
+    upper_slope: str | None = None
+    lower_slope: str | None = None
+    direction: str | None = None        # 突破方向：向上／向下／尚未突破
 
 
 @dataclass
@@ -124,9 +147,13 @@ def truth(ref: dict | None, bars, family: str = "double_bottom") -> dict[str, bo
     close = float(bars["Close"].iloc[-1])
     bull = BULLISH[r["pattern"]]
     out = {e.id: bool(r.get("checks", {}).get(e.id, False)) for e in evidence_list(r["pattern"])}
-    out.update(broke=broke, volume=bool(r["volume_ok"]) if broke else False,
-               invalid=(close < r["invalid"]) if bull else (close > r["invalid"]))
+    out.update(broke=broke, volume=bool(r["volume_ok"]) if broke else False)
+    if "invalid" in out:
+        out["invalid"] = (close < r["invalid"]) if bull else (close > r["invalid"])
     return out
+
+
+_DIR = {"up": "向上", "down": "向下"}
 
 
 def _near(diff: float, atr: float, full: float, half: float, partial: float) -> float:
@@ -152,11 +179,14 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0, family: str = "do
         add(S, "型態名稱", 12, 12, f"正確：{PATTERNS[ref_pat]}" + ("（外觀像，但規則不成立）" if ref is not None and not real else ""))
     else:
         add(S, "型態名稱", 0, 12, f"參考答案是「{PATTERNS[ref_pat]}」，你的答案是「{PATTERNS.get(ans.pattern, ans.pattern)}」")
-        if real and ans.pattern in BULLISH and BULLISH[ans.pattern] != BULLISH[ref_pat]:
+        a_dir, r_dir = BULLISH.get(ans.pattern), BULLISH.get(ref_pat)
+        if real and a_dir is not None and r_dir is not None and a_dir != r_dir:
             major.append("reversed")
     if not real:
         ok = not claims
         add(S, "狀態", 8 if ok else 0, 8, "正確：沒有成立的型態" if ok else "這張圖沒有成立的型態，不應判定任何狀態")
+    elif ans.status == ref_status and ref.get("direction") and ref["pattern"] == "tri_sym" and ans.direction != _DIR[ref["direction"]]:
+        add(S, "狀態", 4, 8, f"狀態正確，但突破方向是「{_DIR[ref['direction']]}」")
     elif ans.status == ref_status:
         add(S, "狀態", 8, 8, f"正確：{ref_status}")
     elif ans.status and frozenset((ans.status, ref_status)) in ADJACENT:
@@ -165,7 +195,7 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0, family: str = "do
         add(S, "狀態", 0, 8, f"參考答案是「{ref_status}」，你的答案是「{ans.status or '未作答'}」")
     if claims and ans.status in ("已確認", "已確認但量未增") and not tr["broke"]:
         major.append("early_confirm")
-    if claims and ref is not None and not tr["prior"]:
+    if claims and ref is not None and not tr.get("prior", True):
         major.append("no_prior")
 
     # ② 波段高低點
@@ -193,7 +223,23 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0, family: str = "do
 
     # ③ 頸線與重要位置
     S = SECTIONS[2]
-    if real:
+    if real and ref.get("upper_pts"):
+        for side, label in (("upper", "上邊界"), ("lower", "下邊界")):
+            v = getattr(ans, side)
+            if v is None:
+                add(S, f"{label}價位", 0, 5, f"沒有畫{label}")
+            else:
+                g = _near(abs(v - ref[side]), atr, 5, 0, 2.5)
+                add(S, f"{label}價位", g, 5, f"參考{label}在決定日 {ref[side]:.2f}，你的 {v:.2f}（差 {abs(v - ref[side]) / atr:.1f} ATR）")
+            ok = getattr(ans, side + "_slope") == ref[side + "_slope"]
+            add(S, f"{label}方向", 2 if ok else 0, 2, ("正確：" if ok else "") + f"參考{label}方向是「{ref[side + '_slope']}」")
+        cl = "上方確認價" if ref["pattern"] == "tri_sym" else "確認價"
+        if ans.confirm is None:
+            add(S, cl, 0, 6, f"沒有寫{cl}")
+        else:
+            g = _near(abs(ans.confirm - ref["confirm"]), atr, 6, 0, 3)
+            add(S, cl, g, 6, f"參考{cl} {ref['confirm']:.2f}（邊界 ± 0.3 ATR，在決定日的位置），你的 {ans.confirm:.2f}")
+    elif real:
         if ans.neck is None:
             add(S, "頸線價位", 0, 10, "沒有畫頸線")
         else:
@@ -225,20 +271,21 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0, family: str = "do
     # ⑤ 分析理由與失效條件
     S = SECTIONS[4]
     if real:
-        bull = BULLISH[ref["pattern"]]
+        bull = BULLISH[ref["pattern"]] is not False          # 對稱三角形：下方確認價必須在上方確認價之下
+        il = "下方確認價" if ref["pattern"] == "tri_sym" else "失效價"
         if ans.invalid is None:
-            add(S, "失效價", 0, 10, "沒有寫失效價")
+            add(S, il, 0, 10, f"沒有寫{il}")
             if claims:
                 major.append("no_invalid")
         else:
             ok_side = ans.invalid < ref["confirm"] if bull else ans.invalid > ref["confirm"]
             if not ok_side:
-                add(S, "失效價", 0, 10, f"失效價應該在確認價的{'下方' if bull else '上方'}（看錯時才會碰到的位置）")
+                add(S, il, 0, 10, f"{il}應該在{'上方' if il == '下方確認價' else ''}確認價的{'下方' if bull else '上方'}" + ("" if il == "下方確認價" else "（看錯時才會碰到的位置）"))
                 if claims:
                     major.append("wrong_side")
             else:
                 g = _near(abs(ans.invalid - ref["invalid"]), atr, 10, 3, 6)
-                add(S, "失效價", g, 10, f"參考失效價 {ref['invalid']:.2f}（{INVALID_RULE[ref['pattern']]}），你的 {ans.invalid:.2f}")
+                add(S, il, g, 10, f"參考{il} {ref['invalid']:.2f}（{INVALID_RULE[ref['pattern']]}），你的 {ans.invalid:.2f}")
     else:
         add(S, "失效價", 10 if not claims else 0, 10, "沒有成立的型態，不需要失效價" if not claims else "型態不成立")
     good = [e for e in ans.evidence if tr.get(e)]

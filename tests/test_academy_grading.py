@@ -202,3 +202,57 @@ def test_hs_lookalike_and_family_evidence():
     r = g.grade(a, ref, d, family="hs_top")
     assert r.passed and set(r.truth) == {e.id for e in g.evidence_list("hs_top")}
     assert set(g.truth(None, d, "hs_top")) == set(r.truth)
+
+
+# ---- 三角形 ----
+from core.academy import tri  # noqa: E402
+from tests.test_academy_tri import ASC  # noqa: E402
+
+SYM = [(0, 100), (20, 112), (35, 100), (50, 109), (65, 103), (85, 118)]
+
+
+def tri_ref(points, kind):
+    d = series(points)
+    p4 = max((p for k, p in tri.candidates(d) if k == kind), key=lambda p: p[-1].i)
+    return d, ref_dict(tri.reference(d, p4, len(d) - 1, kind))
+
+
+def tri_perfect(ref):
+    a = perfect(ref)
+    a.neck, a.slope = None, None
+    a.upper, a.lower, a.upper_slope, a.lower_slope = ref["upper"], ref["lower"], ref["upper_slope"], ref["lower_slope"]
+    a.direction = {"up": "向上", "down": "向下"}.get(ref["direction"], "尚未突破")
+    a.evidence = {"highs", "lows", "span", "legs", "broke"}
+    a.note = "高點水平、低點墊高，收盤越過上邊界；跌破下邊界就放棄"
+    return a
+
+
+def test_tri_perfect_answers_score_100():
+    for pts, kind in ((ASC, "tri_asc"), ([(t, 210 - p) for t, p in ASC], "tri_desc"), (SYM, "tri_sym")):
+        d, ref = tri_ref(pts, kind)
+        r = g.grade(tri_perfect(ref), ref, d, family="tri_asc")
+        assert r.total == 100 and r.passed, (kind, [(i.label, i.got, i.why) for i in r.items if i.got < i.full])
+
+
+def test_tri_sym_wrong_direction_and_reversal_rules():
+    d, ref = tri_ref(SYM, "tri_sym")
+    a = tri_perfect(ref); a.direction = "向下"
+    assert g.grade(a, ref, d).sections["型態辨識"] == 16
+    a = tri_perfect(ref); a.pattern = "tri_asc"           # 對稱答成上升：名稱錯，但不是方向弄反
+    assert "reversed" not in g.grade(a, ref, d).major
+    d2, ref2 = tri_ref(ASC, "tri_asc")
+    a = tri_perfect(ref2); a.pattern = "tri_desc"
+    assert "reversed" in g.grade(a, ref2, d2).major
+
+
+def test_tri_lower_confirm_above_upper_is_wrong_side():
+    d, ref = tri_ref(SYM, "tri_sym")
+    a = tri_perfect(ref); a.invalid = ref["confirm"] + 1
+    r = g.grade(a, ref, d)
+    assert "wrong_side" in r.major and any(i.label == "下方確認價" for i in r.items)
+
+
+def test_tri_boundaries_scored_separately():
+    d, ref = tri_ref(ASC, "tri_asc")
+    a = tri_perfect(ref); a.lower = None; a.upper_slope = "向下"
+    assert g.grade(a, ref, d).sections["頸線與重要位置"] == 20 - 5 - 2

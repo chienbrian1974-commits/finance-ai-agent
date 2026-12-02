@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import double, hs
+from . import double, hs, tri
 from .structure import RULE_VERSION, Pivot, prepare
 
 FILE = Path(__file__).resolve().parents[2] / "data" / "academy" / "cases.json"
@@ -28,13 +28,15 @@ class Case:
     rule_version: str = RULE_VERSION
     reviewed: bool = False   # 人工檢查過才可以當考題
     note: str = ""
-    lesson: str = "double"   # 屬於哪一課（double／hs）；沒有型態的題目也要知道是哪一課的
+    lesson: str = "double"   # 屬於哪一課（double／hs／tri）；沒有型態的題目也要知道是哪一課的
+    kinds: str = ""          # 轉折的高低順序（三角形可以從高點或低點開始，例如 HLHL）；空白＝用型態的預設
 
 
 # 每個型態：偵測模組、旗標（雙底 True／頭肩頂 True）、轉折種類順序
 PATTERNS = {"double_bottom": (double, True, "LHL"), "double_top": (double, False, "HLH"),
-            "hs_top": (hs, True, "HLHLH"), "hs_bottom": (hs, False, "LHLHL")}
-LESSONS = {"double": ("double_bottom", "double_top"), "hs": ("hs_top", "hs_bottom")}
+            "hs_top": (hs, True, "HLHLH"), "hs_bottom": (hs, False, "LHLHL"),
+            "tri_asc": (tri, "tri_asc", ""), "tri_desc": (tri, "tri_desc", ""), "tri_sym": (tri, "tri_sym", "")}
+LESSONS = {"double": ("double_bottom", "double_top"), "hs": ("hs_top", "hs_bottom"), "tri": ("tri_asc", "tri_desc", "tri_sym")}
 
 
 def reference(d: pd.DataFrame, pattern: str, pivots: tuple, decision: int) -> double.Reference:
@@ -80,7 +82,7 @@ def build(case: Case, raw: pd.DataFrame) -> Built | None:
         ids = [_idx(d, x) for x in case.pivots]
         if None in ids:
             return None
-        kinds = PATTERNS[case.pattern][2]
+        kinds = case.kinds or PATTERNS[case.pattern][2]
         pts = tuple(Pivot(i, float(d["Low" if k == "L" else "High"].iloc[i]), k, i) for i, k in zip(ids, kinds))
         ref = reference(d, case.pattern, pts, t)
         if ref.status != case.status:
@@ -103,4 +105,8 @@ def ref_dict(r: double.Reference, offset: int = 0, k: float = 1.0) -> dict:
             "neck": r.neck * k, "confirm": r.confirm * k, "invalid": r.invalid * k, "status": r.status,
             "status_at": None if r.status_at is None else r.status_at - offset, "volume_ok": r.volume_ok, "atr": r.atr * k,
             "reasons": list(r.reasons), "checks": {x: bool(v) for x, v in r.checks.items()}, "slope": r.slope,
-            "neck_pts": None if r.neck_pts is None else [[i - offset, p * k] for i, p in r.neck_pts]}
+            "neck_pts": None if r.neck_pts is None else [[i - offset, p * k] for i, p in r.neck_pts],
+            "upper_pts": None if r.upper_pts is None else [[i - offset, p * k] for i, p in r.upper_pts],
+            "lower_pts": None if r.lower_pts is None else [[i - offset, p * k] for i, p in r.lower_pts],
+            "upper": None if r.upper is None else r.upper * k, "lower": None if r.lower is None else r.lower * k,
+            "upper_slope": r.upper_slope, "lower_slope": r.lower_slope, "direction": r.direction}

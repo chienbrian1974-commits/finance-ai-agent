@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import ui  # noqa: E402
-from core.academy import cases as cs, double, hs  # noqa: E402
+from core.academy import cases as cs, double, hs, tri  # noqa: E402
 from core.academy.structure import prepare, zigzag  # noqa: E402
 from core.instruments import load_master  # noqa: E402
 
@@ -23,6 +23,7 @@ MORE = ["TW:2303", "TW:2357", "TW:2395", "TW:2409", "TW:2474", "TW:2801", "TW:28
         "TW:3034", "TW:3045", "TW:4904", "US:GOOGL", "US:META", "US:ORCL", "US:CSCO", "US:IBM", "US:MCD", "US:PG", "US:JNJ", "US:MRK",
         "US:HD", "US:GS", "US:CAT", "US:MMM", "US:T", "US:VZ"]
 PER_SYMBOL = {"confirmed": 2, "failed": 2, "lookalike": 1, "forming": 1, "none": 1}
+PER_SYMBOL_TRI = {"confirmed": 3, "failed": 2, "lookalike": 2, "forming": 1, "none": 1}   # 三種三角形共用，每檔多抽一些
 
 
 def make(sym: str, rnd: random.Random, lesson: str) -> list[cs.Case]:
@@ -38,6 +39,8 @@ def make(sym: str, rnd: random.Random, lesson: str) -> list[cs.Case]:
         for pat, pts in mod.candidates(d):
             first, last = pts[0], pts[-1]
             start = max(0, first.i - cs.BEFORE)
+            if pat not in pats:
+                continue
             final = cs.reference(d, pat, pts, min(len(d) - 1, last.i + 40))
             if not final.valid:
                 kind, t = "lookalike", last.confirmed_at + 3
@@ -54,17 +57,24 @@ def make(sym: str, rnd: random.Random, lesson: str) -> list[cs.Case]:
                 continue
             short = pat.replace("double_", "").replace("_", "-")
             got[kind].append(cs.Case(f"{code}-{short}-{day(last.i)}", sym, pat, kind, day(start), day(t), tuple(day(p.i) for p in pts),
-                                     ref.status, lesson=lesson))
+                                     ref.status, lesson=lesson, kinds="".join(p.kind for p in pts) if pat.startswith("tri_") else ""))
     # 沒有型態：最近 80 根內沒有任何型態候選（雙底頂與頭肩都沒有）的區段
-    ends = [pts[-1].i for mod in (double, hs) for _, pts in mod.candidates(d)]
+    ends = [pts[-1].i for mod in (double, hs, tri) for _, pts in mod.candidates(d)]
     for t in rnd.sample(range(200, len(d) - 31), min(40, len(d) - 231)):
         if all(not (t - 80 <= e <= t) for e in ends) and len(zigzag(d.iloc[t - 160:t + 1])) >= 3:
             got["none"].append(cs.Case(f"{code}-{lesson}-none-{day(t)}", sym, "none", "none", day(t - 160), day(t), (), "沒有型態", lesson=lesson))
             break
-    out = []
-    for k, n in PER_SYMBOL.items():
+    # 同一檔股票的題目不要重疊（相鄰的轉折組合常常是同一個型態，會變成重複的題目）
+    out, used = [], []
+    for k, n in (PER_SYMBOL_TRI if lesson == "tri" else PER_SYMBOL).items():
         rnd.shuffle(got[k])
-        out += got[k][:n]
+        took = 0
+        for c in got[k]:
+            span = (c.pivots[0], c.pivots[-1]) if c.pivots else (c.start, c.decision)
+            if took < n and all(span[1] < a or span[0] > b for a, b in used):
+                out.append(c)
+                used.append(span)
+                took += 1
     return out
 
 
@@ -74,7 +84,7 @@ def main() -> None:
     old = cs.load()
     keep = {c.id: c for c in old if c.lesson != lesson or c.reviewed}       # 其他課的題目、這一課已檢查的題目都保留
     new = []
-    for s in SYMBOLS + (MORE if lesson == "hs" else []):
+    for s in SYMBOLS + (MORE if lesson in ("hs", "tri") else []):
         try:
             new += make(s, rnd, lesson)
         except Exception as e:  # noqa: BLE001 - 一檔失敗就略過

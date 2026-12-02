@@ -7,12 +7,12 @@ from collections import Counter
 from core.academy import cases as cs
 from core.academy.structure import RULE_VERSION
 
-ALLOWED = {"id", "symbol", "pattern", "kind", "start", "decision", "pivots", "status", "rule_version", "reviewed", "note", "lesson"}
+ALLOWED = {"id", "symbol", "pattern", "kind", "start", "decision", "pivots", "status", "rule_version", "reviewed", "note", "lesson", "kinds"}
 
 
 def test_case_file_stores_no_prices():
     raw = json.loads(cs.FILE.read_text(encoding="utf-8"))
-    assert raw and all(set(c) <= ALLOWED and set(c) >= ALLOWED - {"lesson"} for c in raw)
+    assert raw and all(set(c) <= ALLOWED and set(c) >= ALLOWED - {"lesson", "kinds"} for c in raw)
 
 
 def test_cases_are_consistent():
@@ -22,7 +22,7 @@ def test_cases_are_consistent():
         assert c.kind in cs.KINDS and c.symbol.split(":")[0] in ("TW", "US")
         assert c.start < c.decision and all(c.start <= p <= c.decision for p in c.pivots)
         assert (c.pattern == "none") == (c.kind == "none") == (not c.pivots)
-        assert c.pattern == "none" or len(c.pivots) == len(cs.PATTERNS[c.pattern][2])
+        assert c.pattern == "none" or len(c.pivots) == len(c.kinds or cs.PATTERNS[c.pattern][2])
 
 
 @pytest.mark.parametrize("lesson", list(cs.LESSONS))
