@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from core.academy import hs, tri, wedge
+from core.academy import flag, hs, tri, wedge
 from core.academy.structure import BREAK_ATR, CONFIRM_BARS, FAIL_BARS, PRIOR_ATR, PRIOR_BARS, VOL_RATIO
 
 Concept = tuple[str, str, list[str], int, str]      # (能力, 題目, 選項, 正解位置, 解說)
@@ -282,4 +282,56 @@ WEDGE = Lesson(
     min_pivots=4, boundaries=True,
 )
 
-LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS, "tri": TRI, "wedge": WEDGE}
+# ---- 第五課：旗形 --------------------------------------------------------------
+def _flag_demo(ref: dict) -> list[str]:
+    bull = ref["pattern"] == "flag_bull"
+    (b, t, f1, f2, f3), (pb, pt, p1, p2, p3) = ref["pivots"], ref["pivot_prices"]
+    pole = abs(pt - pb)
+    deepest = min(p1, p3) if bull else max(p1, p3)
+    a, w = ("上漲", "回檔") if bull else ("下跌", "反彈")
+    return [
+        f"旗形的前提是一根**很陡的旗竿**：第 {b} 根到第 {t} 根（{t - b} 根）{a}了 {pole / ref['atr']:.1f} 個 ATR（要 15 根內 ≥ 4 ATR）。沒有急{a[0]}的旗竿，就不是旗形。",
+        f"竿頂之後是旗面：轉折在第 {f1}、{f2}、{f3} 根，{w}最多到 {deepest:.2f}，只{w}了旗竿的 {abs(pt - deepest) / pole:.0%}（不超過 50%），"
+        f"旗面長 {f3 - t} 根（5～25 根）。",
+        f"上緣在決定日 {ref['upper']:.2f}、下緣 {ref['lower']:.2f}，兩條線接近平行、{'略向下' if bull else '略向上'}——是短暫的{'獲利了結' if bull else '反彈'}，不是趨勢反轉。"
+        f"確認價＝{'上緣 ＋ ' if bull else '下緣 − '}0.3 ATR＝{ref['confirm']:.2f}。",
+        f"失效價＝{ref['invalid']:.2f}（{'下緣 − 0.3 ATR，和「回檔超過旗竿一半」的價位，取比較高的' if bull else '上緣 ＋ 0.3 ATR，和「反彈超過旗竿一半」的價位，取比較低的'}）。"
+        "旗面拖超過 25 根還沒突破，也算失效。",
+        _status_text(ref),
+        "淡色是決定日之後的 30 根。旗形是「順勢」的型態，但一樣會失敗；先寫失效價，再看結果。",
+    ]
+
+
+FLAG = Lesson(
+    key="flag", title="旗形", patterns=("flag_bull", "flag_bear"), neck_mode="none",
+    heading="多頭旗形與空頭旗形",
+    teach=(f"- **多頭旗形**：急漲一段（**旗竿**）之後，價格以小幅、平行或略向下的通道整理（**旗面**），再向上突破。代表急漲後的短暫獲利了結，沒有破壞上漲結構。\n"
+           f"- **空頭旗形**：鏡像——急跌的旗竿，接小幅反彈的旗面，再向下跌破。\n"
+           f"- **型態成立的條件**（本課的規則）：\n"
+           f"  1. 旗竿：{flag.POLE_BARS} 根內上漲（下跌）≥ {flag.POLE_ATR:g} ATR。\n"
+           f"  2. 旗面：竿頂之後至少兩個高點、兩個低點（含竿頂），長 {flag.FACE_MIN}～{flag.FACE_MAX} 根；"
+           f"回檔（反彈）不超過旗竿的 {flag.RETRACE:.0%}；平行或略為逆著旗竿方向（不是繼續順著漲）；上下兩條線接近平行。\n"
+           f"  3. **確認**：多頭旗形收盤突破「當天」上緣 {BREAK_ATR} ATR；空頭旗形收盤跌破下緣 {BREAK_ATR} ATR。突破日量 ≥ {VOL_RATIO} 倍均量比較可信。\n"
+           f"  4. **失效**：多頭旗形收盤跌破下緣 {BREAK_ATR} ATR，或回檔超過旗竿一半；突破後 {FAIL_BARS} 根內收回；旗面超過 {flag.FACE_MAX} 根仍未突破。\n"
+           "- **作答方式**：標五個轉折（竿底、竿頂、旗面三點），畫上緣（連接高點）、下緣（連接低點）兩條線。\n"
+           "- **常見誤判**：旗面太長（超過 25 根就不是旗形）；回檔太深；沒有明顯的旗竿，只是一般的上漲途中休息。"),
+    note="旗形是順勢的型態，但用本平台的真實資料看，符合「急旗竿＋淺旗面」的例子不多，突破後收回的也常見。這一課教的是判斷旗竿與旗面是否合格。",
+    concepts=[
+        ("pattern", "多頭旗形的「旗竿」是什麼？", ["一段很陡的急漲（15 根內 ≥ 4 ATR）", "一條水平的壓力線", "成交量最大的那一天"], 0, "沒有急漲的旗竿，就不是旗形。"),
+        ("pattern", "多頭旗形的旗面通常長什麼樣子？", ["小幅、平行或略向下的整理", "繼續大漲", "比旗竿還長的盤整"], 0, "旗面是急漲後的短暫休息。"),
+        ("trend", "旗面整理了 40 根還沒突破，還算旗形嗎？", [f"不算：旗面超過 {flag.FACE_MAX} 根就不是旗形", "算", "要看成交量"], 0, "旗形是短暫的整理，拖太久就失去意義。"),
+        ("trend", "急漲之後回檔到旗竿的 70%，還算多頭旗形嗎？", [f"不算：回檔超過 {flag.RETRACE:.0%} 代表上漲結構被破壞", "算", "回檔越深越好"], 0, "旗形的回檔要淺。"),
+        ("sr", "多頭旗形的確認價怎麼算？", [f"當天上緣的位置再往上 {BREAK_ATR} ATR，看收盤", "竿頂的價位", "旗面最低點"], 0, "上緣可能略向下，要用當天的位置。"),
+        SHARED[0], SHARED[1], SHARED[2],
+        ("risk", "多頭旗形的失效價放在哪裡？", ["下緣 − 0.3 ATR 和「回檔一半旗竿」兩者中比較高的", "竿頂上方", "竿底"], 0, "先碰到哪一個，就代表旗形的前提不存在。"),
+        SHARED[3],
+    ],
+    demo_steps=("找旗竿", "標出竿頂之後的旗面", "畫上下緣與確認價", "寫下失效價", "判斷決定日的狀態", "揭曉之後 30 根"),
+    demo_text=_flag_demo,
+    look_for=lambda ref: ("找找看有沒有一段很陡的急漲（急跌），後面接一段短而淺的整理；如果找不到，答案可能是沒有型態。" if ref is None else
+                          "先找旗竿：哪一段在 15 根內走了很大一段？再看它後面的整理有沒有太深、太長。"),
+    reversed_fix="回到「示範」比較多頭旗形與空頭旗形（旗竿的方向），再做 2 題實戰。",
+    min_pivots=5, boundaries=True,
+)
+
+LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS, "tri": TRI, "wedge": WEDGE, "flag": FLAG}

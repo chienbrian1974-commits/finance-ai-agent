@@ -288,3 +288,27 @@ def test_wedge_channel_answered_as_none_passes():
     assert not ref["valid"]
     a = g.Answer(pattern=g.NONE, rule=g.RULES[0], volume=g.VOLUME[2], role=g.ROLES[0], evidence={"highs", "lows"}, note="兩線平行，是通道不是楔形")
     assert g.grade(a, ref, d, family="wedge_rise").passed
+
+
+# ---- 旗形 ----
+from core.academy import flag  # noqa: E402
+from tests.test_academy_flag import BULL  # noqa: E402
+
+
+def flag_ref(points, kind):
+    d = series(points)
+    got = [p for k, p in flag.candidates(d) if k == kind]
+    p5 = max(got, key=lambda p: abs(p[1].price - p[0].price))
+    return d, ref_dict(flag.reference(d, p5, len(d) - 1, kind))
+
+
+def test_flag_perfect_answers_and_reversal():
+    for pts, kind in ((BULL + [(55, 126)], "flag_bull"), ([(t, 220 - p) for t, p in BULL + [(55, 126)]], "flag_bear")):
+        d, ref = flag_ref(pts, kind)
+        a = tri_perfect(ref)
+        a.evidence = {"pole", "face", "shallow", "drift", "broke"}
+        r = g.grade(a, ref, d, family="flag_bull")
+        assert r.total == 100 and r.passed, (kind, [(i.label, i.got, i.why) for i in r.items if i.got < i.full])
+    d, ref = flag_ref(BULL + [(55, 126)], "flag_bull")
+    a = tri_perfect(ref); a.pattern = "flag_bear"
+    assert "reversed" in g.grade(a, ref, d).major

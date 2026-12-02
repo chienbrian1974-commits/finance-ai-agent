@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import ui  # noqa: E402
-from core.academy import cases as cs, double, hs, tri, wedge  # noqa: E402
+from core.academy import cases as cs, double, flag, hs, tri, wedge  # noqa: E402
 from core.academy.structure import prepare, zigzag  # noqa: E402
 from core.instruments import load_master  # noqa: E402
 
@@ -60,13 +60,15 @@ def make(sym: str, rnd: random.Random, lesson: str) -> list[cs.Case]:
                                      ref.status, lesson=lesson, kinds="".join(p.kind for p in pts) if pat.startswith(("tri_", "wedge_")) else ""))
     # 沒有型態：最近 80 根內沒有任何型態候選（雙底頂與頭肩都沒有）的區段
     ends = [pts[-1].i for mod in (double, hs, tri, wedge) for _, pts in mod.candidates(d)]
+    # 旗形的細轉折候選到處都有；「沒有型態」只排除真正成立的旗形
+    ends += [pts[-1].i for pat, pts in flag.candidates(d) if flag.reference(d, pts, min(len(d) - 1, pts[-1].i + 30), pat).valid]
     for t in rnd.sample(range(200, len(d) - 31), min(40, len(d) - 231)):
         if all(not (t - 80 <= e <= t) for e in ends) and len(zigzag(d.iloc[t - 160:t + 1])) >= 3:
             got["none"].append(cs.Case(f"{code}-{lesson}-none-{day(t)}", sym, "none", "none", day(t - 160), day(t), (), "沒有型態", lesson=lesson))
             break
     # 同一檔股票的題目不要重疊（相鄰的轉折組合常常是同一個型態，會變成重複的題目）
     out, used = [], []
-    for k, n in (PER_SYMBOL_TRI if lesson in ("tri", "wedge") else PER_SYMBOL).items():
+    for k, n in (PER_SYMBOL_TRI if lesson in ("tri", "wedge", "flag") else PER_SYMBOL).items():
         rnd.shuffle(got[k])
         took = 0
         for c in got[k]:
@@ -84,7 +86,7 @@ def main() -> None:
     old = cs.load()
     keep = {c.id: c for c in old if c.lesson != lesson or c.reviewed}       # 其他課的題目、這一課已檢查的題目都保留
     new = []
-    for s in SYMBOLS + (MORE if lesson in ("hs", "tri", "wedge") else []):
+    for s in SYMBOLS + (MORE if lesson in ("hs", "tri", "wedge", "flag") else []):
         try:
             new += make(s, rnd, lesson)
         except Exception as e:  # noqa: BLE001 - 一檔失敗就略過

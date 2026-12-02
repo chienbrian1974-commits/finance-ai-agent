@@ -11,14 +11,15 @@ from dataclasses import dataclass, field
 NONE = "none"
 PATTERNS = {"double_bottom": "雙底", "double_top": "雙頂", "hs_top": "頭肩頂", "hs_bottom": "頭肩底",
             "tri_asc": "上升三角形", "tri_desc": "下降三角形", "tri_sym": "對稱三角形",
-            "wedge_rise": "上升楔形", "wedge_fall": "下降楔形", NONE: "沒有可確認的型態"}
+            "wedge_rise": "上升楔形", "wedge_fall": "下降楔形", "flag_bull": "多頭旗形", "flag_bear": "空頭旗形", NONE: "沒有可確認的型態"}
 # 突破方向：向上為 True；對稱三角形方向未定（None）。對稱三角形的 confirm／invalid 是「上方／下方確認價」，上方一定比下方高
 BULLISH = {"double_bottom": True, "double_top": False, "hs_bottom": True, "hs_top": False, "tri_asc": True, "tri_desc": False, "tri_sym": None,
-           "wedge_rise": False, "wedge_fall": True}   # 上升楔形向下跌破才確認（偏空）
+           "wedge_rise": False, "wedge_fall": True, "flag_bull": True, "flag_bear": False}   # 上升楔形向下跌破才確認（偏空）
 DIRECTIONS = ("向上", "向下", "尚未突破")
 INVALID_RULE = {"double_bottom": "較低的底 − 0.5 ATR", "double_top": "較高的頂 ＋ 0.5 ATR", "hs_top": "頭部的高點", "hs_bottom": "頭部的低點",
                 "tri_asc": "下邊界 − 0.3 ATR", "tri_desc": "上邊界 ＋ 0.3 ATR", "tri_sym": "下邊界 − 0.3 ATR",
-                "wedge_rise": "上邊界 ＋ 0.3 ATR，並站穩 3 根", "wedge_fall": "下邊界 − 0.3 ATR，並站穩 3 根"}
+                "wedge_rise": "上邊界 ＋ 0.3 ATR，並站穩 3 根", "wedge_fall": "下邊界 − 0.3 ATR，並站穩 3 根",
+                "flag_bull": "下緣 − 0.3 ATR 與「回檔一半旗竿」兩者較高的", "flag_bear": "上緣 ＋ 0.3 ATR 與「反彈一半旗竿」兩者較低的"}
 STATUSES = ("形成中", "已確認", "已確認但量未增", "已失效", "不成立")
 ADJACENT = {frozenset(("已確認", "已確認但量未增"))}
 VOLUME = ("放量（≥ 1.3 倍均量）", "未放量", "尚未突破")
@@ -53,6 +54,8 @@ def evidence_list(pattern: str) -> list[Evidence]:
         return _tri_evidence(pattern)
     if pattern.startswith("wedge_"):
         return _wedge_evidence(pattern)
+    if pattern.startswith("flag_"):
+        return _flag_evidence(pattern)
     bull = BULLISH.get(pattern, True)
     d, up = ("下跌", "跌破") if bull else ("上漲", "漲破")
     broke = Evidence("broke", f"收盤已{'突破' if bull else '跌破'}頸線至少 0.3 ATR")
@@ -69,6 +72,16 @@ def evidence_list(pattern: str) -> list[Evidence]:
             Evidence("same", f"兩個{w}相差小於 1 ATR"),
             Evidence("gap", f"兩個{w}相隔 10～120 根"),
             Evidence("legs", f"中間{'反彈' if bull else '回檔'}的兩段各至少 5 根"), *tail]
+
+
+def _flag_evidence(pattern: str) -> list[Evidence]:
+    bull = pattern == "flag_bull"
+    a, w = ("上漲", "回檔") if bull else ("下跌", "反彈")
+    return [Evidence("pole", f"有一根很陡的旗竿：15 根內{a} ≥ 4 ATR"), Evidence("face", "旗面長度在 5～25 根之間"),
+            Evidence("shallow", f"旗面{w}不超過旗竿的 50%"), Evidence("drift", f"旗面平行或略為{'向下' if bull else '向上'}（不是繼續{a}）"),
+            Evidence("parallel", "旗面上下兩條線接近平行"),
+            Evidence("broke", f"收盤已{'突破上' if bull else '跌破下'}緣至少 0.3 ATR"), Evidence("volume", "突破當天成交量 ≥ 1.3 倍 20 日均量"),
+            Evidence("invalid", f"收盤已越過失效價（{'跌破下緣或回檔超過一半' if bull else '突破上緣或反彈超過一半'}）")]
 
 
 def _wedge_evidence(pattern: str) -> list[Evidence]:
