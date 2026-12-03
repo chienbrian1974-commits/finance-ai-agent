@@ -7,11 +7,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import double, flag, hs, rect, tri, wedge
+from . import double, flag, hs, rect, trend, tri, wedge
 from .structure import RULE_VERSION, Pivot, prepare
 
 FILE = Path(__file__).resolve().parents[2] / "data" / "academy" / "cases.json"
 KINDS = {"confirmed": "已確認", "failed": "已失效", "lookalike": "外觀像但不成立", "forming": "形成中", "none": "沒有型態"}
+TREND_KINDS = {"up": "上升趨勢", "down": "下降趨勢", "range": "盤整", "up_broken": "上升趨勢被破壞", "down_broken": "下降趨勢被破壞"}
+KINDS.update(TREND_KINDS)
 BEFORE, MAX_BARS = 60, 260
 
 
@@ -40,7 +42,8 @@ PATTERNS = {"double_bottom": (double, True, "LHL"), "double_top": (double, False
             "flag_bull": (flag, "flag_bull", "LHLHL"), "flag_bear": (flag, "flag_bear", "HLHLH"),
             "rect": (rect, "rect", "")}
 LESSONS = {"double": ("double_bottom", "double_top"), "hs": ("hs_top", "hs_bottom"), "tri": ("tri_asc", "tri_desc", "tri_sym"),
-           "wedge": ("wedge_rise", "wedge_fall"), "flag": ("flag_bull", "flag_bear"), "rect": ("rect",)}
+           "wedge": ("wedge_rise", "wedge_fall"), "flag": ("flag_bull", "flag_bear"), "rect": ("rect",),
+           "trend": ("trend",)}   # 階段 2：趨勢題（不是型態；參考答案由 trend.reference 計算）
 
 
 def reference(d: pd.DataFrame, pattern: str, pivots: tuple, decision: int) -> double.Reference:
@@ -82,7 +85,11 @@ def build(case: Case, raw: pd.DataFrame) -> Built | None:
     if s is None or t is None or t - s > MAX_BARS:
         return None
     ref = None
-    if case.pattern != "none":
+    if case.pattern == "trend":
+        ref = trend.reference(d, t)
+        if ref is None or ref.state != case.status or [f"{d.index[i]:%Y-%m-%d}" for i in ref.pivots] != list(case.pivots):
+            return None
+    elif case.pattern != "none":
         ids = [_idx(d, x) for x in case.pivots]
         if None in ids:
             return None
@@ -101,7 +108,11 @@ def build(case: Case, raw: pd.DataFrame) -> Built | None:
 
 def shift_ref(b: Built) -> dict | None:
     """參考答案換到題目座標：位置以圖的第一根為 0，價格以決定日收盤＝100。"""
-    return None if b.ref is None else ref_dict(b.ref, b.offset, b.scale)
+    if b.ref is None:
+        return None
+    if isinstance(b.ref, trend.TrendRef):
+        return b.ref.shifted(b.offset, b.scale)
+    return ref_dict(b.ref, b.offset, b.scale)
 
 
 def ref_dict(r: double.Reference, offset: int = 0, k: float = 1.0) -> dict:

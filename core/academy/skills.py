@@ -47,10 +47,9 @@ class Level:
 
 
 def _score(ev: dict, skill: str) -> float | None:
-    for sec, k in SKILL_OF.items():
-        if k == skill:
-            return ev["sections"].get(sec)
-    return None
+    """這次作答中屬於這項能力的評分項目（可能不只一項，例如趨勢題的「趨勢判斷」「波段高低點」「趨勢證據」）的平均。"""
+    got = [v for sec, v in ev["sections"].items() if SKILL_OF.get(sec) == skill and v is not None]
+    return round(sum(got) / len(got), 1) if got else None
 
 
 def _related(ev: dict, skill: str) -> bool:

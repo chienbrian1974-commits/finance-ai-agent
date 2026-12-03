@@ -32,7 +32,9 @@ RULES = ("收盤越過確認價", "盤中碰到就算")
 HINT_COST, MAX_HINTS = 10, 2
 PREDICT = re.compile(r"一定|保證|必定|必然|穩賺|必漲|必跌|肯定會|絕對會|穩了")
 SECTIONS = ("型態辨識", "波段高低點", "頸線與重要位置", "成交量與確認條件", "分析理由與失效條件")
-SKILL_OF = {"型態辨識": "pattern", "波段高低點": "trend", "頸線與重要位置": "sr", "成交量與確認條件": "volume", "分析理由與失效條件": "risk"}
+SKILL_OF = {"型態辨識": "pattern", "波段高低點": "trend", "頸線與重要位置": "sr", "成交量與確認條件": "volume", "分析理由與失效條件": "risk",
+            "趨勢判斷": "trend", "關鍵價位": "sr", "趨勢證據": "trend", "失效條件與說明": "risk"}
+TREND_SECTIONS = ("趨勢判斷", "波段高低點", "關鍵價位", "趨勢證據", "失效條件與說明")
 
 # 重大觀念錯誤（出現任一項一律補考），以及主要相關的能力
 MAJOR = {
@@ -151,10 +153,11 @@ class Result:
     major: list[str]          # MAJOR 的 key
     hints: int
     truth: dict[str, bool]    # 每項證據在圖上是否為真
+    names: tuple[str, ...] = SECTIONS   # 五個評分項目的名稱（趨勢題用 TREND_SECTIONS）
 
     @property
     def sections(self) -> dict[str, float]:
-        out = {s: 0.0 for s in SECTIONS}
+        out = {s: 0.0 for s in self.names}
         for it in self.items:
             out[it.section] += it.got
         return {s: round(max(0.0, min(20.0, v)), 1) for s, v in out.items()}

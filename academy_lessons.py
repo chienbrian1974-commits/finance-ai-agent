@@ -30,10 +30,14 @@ class Lesson:
     min_pivots: int
     boundaries: bool = False       # 上下兩條邊界（三角形等），作答時要畫兩條線、選兩個方向與突破方向
     mixed: bool = False            # 階段考：所有型態混在一起，工具與作答欄位依選的型態而定
+    kind: str = "pattern"          # pattern：型態題；trend：階段 2 的趨勢題（作答與評分不同）
+    label: str = ""                # 課程選單上的名稱；空白＝「第 n 課：標題」
 
     @property
     def tools(self) -> list[list[str]]:
         """標記圖的工具列：[鍵, 名稱, 種類]。"""
+        if self.kind == "trend":
+            return [["pivot", "轉折點", "pivot"], ["invalid", "關鍵價位", "level"]]
         if self.mixed:
             return [["pivot", "轉折點", "pivot"], ["neck", "頸線", "line"], ["upper", "上邊界", "line"], ["lower", "下邊界", "line"],
                     ["confirm", "確認價", "level"], ["invalid", "失效價", "level"]]
@@ -395,7 +399,64 @@ RECT = Lesson(
     min_pivots=4, boundaries=True,
 )
 
-LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS, "tri": TRI, "wedge": WEDGE, "flag": FLAG, "rect": RECT}
+# ---- 階段二 2.1：趨勢的定義與階段 ----------------------------------------------------
+def _trend_demo(ref: dict) -> list[str]:
+    piv = "、".join(f"{'高' if k == 'H' else '低'} {p:.2f}（第 {i} 根）" for i, p, k in zip(ref["pivots"], ref["pivot_prices"], ref["kinds"]))
+    t = ref["truth"]
+    hs = "後面的高點比較高" if t["hh"] else "後面的高點比較低" if t["lh"] else "兩個高點差不多"
+    ls = "後面的低點比較高" if t["hl"] else "後面的低點比較低" if t["ll"] else "兩個低點差不多"
+    state = ref["state"]
+    if state.startswith("上升"):
+        key = f"關鍵價位＝最近一個較高的低點 {ref['invalid']:.2f}：收盤跌破它，「高點、低點都墊高」的結構就被破壞。"
+    elif state.startswith("下降"):
+        key = f"關鍵價位＝最近一個較低的高點 {ref['invalid']:.2f}：收盤漲破它，下降結構就被破壞。"
+    else:
+        key = "盤整時高低點沒有一致的方向，沒有單一的趨勢失效價；要等價格離開最近的高低點範圍再判斷。"
+    phase = {"推進": "價格正順著趨勢方向前進（推進）。", "修正": "最後一個轉折之後價格在反向走（修正、回檔），但還沒有破壞結構。"}.get(ref["phase"] or "", "")
+    return [
+        "先不要看指標，只看價格：最近一段時間，價格是一路往上、一路往下，還是來回整理？",
+        f"用轉折（反向走 2.5 ATR 才確認）標出決定日當時**已經確認**的最近四個轉折：{piv}。",
+        f"比較：{hs}；{ls}。兩邊都墊高＝上升趨勢，兩邊都降低＝下降趨勢，其他＝盤整。所以是「{state.replace('被破壞', '')}」的結構。",
+        key,
+        f"決定日：**{state}**。{phase}" + ("收盤已經越過關鍵價位 0.3 ATR，原本的趨勢被破壞（不代表一定反轉，只是原本的判斷不成立了）。" if "被破壞" in state else ""),
+        "淡色是決定日之後的 30 根。趨勢判斷描述的是「到今天為止的結構」，不是預測；每一次都要先寫好關鍵價位。",
+    ]
+
+
+TREND = Lesson(
+    key="trend", title="趨勢的定義與階段", patterns=("trend",), neck_mode="none", kind="trend", label="階段二 2.1：趨勢的定義",
+    heading="趨勢的定義與階段",
+    teach=("- **用高低點定義趨勢**（只看已經確認的轉折）：\n"
+           "  - **上升趨勢**：後面的高點比前面高、後面的低點也比前面高（各超過 0.5 ATR）——「高點墊高、低點墊高」。\n"
+           "  - **下降趨勢**：高點降低、低點也降低。\n"
+           "  - **盤整**：其他情況（例如高點差不多、或一邊墊高一邊降低）。\n"
+           "- **階段**：趨勢中，價格順著趨勢走＝**推進**；最後一個轉折之後反向走但還沒破壞結構＝**修正**（回檔／反彈）。\n"
+           "- **關鍵價位（趨勢失效價）**：上升趨勢＝最近一個較高的低點；下降趨勢＝最近一個較低的高點。"
+           f"收盤越過它 {BREAK_ATR} ATR＝**趨勢被破壞**（原本的判斷不成立，但不等於一定反轉）。\n"
+           "- **作答方式**：標最近四個轉折、在圖上標關鍵價位，選趨勢與階段，勾選證據，再選「什麼情況代表判斷錯了」。\n"
+           "- **常見誤判**：看到一兩根大 K 線就說趨勢改變；把修正當成反轉；用還沒確認的高低點下結論。"),
+    note="趨勢描述的是「到今天為止的結構」。上升趨勢之後一樣可能下跌，所以每一次都要先寫好關鍵價位，而不是猜接下來會怎麼走。",
+    concepts=[
+        ("trend", "怎樣才算上升趨勢？", ["高點墊高、低點也墊高", "收一根大紅 K", "價格在均線之上"], 0, "用高低點的結構定義，不用單根 K 線。"),
+        ("trend", "上升趨勢中價格回檔，但還在最近的低點之上，代表？", ["修正：結構還沒破壞", "趨勢已經反轉", "一定會再創新高"], 0, "回檔是趨勢的一部分。"),
+        ("pattern", "高點差不多、低點一個比一個低，是哪一種？", ["盤整（高低點方向不一致）", "上升趨勢", "下降趨勢"], 0, "兩邊都降低才是下降趨勢。"),
+        ("pattern", "為什麼只用「已經確認」的轉折？", ["決定當下還不知道之後會不會反向，不能偷看未來", "比較好看", "沒有差別"], 0, "還在走的那一段，最高點（最低點）還沒確定。"),
+        ("sr", "上升趨勢的關鍵價位是？", ["最近一個較高的低點", "最近的高點", "20 日均線"], 0, "收盤跌破它，「低點墊高」就不成立了。"),
+        SHARED[0],
+        ("volume", "上升趨勢中某天爆量長黑，代表趨勢一定結束了嗎？", ["不一定：要看收盤有沒有跌破關鍵價位", "一定結束", "一定是買點"], 0, "單一根 K 線不等於結構改變。"),
+        SHARED[2],
+        ("risk", "上升趨勢的判斷，什麼情況代表錯了？", ["收盤跌破最近一個較高的低點", "收一根黑 K", "隔天下跌"], 0, "把失效條件寫成價位，才能檢討。"),
+        ("risk", "上升趨勢被破壞之後，代表一定會變成下降趨勢嗎？", ["不一定：可能轉成盤整，也可能再創新高", "一定", "一定會崩盤"], 0, "被破壞只代表原本的判斷不成立。"),
+    ],
+    demo_steps=("看大方向", "標出最近四個轉折", "比較高點與低點", "找出關鍵價位", "判斷推進或修正", "揭曉之後 30 根"),
+    demo_text=_trend_demo,
+    look_for=lambda ref: "先找最近四個已經確認的轉折（高、低交替），再分別比較兩個高點、兩個低點。",
+    reversed_fix="回到「示範」再看一次：先比較兩個高點，再比較兩個低點。",
+    min_pivots=4,
+)
+
+LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS, "tri": TRI, "wedge": WEDGE, "flag": FLAG, "rect": RECT, "trend": TREND}
+STAGE1_LESSONS = ("double", "hs", "tri", "wedge", "flag", "rect")
 
 
 # ---- 階段一階段考：六課的型態混在一起 ---------------------------------------------------
@@ -403,7 +464,7 @@ BOUNDARY_PREFIX = ("tri_", "wedge_", "flag_", "rect")
 PIVOTS_NEEDED = {"double_bottom": 3, "double_top": 3, "hs_top": 5, "hs_bottom": 5, "flag_bull": 5, "flag_bear": 5}   # 其他（三角形、楔形、矩形）4 個
 
 STAGE1 = Lesson(
-    key="stage1", title="階段一階段考", patterns=tuple(p for L in LESSONS.values() for p in L.patterns), neck_mode="line",
+    key="stage1", title="階段一階段考", patterns=tuple(p for k in STAGE1_LESSONS for p in LESSONS[k].patterns), neck_mode="line",
     heading="", teach="", note="", concepts=[], demo_steps=(), demo_text=lambda ref: [], look_for=lambda ref: "",
     reversed_fix="回到對應課程的「示範」比較方向相反的兩種型態，再做 2 題實戰。", min_pivots=3, mixed=True,
 )

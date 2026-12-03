@@ -200,6 +200,86 @@
   "kinds": "HLHL"
  },
  {
+  "id": "1101-trend-2023-03-07",
+  "symbol": "TW:1101",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-07-07",
+  "decision": "2023-03-07",
+  "pivots": [
+   "2022-10-26",
+   "2022-11-17",
+   "2022-11-22",
+   "2023-02-23"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "1101-trend-2023-11-28",
+  "symbol": "TW:1101",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2023-04-07",
+  "decision": "2023-11-28",
+  "pivots": [
+   "2023-09-14",
+   "2023-10-05",
+   "2023-10-13",
+   "2023-10-24"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "1101-trend-2025-01-06",
+  "symbol": "TW:1101",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-05-14",
+  "decision": "2025-01-06",
+  "pivots": [
+   "2024-09-12",
+   "2024-09-30",
+   "2024-11-01",
+   "2024-11-25"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "1101-trend-2025-10-30",
+  "symbol": "TW:1101",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2025-03-07",
+  "decision": "2025-10-30",
+  "pivots": [
+   "2025-07-14",
+   "2025-08-12",
+   "2025-09-08",
+   "2025-09-22"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "1101-tri-desc-2023-03-29",
   "symbol": "TW:1101",
   "pattern": "tri_desc",
@@ -724,6 +804,86 @@
   "kinds": ""
  },
  {
+  "id": "1216-trend-2022-12-16",
+  "symbol": "TW:1216",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-05-03",
+  "decision": "2022-12-16",
+  "pivots": [
+   "2022-09-29",
+   "2022-10-20",
+   "2022-11-02",
+   "2022-11-22"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "1216-trend-2023-11-16",
+  "symbol": "TW:1216",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2023-03-23",
+  "decision": "2023-11-16",
+  "pivots": [
+   "2023-08-15",
+   "2023-10-04",
+   "2023-10-11",
+   "2023-10-26"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "1216-trend-2025-09-15",
+  "symbol": "TW:1216",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-01-15",
+  "decision": "2025-09-15",
+  "pivots": [
+   "2025-05-20",
+   "2025-06-19",
+   "2025-07-23",
+   "2025-08-27"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "1216-trend-2026-10-01",
+  "symbol": "TW:1216",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2026-01-29",
+  "decision": "2026-10-01",
+  "pivots": [
+   "2026-07-23",
+   "2026-07-30",
+   "2026-08-04",
+   "2026-08-21"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "1216-tri-asc-2024-05-23",
   "symbol": "TW:1216",
   "pattern": "tri_asc",
@@ -1212,6 +1372,66 @@
   "kinds": ""
  },
  {
+  "id": "1301-trend-2023-07-31",
+  "symbol": "TW:1301",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-11-24",
+  "decision": "2023-07-31",
+  "pivots": [
+   "2023-04-20",
+   "2023-04-28",
+   "2023-05-15",
+   "2023-06-06"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "1301-trend-2024-09-13",
+  "symbol": "TW:1301",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-01-15",
+  "decision": "2024-09-13",
+  "pivots": [
+   "2024-04-22",
+   "2024-07-03",
+   "2024-07-18",
+   "2024-09-11"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "1301-trend-2026-02-24",
+  "symbol": "TW:1301",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-06-25",
+  "decision": "2026-02-24",
+  "pivots": [
+   "2026-01-09",
+   "2026-01-13",
+   "2026-01-28",
+   "2026-02-02"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "1301-tri-asc-2025-12-04",
   "symbol": "TW:1301",
   "pattern": "tri_asc",
@@ -1629,6 +1849,86 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "1303-trend-2022-11-16",
+  "symbol": "TW:1303",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-03-29",
+  "decision": "2022-11-16",
+  "pivots": [
+   "2022-09-13",
+   "2022-09-29",
+   "2022-10-04",
+   "2022-10-13"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "1303-trend-2023-07-24",
+  "symbol": "TW:1303",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-11-17",
+  "decision": "2023-07-24",
+  "pivots": [
+   "2023-05-23",
+   "2023-05-26",
+   "2023-06-16",
+   "2023-07-07"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "1303-trend-2024-07-09",
+  "symbol": "TW:1303",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-11-09",
+  "decision": "2024-07-09",
+  "pivots": [
+   "2024-03-21",
+   "2024-04-10",
+   "2024-04-19",
+   "2024-05-07"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "1303-trend-2026-02-04",
+  "symbol": "TW:1303",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-06-16",
+  "decision": "2026-02-04",
+  "pivots": [
+   "2026-01-05",
+   "2026-01-09",
+   "2026-01-14",
+   "2026-01-28"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "1303-tri-asc-2022-02-25",
@@ -2173,6 +2473,86 @@
   "kinds": ""
  },
  {
+  "id": "2002-trend-2022-12-29",
+  "symbol": "TW:2002",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-05-16",
+  "decision": "2022-12-29",
+  "pivots": [
+   "2022-10-20",
+   "2022-11-04",
+   "2022-11-25",
+   "2022-11-28"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2002-trend-2023-10-20",
+  "symbol": "TW:2002",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-02-22",
+  "decision": "2023-10-20",
+  "pivots": [
+   "2023-08-17",
+   "2023-08-21",
+   "2023-08-29",
+   "2023-09-06"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2002-trend-2024-08-07",
+  "symbol": "TW:2002",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-12-06",
+  "decision": "2024-08-07",
+  "pivots": [
+   "2024-05-20",
+   "2024-07-11",
+   "2024-08-01",
+   "2024-08-06"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2002-trend-2025-06-09",
+  "symbol": "TW:2002",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2024-10-07",
+  "decision": "2025-06-09",
+  "pivots": [
+   "2025-04-09",
+   "2025-04-14",
+   "2025-04-22",
+   "2025-05-06"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2002-tri-desc-2022-10-17",
   "symbol": "TW:2002",
   "pattern": "tri_desc",
@@ -2636,6 +3016,66 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2105-trend-2023-06-20",
+  "symbol": "TW:2105",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-10-18",
+  "decision": "2023-06-20",
+  "pivots": [
+   "2023-03-24",
+   "2023-03-28",
+   "2023-05-22",
+   "2023-05-31"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2105-trend-2024-12-25",
+  "symbol": "TW:2105",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-05-03",
+  "decision": "2024-12-25",
+  "pivots": [
+   "2024-09-12",
+   "2024-10-07",
+   "2024-11-14",
+   "2024-11-19"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2105-trend-2026-03-18",
+  "symbol": "TW:2105",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2025-07-16",
+  "decision": "2026-03-18",
+  "pivots": [
+   "2025-11-14",
+   "2026-01-07",
+   "2026-01-20",
+   "2026-03-11"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2105-tri-asc-2022-06-29",
   "symbol": "TW:2105",
   "pattern": "tri_asc",
@@ -3045,6 +3485,66 @@
   "kinds": ""
  },
  {
+  "id": "2207-trend-2022-12-23",
+  "symbol": "TW:2207",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-05-10",
+  "decision": "2022-12-23",
+  "pivots": [
+   "2022-09-28",
+   "2022-10-06",
+   "2022-10-13",
+   "2022-12-01"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2207-trend-2025-01-22",
+  "symbol": "TW:2207",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-05-30",
+  "decision": "2025-01-22",
+  "pivots": [
+   "2024-09-09",
+   "2024-09-30",
+   "2024-12-20",
+   "2025-01-07"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2207-trend-2025-11-14",
+  "symbol": "TW:2207",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-03-24",
+  "decision": "2025-11-14",
+  "pivots": [
+   "2025-07-24",
+   "2025-08-04",
+   "2025-09-15",
+   "2025-11-03"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2207-tri-asc-2023-04-19",
   "symbol": "TW:2207",
   "pattern": "tri_asc",
@@ -3357,6 +3857,86 @@
   "note": "人工檢查（2026-12-03，矩形課，規則版本 2026.12-2 的圖）",
   "lesson": "rect",
   "kinds": ""
+ },
+ {
+  "id": "2303-trend-2023-07-27",
+  "symbol": "TW:2303",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2022-11-22",
+  "decision": "2023-07-27",
+  "pivots": [
+   "2023-05-15",
+   "2023-05-29",
+   "2023-06-01",
+   "2023-06-15"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2303-trend-2024-04-29",
+  "symbol": "TW:2303",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-08-29",
+  "decision": "2024-04-29",
+  "pivots": [
+   "2024-02-26",
+   "2024-03-20",
+   "2024-03-26",
+   "2024-04-10"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2303-trend-2025-10-28",
+  "symbol": "TW:2303",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-03-05",
+  "decision": "2025-10-28",
+  "pivots": [
+   "2025-09-04",
+   "2025-09-11",
+   "2025-09-30",
+   "2025-10-03"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2303-trend-2026-09-15",
+  "symbol": "TW:2303",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2026-01-15",
+  "decision": "2026-09-15",
+  "pivots": [
+   "2026-06-25",
+   "2026-07-14",
+   "2026-07-16",
+   "2026-07-29"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
  },
  {
   "id": "2303-tri-asc-2022-08-16",
@@ -3947,6 +4527,66 @@
   "kinds": ""
  },
  {
+  "id": "2308-trend-2023-09-25",
+  "symbol": "TW:2308",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-01-31",
+  "decision": "2023-09-25",
+  "pivots": [
+   "2023-07-10",
+   "2023-07-13",
+   "2023-07-21",
+   "2023-07-31"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2308-trend-2025-03-18",
+  "symbol": "TW:2308",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-07-15",
+  "decision": "2025-03-18",
+  "pivots": [
+   "2025-01-08",
+   "2025-01-15",
+   "2025-01-22",
+   "2025-03-11"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2308-trend-2026-04-21",
+  "symbol": "TW:2308",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-08-18",
+  "decision": "2026-04-21",
+  "pivots": [
+   "2026-02-25",
+   "2026-03-09",
+   "2026-03-26",
+   "2026-03-31"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2308-tri-asc-2023-07-10",
   "symbol": "TW:2308",
   "pattern": "tri_asc",
@@ -4466,6 +5106,66 @@
   "kinds": ""
  },
  {
+  "id": "2317-trend-2023-03-09",
+  "symbol": "TW:2317",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-07-11",
+  "decision": "2023-03-09",
+  "pivots": [
+   "2023-01-05",
+   "2023-02-20",
+   "2023-03-01",
+   "2023-03-07"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2317-trend-2023-11-23",
+  "symbol": "TW:2317",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-03-30",
+  "decision": "2023-11-23",
+  "pivots": [
+   "2023-08-24",
+   "2023-10-04",
+   "2023-10-17",
+   "2023-10-30"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2317-trend-2024-11-21",
+  "symbol": "TW:2317",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-03-27",
+  "decision": "2024-11-21",
+  "pivots": [
+   "2024-09-10",
+   "2024-10-28",
+   "2024-11-01",
+   "2024-11-11"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2317-tri-asc-2023-07-04",
   "symbol": "TW:2317",
   "pattern": "tri_asc",
@@ -4951,6 +5651,66 @@
   "note": "",
   "lesson": "double",
   "kinds": ""
+ },
+ {
+  "id": "2330-trend-2023-05-16",
+  "symbol": "TW:2330",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-09-12",
+  "decision": "2023-05-16",
+  "pivots": [
+   "2023-02-14",
+   "2023-03-01",
+   "2023-03-24",
+   "2023-04-27"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2330-trend-2024-02-23",
+  "symbol": "TW:2330",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-06-28",
+  "decision": "2024-02-23",
+  "pivots": [
+   "2024-01-05",
+   "2024-01-29",
+   "2024-02-01",
+   "2024-02-15"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2330-trend-2026-07-23",
+  "symbol": "TW:2330",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-11-20",
+  "decision": "2026-07-23",
+  "pivots": [
+   "2026-06-11",
+   "2026-06-23",
+   "2026-06-26",
+   "2026-07-01"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "2330-tri-asc-2023-07-17",
@@ -5451,6 +6211,86 @@
   "reviewed": false,
   "note": "",
   "lesson": "rect",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2357-trend-2023-09-13",
+  "symbol": "TW:2357",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-01-09",
+  "decision": "2023-09-13",
+  "pivots": [
+   "2023-07-27",
+   "2023-07-31",
+   "2023-08-04",
+   "2023-08-24"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2357-trend-2024-08-29",
+  "symbol": "TW:2357",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2023-12-28",
+  "decision": "2024-08-29",
+  "pivots": [
+   "2024-07-11",
+   "2024-07-30",
+   "2024-08-01",
+   "2024-08-06"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2357-trend-2025-08-12",
+  "symbol": "TW:2357",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-12-11",
+  "decision": "2025-08-12",
+  "pivots": [
+   "2025-06-23",
+   "2025-06-24",
+   "2025-07-22",
+   "2025-08-08"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2357-trend-2026-07-24",
+  "symbol": "TW:2357",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-11-21",
+  "decision": "2026-07-24",
+  "pivots": [
+   "2026-05-11",
+   "2026-05-18",
+   "2026-06-03",
+   "2026-07-01"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
   "kinds": "HLHL"
  },
  {
@@ -6003,6 +6843,66 @@
   "kinds": ""
  },
  {
+  "id": "2382-trend-2023-08-11",
+  "symbol": "TW:2382",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-12-06",
+  "decision": "2023-08-11",
+  "pivots": [
+   "2023-07-10",
+   "2023-07-31",
+   "2023-08-04",
+   "2023-08-08"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2382-trend-2025-02-05",
+  "symbol": "TW:2382",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-06-04",
+  "decision": "2025-02-05",
+  "pivots": [
+   "2024-11-01",
+   "2024-11-08",
+   "2024-12-19",
+   "2025-01-06"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2382-trend-2026-07-13",
+  "symbol": "TW:2382",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-11-10",
+  "decision": "2026-07-13",
+  "pivots": [
+   "2026-05-07",
+   "2026-05-20",
+   "2026-06-03",
+   "2026-06-26"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2382-tri-asc-2022-02-09",
   "symbol": "TW:2382",
   "pattern": "tri_asc",
@@ -6383,6 +7283,66 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2395-trend-2022-12-22",
+  "symbol": "TW:2395",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-05-09",
+  "decision": "2022-12-22",
+  "pivots": [
+   "2022-08-05",
+   "2022-09-07",
+   "2022-09-13",
+   "2022-11-04"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2395-trend-2023-11-29",
+  "symbol": "TW:2395",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-04-10",
+  "decision": "2023-11-29",
+  "pivots": [
+   "2023-09-25",
+   "2023-10-11",
+   "2023-10-12",
+   "2023-11-02"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2395-trend-2024-12-10",
+  "symbol": "TW:2395",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-04-17",
+  "decision": "2024-12-10",
+  "pivots": [
+   "2024-09-25",
+   "2024-11-01",
+   "2024-11-25",
+   "2024-11-29"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2395-tri-asc-2026-07-22",
   "symbol": "TW:2395",
   "pattern": "tri_asc",
@@ -6746,6 +7706,86 @@
   "note": "人工檢查（2026-12-03，矩形課，規則版本 2026.12-2 的圖）",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2409-trend-2023-03-23",
+  "symbol": "TW:2409",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-07-25",
+  "decision": "2023-03-23",
+  "pivots": [
+   "2022-12-21",
+   "2023-02-08",
+   "2023-02-13",
+   "2023-03-06"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2409-trend-2024-03-11",
+  "symbol": "TW:2409",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-07-12",
+  "decision": "2024-03-11",
+  "pivots": [
+   "2023-12-19",
+   "2024-01-08",
+   "2024-01-19",
+   "2024-01-23"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2409-trend-2025-01-09",
+  "symbol": "TW:2409",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-05-17",
+  "decision": "2025-01-09",
+  "pivots": [
+   "2024-11-04",
+   "2024-11-07",
+   "2024-12-20",
+   "2024-12-24"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2409-trend-2025-11-27",
+  "symbol": "TW:2409",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2025-04-08",
+  "decision": "2025-11-27",
+  "pivots": [
+   "2025-08-04",
+   "2025-08-21",
+   "2025-09-11",
+   "2025-09-25"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "2409-tri-asc-2023-12-19",
@@ -7250,6 +8290,66 @@
   "kinds": ""
  },
  {
+  "id": "2412-trend-2022-11-09",
+  "symbol": "TW:2412",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-03-22",
+  "decision": "2022-11-09",
+  "pivots": [
+   "2022-09-26",
+   "2022-09-29",
+   "2022-10-20",
+   "2022-10-31"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2412-trend-2024-03-27",
+  "symbol": "TW:2412",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-07-28",
+  "decision": "2024-03-27",
+  "pivots": [
+   "2024-01-15",
+   "2024-01-19",
+   "2024-02-21",
+   "2024-02-29"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2412-trend-2025-04-21",
+  "symbol": "TW:2412",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-08-16",
+  "decision": "2025-04-21",
+  "pivots": [
+   "2024-12-10",
+   "2025-01-03",
+   "2025-04-02",
+   "2025-04-07"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2412-tri-asc-2026-03-03",
   "symbol": "TW:2412",
   "pattern": "tri_asc",
@@ -7700,6 +8800,66 @@
   "kinds": ""
  },
  {
+  "id": "2454-trend-2023-06-20",
+  "symbol": "TW:2454",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-10-18",
+  "decision": "2023-06-20",
+  "pivots": [
+   "2023-03-06",
+   "2023-03-13",
+   "2023-03-24",
+   "2023-04-26"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2454-trend-2024-10-18",
+  "symbol": "TW:2454",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-02-22",
+  "decision": "2024-10-18",
+  "pivots": [
+   "2024-08-20",
+   "2024-09-19",
+   "2024-09-27",
+   "2024-09-30"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2454-trend-2026-04-20",
+  "symbol": "TW:2454",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2025-08-15",
+  "decision": "2026-04-20",
+  "pivots": [
+   "2026-02-26",
+   "2026-03-09",
+   "2026-03-12",
+   "2026-04-07"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2454-tri-asc-2023-07-21",
   "symbol": "TW:2454",
   "pattern": "tri_asc",
@@ -8097,6 +9257,66 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2474-trend-2023-09-21",
+  "symbol": "TW:2474",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-01-17",
+  "decision": "2023-09-21",
+  "pivots": [
+   "2023-06-13",
+   "2023-07-07",
+   "2023-07-18",
+   "2023-08-22"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2474-trend-2024-11-12",
+  "symbol": "TW:2474",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-03-18",
+  "decision": "2024-11-12",
+  "pivots": [
+   "2024-05-20",
+   "2024-07-02",
+   "2024-07-19",
+   "2024-10-18"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2474-trend-2026-07-23",
+  "symbol": "TW:2474",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-11-20",
+  "decision": "2026-07-23",
+  "pivots": [
+   "2026-05-18",
+   "2026-05-27",
+   "2026-05-28",
+   "2026-06-03"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "2474-tri-asc-2025-12-16",
@@ -8501,6 +9721,66 @@
   "note": "",
   "lesson": "double",
   "kinds": ""
+ },
+ {
+  "id": "2603-trend-2023-11-27",
+  "symbol": "TW:2603",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-04-06",
+  "decision": "2023-11-27",
+  "pivots": [
+   "2023-07-04",
+   "2023-07-13",
+   "2023-09-18",
+   "2023-10-20"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2603-trend-2025-04-21",
+  "symbol": "TW:2603",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-08-16",
+  "decision": "2025-04-21",
+  "pivots": [
+   "2025-03-17",
+   "2025-03-18",
+   "2025-04-09",
+   "2025-04-14"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2603-trend-2026-04-21",
+  "symbol": "TW:2603",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-08-18",
+  "decision": "2026-04-21",
+  "pivots": [
+   "2026-02-02",
+   "2026-03-04",
+   "2026-03-05",
+   "2026-03-19"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "2603-tri-asc-2022-12-08",
@@ -8940,6 +10220,66 @@
   "reviewed": true,
   "note": "人工檢查（2026-12-03，矩形課，規則版本 2026.12-2 的圖）",
   "lesson": "rect",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2801-trend-2023-09-26",
+  "symbol": "TW:2801",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-02-01",
+  "decision": "2023-09-26",
+  "pivots": [
+   "2023-07-07",
+   "2023-07-19",
+   "2023-08-17",
+   "2023-09-15"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2801-trend-2024-09-19",
+  "symbol": "TW:2801",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-01-18",
+  "decision": "2024-09-19",
+  "pivots": [
+   "2024-07-15",
+   "2024-08-05",
+   "2024-08-26",
+   "2024-09-09"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2801-trend-2025-10-28",
+  "symbol": "TW:2801",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-03-05",
+  "decision": "2025-10-28",
+  "pivots": [
+   "2025-08-29",
+   "2025-09-15",
+   "2025-09-19",
+   "2025-10-16"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
   "kinds": "LHLH"
  },
  {
@@ -9453,6 +10793,66 @@
   "kinds": ""
  },
  {
+  "id": "2881-trend-2023-09-25",
+  "symbol": "TW:2881",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-01-31",
+  "decision": "2023-09-25",
+  "pivots": [
+   "2023-07-24",
+   "2023-07-31",
+   "2023-08-17",
+   "2023-09-15"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2881-trend-2024-11-08",
+  "symbol": "TW:2881",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-03-14",
+  "decision": "2024-11-08",
+  "pivots": [
+   "2024-08-01",
+   "2024-08-06",
+   "2024-09-27",
+   "2024-11-01"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2881-trend-2025-07-23",
+  "symbol": "TW:2881",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-11-22",
+  "decision": "2025-07-23",
+  "pivots": [
+   "2025-06-11",
+   "2025-06-23",
+   "2025-07-01",
+   "2025-07-10"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2881-tri-asc-2023-10-05",
   "symbol": "TW:2881",
   "pattern": "tri_asc",
@@ -9896,6 +11296,86 @@
   "kinds": ""
  },
  {
+  "id": "2882-trend-2022-11-23",
+  "symbol": "TW:2882",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-04-07",
+  "decision": "2022-11-23",
+  "pivots": [
+   "2022-08-15",
+   "2022-10-04",
+   "2022-10-05",
+   "2022-10-21"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2882-trend-2023-08-24",
+  "symbol": "TW:2882",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-12-19",
+  "decision": "2023-08-24",
+  "pivots": [
+   "2023-06-01",
+   "2023-06-05",
+   "2023-07-07",
+   "2023-08-01"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2882-trend-2025-02-27",
+  "symbol": "TW:2882",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-06-27",
+  "decision": "2025-02-27",
+  "pivots": [
+   "2024-12-16",
+   "2024-12-20",
+   "2024-12-30",
+   "2025-01-13"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2882-trend-2026-07-16",
+  "symbol": "TW:2882",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-11-13",
+  "decision": "2026-07-16",
+  "pivots": [
+   "2026-03-30",
+   "2026-05-08",
+   "2026-05-13",
+   "2026-06-18"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2882-tri-asc-2023-09-14",
   "symbol": "TW:2882",
   "pattern": "tri_asc",
@@ -10313,6 +11793,66 @@
   "reviewed": false,
   "note": "",
   "lesson": "rect",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2886-trend-2023-02-10",
+  "symbol": "TW:2886",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-06-16",
+  "decision": "2023-02-10",
+  "pivots": [
+   "2022-11-04",
+   "2022-12-01",
+   "2023-01-03",
+   "2023-01-30"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2886-trend-2024-08-08",
+  "symbol": "TW:2886",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2023-12-07",
+  "decision": "2024-08-08",
+  "pivots": [
+   "2024-05-30",
+   "2024-07-03",
+   "2024-07-09",
+   "2024-07-29"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2886-trend-2025-11-05",
+  "symbol": "TW:2886",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-03-13",
+  "decision": "2025-11-05",
+  "pivots": [
+   "2025-06-02",
+   "2025-08-18",
+   "2025-08-29",
+   "2025-09-30"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
   "kinds": "LHLH"
  },
  {
@@ -10826,6 +12366,66 @@
   "kinds": ""
  },
  {
+  "id": "2891-trend-2022-12-09",
+  "symbol": "TW:2891",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-04-25",
+  "decision": "2022-12-09",
+  "pivots": [
+   "2022-08-17",
+   "2022-10-03",
+   "2022-10-05",
+   "2022-10-20"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2891-trend-2023-10-04",
+  "symbol": "TW:2891",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-02-08",
+  "decision": "2023-10-04",
+  "pivots": [
+   "2023-07-07",
+   "2023-07-27",
+   "2023-08-17",
+   "2023-09-19"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2891-trend-2025-07-14",
+  "symbol": "TW:2891",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-11-13",
+  "decision": "2025-07-14",
+  "pivots": [
+   "2025-04-14",
+   "2025-04-22",
+   "2025-05-23",
+   "2025-06-02"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2891-tri-asc-2024-01-08",
   "symbol": "TW:2891",
   "pattern": "tri_asc",
@@ -11335,6 +12935,66 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2912-trend-2023-05-16",
+  "symbol": "TW:2912",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-09-12",
+  "decision": "2023-05-16",
+  "pivots": [
+   "2023-01-30",
+   "2023-03-01",
+   "2023-03-28",
+   "2023-04-24"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2912-trend-2024-03-05",
+  "symbol": "TW:2912",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-07-06",
+  "decision": "2024-03-05",
+  "pivots": [
+   "2023-11-24",
+   "2023-12-21",
+   "2024-01-02",
+   "2024-01-17"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2912-trend-2025-08-12",
+  "symbol": "TW:2912",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-12-11",
+  "decision": "2025-08-12",
+  "pivots": [
+   "2025-05-07",
+   "2025-06-04",
+   "2025-07-14",
+   "2025-07-30"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2912-tri-asc-2022-09-13",
   "symbol": "TW:2912",
   "pattern": "tri_asc",
@@ -11692,6 +13352,86 @@
   "note": "人工檢查（2026-12-02，依規則版本 2026.12-2 的圖）",
   "lesson": "double",
   "kinds": ""
+ },
+ {
+  "id": "3008-trend-2022-11-28",
+  "symbol": "TW:3008",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-04-12",
+  "decision": "2022-11-28",
+  "pivots": [
+   "2022-08-11",
+   "2022-08-29",
+   "2022-09-08",
+   "2022-09-30"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "3008-trend-2023-08-08",
+  "symbol": "TW:3008",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-12-01",
+  "decision": "2023-08-08",
+  "pivots": [
+   "2023-05-03",
+   "2023-05-29",
+   "2023-06-30",
+   "2023-07-06"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "3008-trend-2024-09-06",
+  "symbol": "TW:3008",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-01-08",
+  "decision": "2024-09-06",
+  "pivots": [
+   "2024-07-12",
+   "2024-07-15",
+   "2024-08-05",
+   "2024-08-30"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "3008-trend-2026-01-15",
+  "symbol": "TW:3008",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2025-05-26",
+  "decision": "2026-01-15",
+  "pivots": [
+   "2025-12-16",
+   "2025-12-29",
+   "2025-12-31",
+   "2026-01-05"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "3008-tri-asc-2023-09-22",
@@ -12097,6 +13837,66 @@
   "kinds": "HLHL"
  },
  {
+  "id": "3034-trend-2022-11-02",
+  "symbol": "TW:3034",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-03-15",
+  "decision": "2022-11-02",
+  "pivots": [
+   "2022-09-07",
+   "2022-09-13",
+   "2022-09-30",
+   "2022-10-24"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "3034-trend-2023-07-25",
+  "symbol": "TW:3034",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-11-18",
+  "decision": "2023-07-25",
+  "pivots": [
+   "2023-05-10",
+   "2023-05-17",
+   "2023-06-12",
+   "2023-07-03"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "3034-trend-2024-05-15",
+  "symbol": "TW:3034",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-09-13",
+  "decision": "2024-05-15",
+  "pivots": [
+   "2024-03-14",
+   "2024-04-12",
+   "2024-04-23",
+   "2024-05-07"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "3034-tri-asc-2023-08-02",
   "symbol": "TW:3034",
   "pattern": "tri_asc",
@@ -12498,6 +14298,66 @@
   "note": "",
   "lesson": "rect",
   "kinds": "LHLH"
+ },
+ {
+  "id": "3045-trend-2023-08-17",
+  "symbol": "TW:3045",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-12-12",
+  "decision": "2023-08-17",
+  "pivots": [
+   "2023-05-15",
+   "2023-05-17",
+   "2023-07-07",
+   "2023-07-31"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "3045-trend-2024-04-22",
+  "symbol": "TW:3045",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-08-22",
+  "decision": "2024-04-22",
+  "pivots": [
+   "2024-02-21",
+   "2024-03-08",
+   "2024-04-15",
+   "2024-04-18"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "3045-trend-2026-03-03",
+  "symbol": "TW:3045",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-07-01",
+  "decision": "2026-03-03",
+  "pivots": [
+   "2025-10-27",
+   "2025-12-18",
+   "2025-12-26",
+   "2026-02-04"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
  },
  {
   "id": "3045-tri-asc-2023-05-04",
@@ -12909,6 +14769,66 @@
   "note": "",
   "lesson": "double",
   "kinds": ""
+ },
+ {
+  "id": "3711-trend-2024-09-10",
+  "symbol": "TW:3711",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-01-10",
+  "decision": "2024-09-10",
+  "pivots": [
+   "2024-06-25",
+   "2024-07-11",
+   "2024-08-06",
+   "2024-08-16"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "3711-trend-2025-12-09",
+  "symbol": "TW:3711",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-04-18",
+  "decision": "2025-12-09",
+  "pivots": [
+   "2025-10-09",
+   "2025-10-14",
+   "2025-11-04",
+   "2025-11-19"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "3711-trend-2026-10-13",
+  "symbol": "TW:3711",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2026-02-09",
+  "decision": "2026-10-13",
+  "pivots": [
+   "2026-05-27",
+   "2026-06-08",
+   "2026-07-02",
+   "2026-07-30"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
  },
  {
   "id": "3711-tri-asc-2023-07-18",
@@ -13332,6 +15252,66 @@
   "reviewed": true,
   "note": "人工檢查（2026-12-03，矩形課，規則版本 2026.12-2 的圖）",
   "lesson": "rect",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "4904-trend-2022-12-06",
+  "symbol": "TW:4904",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-04-20",
+  "decision": "2022-12-06",
+  "pivots": [
+   "2022-09-26",
+   "2022-09-29",
+   "2022-10-20",
+   "2022-11-01"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "4904-trend-2024-02-27",
+  "symbol": "TW:4904",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-06-30",
+  "decision": "2024-02-27",
+  "pivots": [
+   "2023-12-21",
+   "2024-01-15",
+   "2024-01-17",
+   "2024-02-22"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "4904-trend-2024-11-14",
+  "symbol": "TW:4904",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-03-20",
+  "decision": "2024-11-14",
+  "pivots": [
+   "2024-07-05",
+   "2024-07-15",
+   "2024-09-25",
+   "2024-10-15"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
   "kinds": "HLHL"
  },
  {
@@ -13842,6 +15822,66 @@
   "note": "",
   "lesson": "double",
   "kinds": ""
+ },
+ {
+  "id": "AAPL-trend-2023-01-19",
+  "symbol": "US:AAPL",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-05-31",
+  "decision": "2023-01-19",
+  "pivots": [
+   "2022-10-28",
+   "2022-11-04",
+   "2022-11-15",
+   "2023-01-03"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "AAPL-trend-2025-07-21",
+  "symbol": "US:AAPL",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-11-25",
+  "decision": "2025-07-21",
+  "pivots": [
+   "2025-05-01",
+   "2025-05-07",
+   "2025-05-14",
+   "2025-05-23"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "AAPL-trend-2026-10-05",
+  "symbol": "US:AAPL",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2026-02-13",
+  "decision": "2026-10-05",
+  "pivots": [
+   "2026-07-31",
+   "2026-09-03",
+   "2026-09-09",
+   "2026-09-22"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "AAPL-tri-asc-2025-02-25",
@@ -14448,6 +16488,66 @@
   "kinds": ""
  },
  {
+  "id": "AMZN-trend-2023-06-14",
+  "symbol": "US:AMZN",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-10-24",
+  "decision": "2023-06-14",
+  "pivots": [
+   "2023-02-02",
+   "2023-03-13",
+   "2023-04-27",
+   "2023-05-02"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "AMZN-trend-2024-04-04",
+  "symbol": "US:AMZN",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-08-15",
+  "decision": "2024-04-04",
+  "pivots": [
+   "2023-12-20",
+   "2024-01-04",
+   "2024-02-12",
+   "2024-02-20"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "AMZN-trend-2025-03-19",
+  "symbol": "US:AMZN",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-07-29",
+  "decision": "2025-03-19",
+  "pivots": [
+   "2025-01-14",
+   "2025-02-04",
+   "2025-02-25",
+   "2025-02-27"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "AMZN-tri-asc-2024-05-31",
   "symbol": "US:AMZN",
   "pattern": "tri_asc",
@@ -14995,6 +17095,86 @@
   "kinds": ""
  },
  {
+  "id": "BA-trend-2023-08-23",
+  "symbol": "US:BA",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-01-03",
+  "decision": "2023-08-23",
+  "pivots": [
+   "2023-06-23",
+   "2023-07-12",
+   "2023-07-19",
+   "2023-08-01"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "BA-trend-2024-04-24",
+  "symbol": "US:BA",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-09-05",
+  "decision": "2024-04-24",
+  "pivots": [
+   "2024-01-16",
+   "2024-01-24",
+   "2024-03-18",
+   "2024-03-25"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "BA-trend-2025-05-28",
+  "symbol": "US:BA",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2024-10-04",
+  "decision": "2025-05-28",
+  "pivots": [
+   "2025-02-18",
+   "2025-03-11",
+   "2025-03-24",
+   "2025-04-07"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "BA-trend-2026-08-25",
+  "symbol": "US:BA",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2026-01-05",
+  "decision": "2026-08-25",
+  "pivots": [
+   "2026-06-29",
+   "2026-07-07",
+   "2026-07-21",
+   "2026-08-05"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "BA-tri-asc-2023-07-19",
   "symbol": "US:BA",
   "pattern": "tri_asc",
@@ -15466,6 +17646,86 @@
   "kinds": ""
  },
  {
+  "id": "CAT-trend-2022-11-07",
+  "symbol": "US:CAT",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-03-21",
+  "decision": "2022-11-07",
+  "pivots": [
+   "2022-08-26",
+   "2022-09-08",
+   "2022-09-12",
+   "2022-09-27"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "CAT-trend-2023-08-11",
+  "symbol": "US:CAT",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-12-20",
+  "decision": "2023-08-11",
+  "pivots": [
+   "2023-05-31",
+   "2023-06-16",
+   "2023-06-23",
+   "2023-08-02"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "CAT-trend-2025-08-21",
+  "symbol": "US:CAT",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-12-30",
+  "decision": "2025-08-21",
+  "pivots": [
+   "2025-03-04",
+   "2025-03-10",
+   "2025-04-07",
+   "2025-07-31"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "CAT-trend-2026-08-25",
+  "symbol": "US:CAT",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2026-01-05",
+  "decision": "2026-08-25",
+  "pivots": [
+   "2026-06-10",
+   "2026-06-30",
+   "2026-07-29",
+   "2026-08-04"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "CAT-tri-asc-2024-11-27",
   "symbol": "US:CAT",
   "pattern": "tri_asc",
@@ -15924,6 +18184,66 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "CSCO-trend-2023-11-30",
+  "symbol": "US:CSCO",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-04-13",
+  "decision": "2023-11-30",
+  "pivots": [
+   "2023-10-16",
+   "2023-10-30",
+   "2023-11-08",
+   "2023-11-16"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "CSCO-trend-2025-03-26",
+  "symbol": "US:CSCO",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-08-05",
+  "decision": "2025-03-26",
+  "pivots": [
+   "2024-12-20",
+   "2025-01-23",
+   "2025-01-27",
+   "2025-02-13"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "CSCO-trend-2026-03-17",
+  "symbol": "US:CSCO",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-07-28",
+  "decision": "2026-03-17",
+  "pivots": [
+   "2026-01-12",
+   "2026-02-10",
+   "2026-02-13",
+   "2026-03-05"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "CSCO-tri-asc-2023-07-11",
@@ -16460,6 +18780,86 @@
   "kinds": ""
  },
  {
+  "id": "CVX-trend-2023-05-08",
+  "symbol": "US:CVX",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-09-16",
+  "decision": "2023-05-08",
+  "pivots": [
+   "2022-12-16",
+   "2023-01-26",
+   "2023-03-16",
+   "2023-04-14"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "CVX-trend-2024-07-05",
+  "symbol": "US:CVX",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-11-13",
+  "decision": "2024-07-05",
+  "pivots": [
+   "2024-04-29",
+   "2024-05-03",
+   "2024-05-13",
+   "2024-06-17"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "CVX-trend-2025-04-29",
+  "symbol": "US:CVX",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2024-09-06",
+  "decision": "2025-04-29",
+  "pivots": [
+   "2025-03-05",
+   "2025-03-10",
+   "2025-03-13",
+   "2025-03-26"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "CVX-trend-2026-09-29",
+  "symbol": "US:CVX",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2026-02-09",
+  "decision": "2026-09-29",
+  "pivots": [
+   "2026-08-07",
+   "2026-08-20",
+   "2026-08-27",
+   "2026-09-15"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "CVX-tri-asc-2022-08-29",
   "symbol": "US:CVX",
   "pattern": "tri_asc",
@@ -16974,6 +19374,86 @@
   "kinds": ""
  },
  {
+  "id": "DIS-trend-2023-01-23",
+  "symbol": "US:DIS",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-06-02",
+  "decision": "2023-01-23",
+  "pivots": [
+   "2022-11-01",
+   "2022-11-09",
+   "2022-11-21",
+   "2022-12-28"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "DIS-trend-2024-07-17",
+  "symbol": "US:DIS",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-11-24",
+  "decision": "2024-07-17",
+  "pivots": [
+   "2024-03-07",
+   "2024-03-28",
+   "2024-05-01",
+   "2024-05-06"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "DIS-trend-2025-04-21",
+  "symbol": "US:DIS",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-08-28",
+  "decision": "2025-04-21",
+  "pivots": [
+   "2025-03-13",
+   "2025-03-26",
+   "2025-04-07",
+   "2025-04-09"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "DIS-trend-2026-05-19",
+  "symbol": "US:DIS",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-09-29",
+  "decision": "2026-05-19",
+  "pivots": [
+   "2026-03-27",
+   "2026-04-20",
+   "2026-05-05",
+   "2026-05-07"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "DIS-tri-desc-2022-03-29",
   "symbol": "US:DIS",
   "pattern": "tri_desc",
@@ -17484,6 +19964,86 @@
   "kinds": ""
  },
  {
+  "id": "GOOGL-trend-2023-04-18",
+  "symbol": "US:GOOGL",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-08-26",
+  "decision": "2023-04-18",
+  "pivots": [
+   "2022-12-13",
+   "2023-01-06",
+   "2023-02-07",
+   "2023-02-24"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "GOOGL-trend-2024-08-22",
+  "symbol": "US:GOOGL",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-01-03",
+  "decision": "2024-08-22",
+  "pivots": [
+   "2024-07-10",
+   "2024-07-26",
+   "2024-07-31",
+   "2024-08-05"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "GOOGL-trend-2025-04-28",
+  "symbol": "US:GOOGL",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-09-05",
+  "decision": "2025-04-28",
+  "pivots": [
+   "2025-03-25",
+   "2025-04-07",
+   "2025-04-14",
+   "2025-04-21"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "GOOGL-trend-2026-04-14",
+  "symbol": "US:GOOGL",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2025-08-22",
+  "decision": "2026-04-14",
+  "pivots": [
+   "2026-02-06",
+   "2026-02-17",
+   "2026-02-23",
+   "2026-03-30"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "GOOGL-tri-asc-2022-06-27",
   "symbol": "US:GOOGL",
   "pattern": "tri_asc",
@@ -17938,6 +20498,66 @@
   "kinds": "HLHL"
  },
  {
+  "id": "GS-trend-2024-05-30",
+  "symbol": "US:GS",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-10-10",
+  "decision": "2024-05-30",
+  "pivots": [
+   "2024-02-13",
+   "2024-03-28",
+   "2024-04-12",
+   "2024-05-20"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "GS-trend-2025-06-30",
+  "symbol": "US:GS",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2024-11-05",
+  "decision": "2025-06-30",
+  "pivots": [
+   "2025-02-18",
+   "2025-03-13",
+   "2025-03-26",
+   "2025-04-07"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "GS-trend-2026-07-29",
+  "symbol": "US:GS",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-12-05",
+  "decision": "2026-07-29",
+  "pivots": [
+   "2026-06-10",
+   "2026-06-18",
+   "2026-07-01",
+   "2026-07-15"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "GS-tri-asc-2025-08-15",
   "symbol": "US:GS",
   "pattern": "tri_asc",
@@ -18375,6 +20995,66 @@
   "reviewed": false,
   "note": "",
   "lesson": "rect",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "HD-trend-2023-10-26",
+  "symbol": "US:HD",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-03-09",
+  "decision": "2023-10-26",
+  "pivots": [
+   "2023-08-25",
+   "2023-09-01",
+   "2023-10-06",
+   "2023-10-11"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "HD-trend-2024-11-26",
+  "symbol": "US:HD",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-04-10",
+  "decision": "2024-11-26",
+  "pivots": [
+   "2024-08-26",
+   "2024-09-05",
+   "2024-10-15",
+   "2024-11-06"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "HD-trend-2026-03-03",
+  "symbol": "US:HD",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-07-14",
+  "decision": "2026-03-03",
+  "pivots": [
+   "2026-02-02",
+   "2026-02-12",
+   "2026-02-23",
+   "2026-02-24"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
   "kinds": "LHLH"
  },
  {
@@ -18855,6 +21535,86 @@
   "note": "",
   "lesson": "rect",
   "kinds": "LHLH"
+ },
+ {
+  "id": "IBM-trend-2022-10-21",
+  "symbol": "US:IBM",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-03-04",
+  "decision": "2022-10-21",
+  "pivots": [
+   "2022-08-19",
+   "2022-09-30",
+   "2022-10-05",
+   "2022-10-13"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "IBM-trend-2023-08-28",
+  "symbol": "US:IBM",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-01-06",
+  "decision": "2023-08-28",
+  "pivots": [
+   "2023-06-16",
+   "2023-06-23",
+   "2023-08-09",
+   "2023-08-18"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "IBM-trend-2025-12-09",
+  "symbol": "US:IBM",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-04-22",
+  "decision": "2025-12-09",
+  "pivots": [
+   "2025-10-28",
+   "2025-11-04",
+   "2025-11-12",
+   "2025-11-19"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "IBM-trend-2026-09-03",
+  "symbol": "US:IBM",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2026-01-14",
+  "decision": "2026-09-03",
+  "pivots": [
+   "2026-06-02",
+   "2026-06-18",
+   "2026-07-07",
+   "2026-07-23"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
  },
  {
   "id": "IBM-tri-asc-2022-05-17",
@@ -19436,6 +22196,66 @@
   "kinds": ""
  },
  {
+  "id": "INTC-trend-2023-12-05",
+  "symbol": "US:INTC",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-04-18",
+  "decision": "2023-12-05",
+  "pivots": [
+   "2023-09-26",
+   "2023-10-12",
+   "2023-10-26",
+   "2023-11-29"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "INTC-trend-2025-07-25",
+  "symbol": "US:INTC",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-12-02",
+  "decision": "2025-07-25",
+  "pivots": [
+   "2025-05-30",
+   "2025-06-10",
+   "2025-06-13",
+   "2025-07-10"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "INTC-trend-2026-08-31",
+  "symbol": "US:INTC",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2026-01-09",
+  "decision": "2026-08-31",
+  "pivots": [
+   "2026-06-05",
+   "2026-06-30",
+   "2026-07-29",
+   "2026-08-13"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "INTC-tri-asc-2023-07-31",
   "symbol": "US:INTC",
   "pattern": "tri_asc",
@@ -19832,6 +22652,66 @@
   "reviewed": false,
   "note": "",
   "lesson": "rect",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "JNJ-trend-2022-12-15",
+  "symbol": "US:JNJ",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-04-28",
+  "decision": "2022-12-15",
+  "pivots": [
+   "2022-06-27",
+   "2022-10-07",
+   "2022-10-28",
+   "2022-11-11"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "JNJ-trend-2024-12-10",
+  "symbol": "US:JNJ",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-04-23",
+  "decision": "2024-12-10",
+  "pivots": [
+   "2024-10-04",
+   "2024-10-15",
+   "2024-11-14",
+   "2024-11-27"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "JNJ-trend-2026-08-17",
+  "symbol": "US:JNJ",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-12-24",
+  "decision": "2026-08-17",
+  "pivots": [
+   "2026-06-22",
+   "2026-07-07",
+   "2026-07-21",
+   "2026-07-28"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
   "kinds": "LHLH"
  },
  {
@@ -20424,6 +23304,66 @@
   "note": "",
   "lesson": "double",
   "kinds": ""
+ },
+ {
+  "id": "JPM-trend-2022-10-20",
+  "symbol": "US:JPM",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-03-03",
+  "decision": "2022-10-20",
+  "pivots": [
+   "2022-09-12",
+   "2022-09-29",
+   "2022-10-04",
+   "2022-10-12"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "JPM-trend-2025-01-23",
+  "symbol": "US:JPM",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-06-03",
+  "decision": "2025-01-23",
+  "pivots": [
+   "2024-08-30",
+   "2024-09-10",
+   "2024-11-25",
+   "2024-12-18"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "JPM-trend-2026-06-03",
+  "symbol": "US:JPM",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-10-13",
+  "decision": "2026-06-03",
+  "pivots": [
+   "2026-02-09",
+   "2026-03-12",
+   "2026-04-21",
+   "2026-05-20"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
  },
  {
   "id": "JPM-tri-asc-2023-02-22",
@@ -21019,6 +23959,66 @@
   "kinds": ""
  },
  {
+  "id": "KO-trend-2023-01-03",
+  "symbol": "US:KO",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-05-13",
+  "decision": "2023-01-03",
+  "pivots": [
+   "2022-07-21",
+   "2022-08-19",
+   "2022-10-10",
+   "2022-12-13"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "KO-trend-2024-12-18",
+  "symbol": "US:KO",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-05-01",
+  "decision": "2024-12-18",
+  "pivots": [
+   "2024-10-08",
+   "2024-10-15",
+   "2024-11-15",
+   "2024-11-27"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "KO-trend-2025-12-26",
+  "symbol": "US:KO",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-05-08",
+  "decision": "2025-12-26",
+  "pivots": [
+   "2025-09-29",
+   "2025-10-22",
+   "2025-11-03",
+   "2025-12-01"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "KO-tri-asc-2024-01-25",
   "symbol": "US:KO",
   "pattern": "tri_asc",
@@ -21493,6 +24493,86 @@
   "kinds": ""
  },
  {
+  "id": "MCD-trend-2022-11-10",
+  "symbol": "US:MCD",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-03-24",
+  "decision": "2022-11-10",
+  "pivots": [
+   "2022-08-17",
+   "2022-08-30",
+   "2022-09-12",
+   "2022-09-30"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "MCD-trend-2024-06-14",
+  "symbol": "US:MCD",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-10-25",
+  "decision": "2024-06-14",
+  "pivots": [
+   "2024-04-30",
+   "2024-05-13",
+   "2024-05-29",
+   "2024-06-04"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "MCD-trend-2025-07-25",
+  "symbol": "US:MCD",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-12-02",
+  "decision": "2025-07-25",
+  "pivots": [
+   "2025-04-25",
+   "2025-05-12",
+   "2025-05-20",
+   "2025-06-26"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "MCD-trend-2026-04-10",
+  "symbol": "US:MCD",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-08-20",
+  "decision": "2026-04-10",
+  "pivots": [
+   "2025-11-10",
+   "2025-12-18",
+   "2026-01-06",
+   "2026-03-02"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "MCD-tri-asc-2023-07-21",
   "symbol": "US:MCD",
   "pattern": "tri_asc",
@@ -21868,6 +24948,86 @@
   "reviewed": false,
   "note": "",
   "lesson": "rect",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "META-trend-2022-11-08",
+  "symbol": "US:META",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-03-22",
+  "decision": "2022-11-08",
+  "pivots": [
+   "2022-07-28",
+   "2022-08-11",
+   "2022-10-13",
+   "2022-10-25"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "META-trend-2023-10-27",
+  "symbol": "US:META",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-03-10",
+  "decision": "2023-10-27",
+  "pivots": [
+   "2023-08-25",
+   "2023-09-14",
+   "2023-09-27",
+   "2023-10-12"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "META-trend-2025-07-23",
+  "symbol": "US:META",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-11-27",
+  "decision": "2025-07-23",
+  "pivots": [
+   "2025-04-07",
+   "2025-04-09",
+   "2025-04-21",
+   "2025-06-30"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "META-trend-2026-07-14",
+  "symbol": "US:META",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2025-11-19",
+  "decision": "2026-07-14",
+  "pivots": [
+   "2026-06-04",
+   "2026-06-11",
+   "2026-06-16",
+   "2026-06-25"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
   "kinds": "HLHL"
  },
  {
@@ -22411,6 +25571,66 @@
   "kinds": "HLHL"
  },
  {
+  "id": "MMM-trend-2023-12-01",
+  "symbol": "US:MMM",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-04-14",
+  "decision": "2023-12-01",
+  "pivots": [
+   "2023-07-27",
+   "2023-08-23",
+   "2023-09-12",
+   "2023-10-23"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "MMM-trend-2025-05-19",
+  "symbol": "US:MMM",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-09-26",
+  "decision": "2025-05-19",
+  "pivots": [
+   "2025-03-25",
+   "2025-04-07",
+   "2025-04-09",
+   "2025-04-21"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "MMM-trend-2026-02-11",
+  "symbol": "US:MMM",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2025-06-24",
+  "decision": "2026-02-11",
+  "pivots": [
+   "2026-01-15",
+   "2026-01-20",
+   "2026-01-23",
+   "2026-02-02"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "MMM-tri-asc-2023-06-06",
   "symbol": "US:MMM",
   "pattern": "tri_asc",
@@ -22888,6 +26108,66 @@
   "reviewed": false,
   "note": "",
   "lesson": "rect",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "MRK-trend-2023-08-08",
+  "symbol": "US:MRK",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-12-15",
+  "decision": "2023-08-08",
+  "pivots": [
+   "2023-06-07",
+   "2023-06-30",
+   "2023-07-17",
+   "2023-07-21"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "MRK-trend-2025-05-02",
+  "symbol": "US:MRK",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-09-11",
+  "decision": "2025-05-02",
+  "pivots": [
+   "2025-02-03",
+   "2025-02-18",
+   "2025-03-07",
+   "2025-04-16"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "MRK-trend-2026-09-28",
+  "symbol": "US:MRK",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2026-02-06",
+  "decision": "2026-09-28",
+  "pivots": [
+   "2026-07-28",
+   "2026-08-04",
+   "2026-08-25",
+   "2026-09-15"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
   "kinds": "HLHL"
  },
  {
@@ -23466,6 +26746,66 @@
   "kinds": ""
  },
  {
+  "id": "MSFT-trend-2023-06-12",
+  "symbol": "US:MSFT",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-10-20",
+  "decision": "2023-06-12",
+  "pivots": [
+   "2023-03-02",
+   "2023-04-06",
+   "2023-04-25",
+   "2023-06-05"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "MSFT-trend-2024-12-20",
+  "symbol": "US:MSFT",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-05-03",
+  "decision": "2024-12-20",
+  "pivots": [
+   "2024-10-08",
+   "2024-10-30",
+   "2024-11-04",
+   "2024-12-12"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "MSFT-trend-2026-01-26",
+  "symbol": "US:MSFT",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2025-06-05",
+  "decision": "2026-01-26",
+  "pivots": [
+   "2025-10-28",
+   "2025-11-25",
+   "2025-12-02",
+   "2026-01-21"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "MSFT-tri-asc-2026-09-10",
   "symbol": "US:MSFT",
   "pattern": "tri_asc",
@@ -24012,6 +27352,86 @@
   "kinds": ""
  },
  {
+  "id": "NKE-trend-2023-02-28",
+  "symbol": "US:NKE",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2022-07-11",
+  "decision": "2023-02-28",
+  "pivots": [
+   "2022-12-20",
+   "2023-01-13",
+   "2023-01-24",
+   "2023-02-02"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "NKE-trend-2023-12-20",
+  "symbol": "US:NKE",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-05-03",
+  "decision": "2023-12-20",
+  "pivots": [
+   "2023-10-24",
+   "2023-10-27",
+   "2023-11-08",
+   "2023-11-13"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "NKE-trend-2026-01-27",
+  "symbol": "US:NKE",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2025-06-06",
+  "decision": "2026-01-27",
+  "pivots": [
+   "2025-11-13",
+   "2025-11-20",
+   "2025-12-12",
+   "2025-12-23"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "NKE-trend-2026-10-19",
+  "symbol": "US:NKE",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2026-03-02",
+  "decision": "2026-10-19",
+  "pivots": [
+   "2026-06-12",
+   "2026-06-26",
+   "2026-07-02",
+   "2026-10-02"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "NKE-tri-asc-2025-08-25",
   "symbol": "US:NKE",
   "pattern": "tri_asc",
@@ -24509,6 +27929,86 @@
   "kinds": ""
  },
  {
+  "id": "NVDA-trend-2022-11-02",
+  "symbol": "US:NVDA",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-03-16",
+  "decision": "2022-11-02",
+  "pivots": [
+   "2022-08-15",
+   "2022-09-29",
+   "2022-10-06",
+   "2022-10-13"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "NVDA-trend-2023-11-14",
+  "symbol": "US:NVDA",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2023-03-28",
+  "decision": "2023-11-14",
+  "pivots": [
+   "2023-08-30",
+   "2023-09-21",
+   "2023-10-12",
+   "2023-10-31"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "NVDA-trend-2025-06-17",
+  "symbol": "US:NVDA",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-10-24",
+  "decision": "2025-06-17",
+  "pivots": [
+   "2025-03-17",
+   "2025-04-07",
+   "2025-04-09",
+   "2025-04-21"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "NVDA-trend-2026-05-13",
+  "symbol": "US:NVDA",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-09-23",
+  "decision": "2026-05-13",
+  "pivots": [
+   "2026-02-25",
+   "2026-03-30",
+   "2026-04-27",
+   "2026-05-04"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "NVDA-tri-asc-2022-08-09",
   "symbol": "US:NVDA",
   "pattern": "tri_asc",
@@ -24951,6 +28451,86 @@
   "reviewed": true,
   "note": "人工檢查（2026-12-03，矩形課，規則版本 2026.12-2 的圖）",
   "lesson": "rect",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "ORCL-trend-2022-12-05",
+  "symbol": "US:ORCL",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2022-04-18",
+  "decision": "2022-12-05",
+  "pivots": [
+   "2022-09-29",
+   "2022-10-05",
+   "2022-10-11",
+   "2022-12-01"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "ORCL-trend-2024-06-27",
+  "symbol": "US:ORCL",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-11-06",
+  "decision": "2024-06-27",
+  "pivots": [
+   "2024-03-21",
+   "2024-04-25",
+   "2024-05-23",
+   "2024-05-31"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "ORCL-trend-2025-03-27",
+  "symbol": "US:ORCL",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-08-06",
+  "decision": "2025-03-27",
+  "pivots": [
+   "2025-01-22",
+   "2025-01-27",
+   "2025-02-18",
+   "2025-03-11"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "ORCL-trend-2026-07-22",
+  "symbol": "US:ORCL",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2025-11-28",
+  "decision": "2026-07-22",
+  "pivots": [
+   "2026-04-10",
+   "2026-04-22",
+   "2026-04-30",
+   "2026-06-01"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
   "kinds": "LHLH"
  },
  {
@@ -25506,6 +29086,66 @@
   "kinds": ""
  },
  {
+  "id": "PFE-trend-2023-05-08",
+  "symbol": "US:PFE",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2022-09-16",
+  "decision": "2023-05-08",
+  "pivots": [
+   "2023-03-10",
+   "2023-04-05",
+   "2023-04-27",
+   "2023-05-02"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "PFE-trend-2024-08-12",
+  "symbol": "US:PFE",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-12-20",
+  "decision": "2024-08-12",
+  "pivots": [
+   "2024-05-29",
+   "2024-06-04",
+   "2024-06-17",
+   "2024-07-30"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "PFE-trend-2026-03-20",
+  "symbol": "US:PFE",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-07-31",
+  "decision": "2026-03-20",
+  "pivots": [
+   "2026-01-27",
+   "2026-02-03",
+   "2026-02-11",
+   "2026-03-05"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "PFE-tri-asc-2022-04-04",
   "symbol": "US:PFE",
   "pattern": "tri_asc",
@@ -25986,6 +29626,86 @@
   "kinds": "HLHL"
  },
  {
+  "id": "PG-trend-2023-01-13",
+  "symbol": "US:PG",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-05-25",
+  "decision": "2023-01-13",
+  "pivots": [
+   "2022-07-29",
+   "2022-08-19",
+   "2022-10-10",
+   "2022-12-28"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "PG-trend-2024-06-27",
+  "symbol": "US:PG",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-11-06",
+  "decision": "2024-06-27",
+  "pivots": [
+   "2024-03-28",
+   "2024-04-19",
+   "2024-05-21",
+   "2024-05-29"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "PG-trend-2025-05-07",
+  "symbol": "US:PG",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-09-16",
+  "decision": "2025-05-07",
+  "pivots": [
+   "2025-03-25",
+   "2025-04-03",
+   "2025-04-09",
+   "2025-04-17"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "PG-trend-2026-04-01",
+  "symbol": "US:PG",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2025-08-12",
+  "decision": "2026-04-01",
+  "pivots": [
+   "2026-01-07",
+   "2026-02-12",
+   "2026-02-18",
+   "2026-02-27"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
   "id": "PG-tri-asc-2022-07-21",
   "symbol": "US:PG",
   "pattern": "tri_asc",
@@ -26418,6 +30138,86 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "T-trend-2023-07-27",
+  "symbol": "US:T",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-12-05",
+  "decision": "2023-07-27",
+  "pivots": [
+   "2023-06-01",
+   "2023-06-02",
+   "2023-07-05",
+   "2023-07-18"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "T-trend-2024-05-08",
+  "symbol": "US:T",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2023-09-19",
+  "decision": "2024-05-08",
+  "pivots": [
+   "2024-02-01",
+   "2024-02-22",
+   "2024-04-04",
+   "2024-04-16"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "T-trend-2025-01-22",
+  "symbol": "US:T",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-05-31",
+  "decision": "2025-01-22",
+  "pivots": [
+   "2024-10-18",
+   "2024-10-23",
+   "2024-12-03",
+   "2025-01-14"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "T-trend-2026-10-05",
+  "symbol": "US:T",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2026-02-13",
+  "decision": "2026-10-05",
+  "pivots": [
+   "2026-08-05",
+   "2026-09-02",
+   "2026-09-09",
+   "2026-09-15"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "T-tri-asc-2022-04-21",
@@ -26859,6 +30659,86 @@
   "kinds": ""
  },
  {
+  "id": "TSLA-trend-2023-06-07",
+  "symbol": "US:TSLA",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-10-17",
+  "decision": "2023-06-07",
+  "pivots": [
+   "2023-02-16",
+   "2023-03-13",
+   "2023-03-31",
+   "2023-04-27"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "TSLA-trend-2024-07-08",
+  "symbol": "US:TSLA",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-11-14",
+  "decision": "2024-07-08",
+  "pivots": [
+   "2024-03-26",
+   "2024-04-22",
+   "2024-04-29",
+   "2024-06-11"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "TSLA-trend-2025-05-16",
+  "symbol": "US:TSLA",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2024-09-25",
+  "decision": "2025-05-16",
+  "pivots": [
+   "2025-01-17",
+   "2025-03-11",
+   "2025-03-27",
+   "2025-04-07"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "TSLA-trend-2026-08-26",
+  "symbol": "US:TSLA",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2026-01-06",
+  "decision": "2026-08-26",
+  "pivots": [
+   "2026-05-27",
+   "2026-06-26",
+   "2026-07-01",
+   "2026-07-29"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
   "id": "TSLA-tri-asc-2024-10-23",
   "symbol": "US:TSLA",
   "pattern": "tri_asc",
@@ -27260,6 +31140,66 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "VZ-trend-2023-05-09",
+  "symbol": "US:VZ",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2022-09-19",
+  "decision": "2023-05-09",
+  "pivots": [
+   "2023-03-17",
+   "2023-04-06",
+   "2023-04-25",
+   "2023-05-01"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "VZ-trend-2024-01-16",
+  "symbol": "US:VZ",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2023-05-25",
+  "decision": "2024-01-16",
+  "pivots": [
+   "2023-12-06",
+   "2023-12-13",
+   "2024-01-05",
+   "2024-01-11"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "VZ-trend-2025-11-05",
+  "symbol": "US:VZ",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2025-03-19",
+  "decision": "2025-11-05",
+  "pivots": [
+   "2025-07-18",
+   "2025-08-20",
+   "2025-10-23",
+   "2025-10-29"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "VZ-tri-asc-2023-09-01",
@@ -27757,6 +31697,86 @@
   "note": "",
   "lesson": "double",
   "kinds": ""
+ },
+ {
+  "id": "WMT-trend-2022-11-30",
+  "symbol": "US:WMT",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2022-04-12",
+  "decision": "2022-11-30",
+  "pivots": [
+   "2022-08-17",
+   "2022-08-29",
+   "2022-09-12",
+   "2022-10-07"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "WMT-trend-2024-04-30",
+  "symbol": "US:WMT",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2023-09-11",
+  "decision": "2024-04-30",
+  "pivots": [
+   "2024-02-21",
+   "2024-03-21",
+   "2024-04-02",
+   "2024-04-11"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "WMT-trend-2025-05-20",
+  "symbol": "US:WMT",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2024-09-27",
+  "decision": "2025-05-20",
+  "pivots": [
+   "2025-04-02",
+   "2025-04-07",
+   "2025-05-05",
+   "2025-05-15"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "WMT-trend-2026-10-01",
+  "symbol": "US:WMT",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2026-02-11",
+  "decision": "2026-10-01",
+  "pivots": [
+   "2026-08-04",
+   "2026-08-19",
+   "2026-08-21",
+   "2026-09-23"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "WMT-tri-desc-2022-02-16",
@@ -28347,6 +32367,106 @@
   "note": "",
   "lesson": "double",
   "kinds": ""
+ },
+ {
+  "id": "XOM-trend-2023-03-16",
+  "symbol": "US:XOM",
+  "pattern": "trend",
+  "kind": "up_broken",
+  "start": "2022-07-27",
+  "decision": "2023-03-16",
+  "pivots": [
+   "2022-12-07",
+   "2023-01-23",
+   "2023-01-24",
+   "2023-02-10"
+  ],
+  "status": "上升趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "XOM-trend-2024-04-04",
+  "symbol": "US:XOM",
+  "pattern": "trend",
+  "kind": "down_broken",
+  "start": "2023-08-15",
+  "decision": "2024-04-04",
+  "pivots": [
+   "2023-10-19",
+   "2023-12-12",
+   "2024-01-04",
+   "2024-01-22"
+  ],
+  "status": "下降趨勢被破壞",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "XOM-trend-2025-02-04",
+  "symbol": "US:XOM",
+  "pattern": "trend",
+  "kind": "down",
+  "start": "2024-06-13",
+  "decision": "2025-02-04",
+  "pivots": [
+   "2024-11-01",
+   "2024-11-22",
+   "2024-12-20",
+   "2025-01-17"
+  ],
+  "status": "下降趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "XOM-trend-2025-12-08",
+  "symbol": "US:XOM",
+  "pattern": "trend",
+  "kind": "up",
+  "start": "2025-04-21",
+  "decision": "2025-12-08",
+  "pivots": [
+   "2025-09-08",
+   "2025-09-26",
+   "2025-10-16",
+   "2025-11-11"
+  ],
+  "status": "上升趨勢",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "XOM-trend-2026-10-02",
+  "symbol": "US:XOM",
+  "pattern": "trend",
+  "kind": "range",
+  "start": "2026-02-12",
+  "decision": "2026-10-02",
+  "pivots": [
+   "2026-08-04",
+   "2026-08-20",
+   "2026-08-28",
+   "2026-09-15"
+  ],
+  "status": "盤整",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.1 趨勢）",
+  "lesson": "trend",
+  "kinds": "LHLH"
  },
  {
   "id": "XOM-tri-asc-2023-01-23",
