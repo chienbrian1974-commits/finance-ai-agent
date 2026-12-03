@@ -515,6 +515,78 @@
   "kinds": "LHLH"
  },
  {
+  "id": "1101-zone-2022-11-29",
+  "symbol": "TW:1101",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-03-28",
+  "decision": "2022-11-29",
+  "pivots": [
+   "2022-06-20",
+   "2022-11-17"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "1101-zone-2023-12-15",
+  "symbol": "TW:1101",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-04-12",
+  "decision": "2023-12-15",
+  "pivots": [
+   "2023-09-14",
+   "2023-11-28"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "1101-zone-2025-05-08",
+  "symbol": "TW:1101",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-08-20",
+  "decision": "2025-05-08",
+  "pivots": [
+   "2025-04-08",
+   "2025-04-22"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "1101-zone-2026-06-10",
+  "symbol": "TW:1101",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-09-22",
+  "decision": "2026-06-10",
+  "pivots": [
+   "2025-12-01",
+   "2026-05-28"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
   "id": "1216-bottom-2025-12-15",
   "symbol": "TW:1216",
   "pattern": "double_bottom",
@@ -1122,6 +1194,82 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "1216-zone-2023-02-20",
+  "symbol": "TW:1216",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-06-10",
+  "decision": "2023-02-20",
+  "pivots": [
+   "2022-07-19",
+   "2022-07-21",
+   "2022-08-04",
+   "2022-10-20"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LLLL"
+ },
+ {
+  "id": "1216-zone-2023-11-01",
+  "symbol": "TW:1216",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-02-20",
+  "decision": "2023-11-01",
+  "pivots": [
+   "2023-08-10",
+   "2023-10-11"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "1216-zone-2025-12-05",
+  "symbol": "TW:1216",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-03-31",
+  "decision": "2025-12-05",
+  "pivots": [
+   "2025-05-20",
+   "2025-09-10",
+   "2025-10-27"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "1216-zone-2026-09-22",
+  "symbol": "TW:1216",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2026-01-08",
+  "decision": "2026-09-22",
+  "pivots": [
+   "2026-02-23",
+   "2026-07-23",
+   "2026-08-04"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
  },
  {
   "id": "1301-bottom-2022-09-28",
@@ -1752,6 +1900,63 @@
   "kinds": "HLHL"
  },
  {
+  "id": "1301-zone-2023-04-21",
+  "symbol": "TW:1301",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-08-04",
+  "decision": "2023-04-21",
+  "pivots": [
+   "2022-08-22",
+   "2023-04-17"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "1301-zone-2025-04-30",
+  "symbol": "TW:1301",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-08-13",
+  "decision": "2025-04-30",
+  "pivots": [
+   "2025-01-13",
+   "2025-04-09"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "1301-zone-2026-09-15",
+  "symbol": "TW:1301",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-12-31",
+  "decision": "2026-09-15",
+  "pivots": [
+   "2026-01-28",
+   "2026-03-02",
+   "2026-06-03",
+   "2026-06-29",
+   "2026-08-04"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHLL"
+ },
+ {
   "id": "1303-flag-bear-2022-09-27",
   "symbol": "TW:1303",
   "pattern": "flag_bear",
@@ -2249,6 +2454,80 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "1303-zone-2022-11-14",
+  "symbol": "TW:1303",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-03-11",
+  "decision": "2022-11-14",
+  "pivots": [
+   "2022-05-31",
+   "2022-06-27"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "1303-zone-2024-04-17",
+  "symbol": "TW:1303",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-08-02",
+  "decision": "2024-04-17",
+  "pivots": [
+   "2024-01-19",
+   "2024-04-10"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "1303-zone-2025-07-03",
+  "symbol": "TW:1303",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-10-18",
+  "decision": "2025-07-03",
+  "pivots": [
+   "2025-04-09",
+   "2025-06-02"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "1303-zone-2026-04-24",
+  "symbol": "TW:1303",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-08-07",
+  "decision": "2026-04-24",
+  "pivots": [
+   "2025-12-04",
+   "2026-01-09",
+   "2026-02-02",
+   "2026-03-24"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHLL"
  },
  {
   "id": "2002-bottom-2024-02-15",
@@ -2853,6 +3132,65 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2002-zone-2023-05-30",
+  "symbol": "TW:2002",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-09-12",
+  "decision": "2023-05-30",
+  "pivots": [
+   "2023-03-02",
+   "2023-05-23"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "2002-zone-2024-05-24",
+  "symbol": "TW:2002",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-09-08",
+  "decision": "2024-05-24",
+  "pivots": [
+   "2023-11-06",
+   "2024-01-29",
+   "2024-02-20",
+   "2024-05-20"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHH"
+ },
+ {
+  "id": "2002-zone-2026-02-02",
+  "symbol": "TW:2002",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-05-28",
+  "decision": "2026-02-02",
+  "pivots": [
+   "2025-09-03",
+   "2025-10-17",
+   "2025-12-03",
+   "2025-12-15",
+   "2025-12-29"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHHHH"
+ },
+ {
   "id": "2105-flag-bear-2024-11-05",
   "symbol": "TW:2105",
   "pattern": "flag_bear",
@@ -3336,6 +3674,79 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2105-zone-2023-02-16",
+  "symbol": "TW:2105",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-06-08",
+  "decision": "2023-02-16",
+  "pivots": [
+   "2022-12-05",
+   "2023-01-30"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "2105-zone-2024-04-25",
+  "symbol": "TW:2105",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-08-11",
+  "decision": "2024-04-25",
+  "pivots": [
+   "2023-11-29",
+   "2023-12-21",
+   "2024-03-25"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHL"
+ },
+ {
+  "id": "2105-zone-2025-03-18",
+  "symbol": "TW:2105",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-07-01",
+  "decision": "2025-03-18",
+  "pivots": [
+   "2024-08-01",
+   "2025-01-02"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "2105-zone-2026-08-26",
+  "symbol": "TW:2105",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-12-10",
+  "decision": "2026-08-26",
+  "pivots": [
+   "2026-05-05",
+   "2026-06-24"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
   "id": "2207-flag-bull-2022-07-07",
   "symbol": "TW:2207",
   "pattern": "flag_bull",
@@ -3798,6 +4209,84 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2207-zone-2023-09-25",
+  "symbol": "TW:2207",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2023-01-05",
+  "decision": "2023-09-25",
+  "pivots": [
+   "2023-02-01",
+   "2023-04-19"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "2207-zone-2024-09-19",
+  "symbol": "TW:2207",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-01-04",
+  "decision": "2024-09-19",
+  "pivots": [
+   "2024-01-19",
+   "2024-03-20",
+   "2024-07-02",
+   "2024-08-08",
+   "2024-09-09"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLLL"
+ },
+ {
+  "id": "2207-zone-2025-08-12",
+  "symbol": "TW:2207",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-11-27",
+  "decision": "2025-08-12",
+  "pivots": [
+   "2024-12-20",
+   "2025-01-13",
+   "2025-04-08",
+   "2025-07-04",
+   "2025-07-24"
+  ],
+  "status": "壓力／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLHHH"
+ },
+ {
+  "id": "2207-zone-2026-05-05",
+  "symbol": "TW:2207",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-08-15",
+  "decision": "2026-05-05",
+  "pivots": [
+   "2026-03-17",
+   "2026-04-16"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
  },
  {
   "id": "2303-flag-bear-2024-02-20",
@@ -4312,6 +4801,61 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2303-zone-2023-05-30",
+  "symbol": "TW:2303",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-09-12",
+  "decision": "2023-05-30",
+  "pivots": [
+   "2023-04-26",
+   "2023-05-15"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "2303-zone-2025-06-16",
+  "symbol": "TW:2303",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-09-26",
+  "decision": "2025-06-16",
+  "pivots": [
+   "2024-11-06",
+   "2024-12-24",
+   "2025-06-09"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHL"
+ },
+ {
+  "id": "2303-zone-2026-10-08",
+  "symbol": "TW:2303",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2026-01-22",
+  "decision": "2026-10-08",
+  "pivots": [
+   "2026-07-16",
+   "2026-09-22"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
  },
  {
   "id": "2308-bottom-2022-07-06",
@@ -4887,6 +5431,61 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2308-zone-2023-12-15",
+  "symbol": "TW:2308",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-04-12",
+  "decision": "2023-12-15",
+  "pivots": [
+   "2023-09-22",
+   "2023-11-29"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "2308-zone-2024-11-07",
+  "symbol": "TW:2308",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-02-27",
+  "decision": "2024-11-07",
+  "pivots": [
+   "2024-03-25",
+   "2024-09-09",
+   "2024-10-07"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
+  "id": "2308-zone-2025-12-30",
+  "symbol": "TW:2308",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-04-24",
+  "decision": "2025-12-30",
+  "pivots": [
+   "2025-11-19",
+   "2025-12-18"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
   "id": "2317-bottom-2022-04-27",
   "symbol": "TW:2317",
   "pattern": "double_bottom",
@@ -5439,6 +6038,62 @@
   "note": "人工檢查（2026-12-02，楔形課，規則版本 2026.12-2 的圖）",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2317-zone-2023-04-28",
+  "symbol": "TW:2317",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-08-11",
+  "decision": "2023-04-28",
+  "pivots": [
+   "2022-09-08",
+   "2023-03-07",
+   "2023-03-24"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHH"
+ },
+ {
+  "id": "2317-zone-2025-02-21",
+  "symbol": "TW:2317",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-06-06",
+  "decision": "2025-02-21",
+  "pivots": [
+   "2024-08-20",
+   "2025-01-07"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "2317-zone-2026-08-12",
+  "symbol": "TW:2317",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-11-26",
+  "decision": "2026-08-12",
+  "pivots": [
+   "2026-01-07",
+   "2026-07-14",
+   "2026-07-30"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
  },
  {
   "id": "2330-bottom-2023-04-27",
@@ -6168,6 +6823,43 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2330-zone-2023-05-31",
+  "symbol": "TW:2330",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-09-13",
+  "decision": "2023-05-31",
+  "pivots": [
+   "2023-02-14",
+   "2023-03-23"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "2330-zone-2026-08-07",
+  "symbol": "TW:2330",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-11-21",
+  "decision": "2026-08-07",
+  "pivots": [
+   "2026-05-20",
+   "2026-06-11",
+   "2026-07-29"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
   "id": "2357-flag-bear-2022-02-17",
   "symbol": "TW:2357",
   "pattern": "flag_bear",
@@ -6694,6 +7386,63 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2357-zone-2023-10-25",
+  "symbol": "TW:2357",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-02-13",
+  "decision": "2023-10-25",
+  "pivots": [
+   "2023-07-27",
+   "2023-08-04",
+   "2023-09-22"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "2357-zone-2025-03-28",
+  "symbol": "TW:2357",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-07-11",
+  "decision": "2025-03-28",
+  "pivots": [
+   "2024-09-25",
+   "2025-01-15",
+   "2025-03-12"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
+  "id": "2357-zone-2026-05-11",
+  "symbol": "TW:2357",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-08-21",
+  "decision": "2026-05-11",
+  "pivots": [
+   "2025-09-12",
+   "2025-10-14",
+   "2025-10-29"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
   "id": "2382-bottom-2022-07-07",
   "symbol": "TW:2382",
   "pattern": "double_bottom",
@@ -7218,6 +7967,62 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2382-zone-2023-01-04",
+  "symbol": "TW:2382",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-05-05",
+  "decision": "2023-01-04",
+  "pivots": [
+   "2022-07-06",
+   "2022-11-22",
+   "2022-12-21"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "2382-zone-2025-01-20",
+  "symbol": "TW:2382",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-05-14",
+  "decision": "2025-01-20",
+  "pivots": [
+   "2024-05-29",
+   "2024-06-25",
+   "2025-01-06"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLH"
+ },
+ {
+  "id": "2382-zone-2026-03-11",
+  "symbol": "TW:2382",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-06-25",
+  "decision": "2026-03-11",
+  "pivots": [
+   "2025-12-09",
+   "2026-03-03"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
   "id": "2395-flag-bear-2022-11-15",
   "symbol": "TW:2395",
   "pattern": "flag_bear",
@@ -7701,6 +8506,62 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2395-zone-2023-02-07",
+  "symbol": "TW:2395",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-05-27",
+  "decision": "2023-02-07",
+  "pivots": [
+   "2022-09-13",
+   "2023-01-12"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "2395-zone-2024-05-10",
+  "symbol": "TW:2395",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-08-25",
+  "decision": "2024-05-10",
+  "pivots": [
+   "2023-09-11",
+   "2023-09-21",
+   "2023-10-11",
+   "2024-01-19"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLL"
+ },
+ {
+  "id": "2395-zone-2025-06-02",
+  "symbol": "TW:2395",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-09-11",
+  "decision": "2025-06-02",
+  "pivots": [
+   "2024-11-25",
+   "2025-05-13"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
  },
  {
   "id": "2409-flag-bear-2022-08-24",
@@ -8248,6 +9109,65 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2409-zone-2024-10-17",
+  "symbol": "TW:2409",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-01-29",
+  "decision": "2024-10-17",
+  "pivots": [
+   "2024-04-30",
+   "2024-05-22",
+   "2024-09-26"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "2409-zone-2025-08-27",
+  "symbol": "TW:2409",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-12-12",
+  "decision": "2025-08-27",
+  "pivots": [
+   "2025-06-23",
+   "2025-07-22",
+   "2025-08-04"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "2409-zone-2026-07-17",
+  "symbol": "TW:2409",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-10-31",
+  "decision": "2026-07-17",
+  "pivots": [
+   "2026-01-08",
+   "2026-01-20",
+   "2026-02-25",
+   "2026-03-12",
+   "2026-05-04"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HHHHL"
+ },
+ {
   "id": "2412-bottom-2026-05-27",
   "symbol": "TW:2412",
   "pattern": "double_bottom",
@@ -8708,6 +9628,60 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2412-zone-2023-03-02",
+  "symbol": "TW:2412",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-06-20",
+  "decision": "2023-03-02",
+  "pivots": [
+   "2022-10-31",
+   "2023-02-01"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "2412-zone-2023-12-15",
+  "symbol": "TW:2412",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-04-12",
+  "decision": "2023-12-15",
+  "pivots": [
+   "2023-05-25",
+   "2023-12-06"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "2412-zone-2024-11-01",
+  "symbol": "TW:2412",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-02-21",
+  "decision": "2024-11-01",
+  "pivots": [
+   "2024-04-19",
+   "2024-07-12"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
  },
  {
   "id": "2454-bottom-2025-06-23",
@@ -9320,6 +10294,63 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2454-zone-2023-09-15",
+  "symbol": "TW:2454",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-12-27",
+  "decision": "2023-09-15",
+  "pivots": [
+   "2023-03-01",
+   "2023-03-23",
+   "2023-06-20",
+   "2023-08-02"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHH"
+ },
+ {
+  "id": "2454-zone-2024-11-14",
+  "symbol": "TW:2454",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-03-06",
+  "decision": "2024-11-14",
+  "pivots": [
+   "2024-07-05",
+   "2024-10-21",
+   "2024-11-07"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHH"
+ },
+ {
+  "id": "2454-zone-2025-09-10",
+  "symbol": "TW:2454",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-12-26",
+  "decision": "2025-09-10",
+  "pivots": [
+   "2025-01-14",
+   "2025-08-21"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
   "id": "2474-flag-bull-2026-05-08",
   "symbol": "TW:2474",
   "pattern": "flag_bull",
@@ -9672,6 +10703,65 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "2474-zone-2023-07-28",
+  "symbol": "TW:2474",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-11-09",
+  "decision": "2023-07-28",
+  "pivots": [
+   "2023-02-23",
+   "2023-03-27",
+   "2023-07-19"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "2474-zone-2024-08-13",
+  "symbol": "TW:2474",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-11-28",
+  "decision": "2024-08-13",
+  "pivots": [
+   "2024-03-26",
+   "2024-04-16",
+   "2024-07-19"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "2474-zone-2026-06-04",
+  "symbol": "TW:2474",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-09-16",
+  "decision": "2026-06-04",
+  "pivots": [
+   "2025-11-14",
+   "2025-12-24",
+   "2026-01-14",
+   "2026-04-17",
+   "2026-05-27"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHHH"
  },
  {
   "id": "2603-bottom-2024-08-05",
@@ -10203,6 +11293,62 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2603-zone-2023-04-14",
+  "symbol": "TW:2603",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-07-28",
+  "decision": "2023-04-14",
+  "pivots": [
+   "2022-10-05",
+   "2023-03-23"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "2603-zone-2025-07-07",
+  "symbol": "TW:2603",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-10-22",
+  "decision": "2025-07-07",
+  "pivots": [
+   "2025-03-13",
+   "2025-03-18",
+   "2025-06-09"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHL"
+ },
+ {
+  "id": "2603-zone-2026-04-08",
+  "symbol": "TW:2603",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-07-21",
+  "decision": "2026-04-08",
+  "pivots": [
+   "2025-10-21",
+   "2026-01-19",
+   "2026-02-02"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
   "id": "2801-flag-bull-2024-09-09",
   "symbol": "TW:2801",
   "pattern": "flag_bull",
@@ -10721,6 +11867,61 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "2801-zone-2022-11-17",
+  "symbol": "TW:2801",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-03-16",
+  "decision": "2022-11-17",
+  "pivots": [
+   "2022-05-30",
+   "2022-08-11"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "2801-zone-2023-11-10",
+  "symbol": "TW:2801",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-03-03",
+  "decision": "2023-11-10",
+  "pivots": [
+   "2023-10-04",
+   "2023-10-31"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "2801-zone-2025-11-03",
+  "symbol": "TW:2801",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-02-24",
+  "decision": "2025-11-03",
+  "pivots": [
+   "2025-07-17",
+   "2025-08-29",
+   "2025-09-19"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HLL"
  },
  {
   "id": "2881-bottom-2025-05-09",
@@ -11266,6 +12467,43 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "2881-zone-2023-02-06",
+  "symbol": "TW:2881",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-05-26",
+  "decision": "2023-02-06",
+  "pivots": [
+   "2022-12-01",
+   "2023-01-30"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "2881-zone-2025-07-29",
+  "symbol": "TW:2881",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-11-14",
+  "decision": "2025-07-29",
+  "pivots": [
+   "2025-04-15",
+   "2025-06-23",
+   "2025-07-10"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HLL"
  },
  {
   "id": "2882-bottom-2025-05-05",
@@ -11871,6 +13109,63 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2882-zone-2024-01-17",
+  "symbol": "TW:2882",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-05-15",
+  "decision": "2024-01-17",
+  "pivots": [
+   "2023-05-29",
+   "2023-06-05",
+   "2023-12-13"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHL"
+ },
+ {
+  "id": "2882-zone-2025-07-11",
+  "symbol": "TW:2882",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-10-28",
+  "decision": "2025-07-11",
+  "pivots": [
+   "2024-12-30",
+   "2025-02-27",
+   "2025-06-13"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "2882-zone-2026-04-13",
+  "symbol": "TW:2882",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-07-24",
+  "decision": "2026-04-13",
+  "pivots": [
+   "2025-10-16",
+   "2025-11-14",
+   "2026-03-09"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHL"
+ },
+ {
   "id": "2886-flag-bear-2025-09-15",
   "symbol": "TW:2886",
   "pattern": "flag_bear",
@@ -12309,6 +13604,44 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2886-zone-2023-10-04",
+  "symbol": "TW:2886",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-01-13",
+  "decision": "2023-10-04",
+  "pivots": [
+   "2023-06-19",
+   "2023-07-07",
+   "2023-08-22"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "2886-zone-2024-11-21",
+  "symbol": "TW:2886",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-03-13",
+  "decision": "2024-11-21",
+  "pivots": [
+   "2024-05-16",
+   "2024-07-09",
+   "2024-11-01"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
  },
  {
   "id": "2891-bottom-2022-06-13",
@@ -12981,6 +14314,61 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2891-zone-2023-01-05",
+  "symbol": "TW:2891",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-05-06",
+  "decision": "2023-01-05",
+  "pivots": [
+   "2022-07-29",
+   "2022-12-01"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "2891-zone-2024-01-29",
+  "symbol": "TW:2891",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-05-25",
+  "decision": "2024-01-29",
+  "pivots": [
+   "2023-12-21",
+   "2024-01-18"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "2891-zone-2025-11-20",
+  "symbol": "TW:2891",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-03-14",
+  "decision": "2025-11-20",
+  "pivots": [
+   "2025-05-23",
+   "2025-07-31",
+   "2025-08-29"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
   "id": "2912-flag-bear-2026-01-15",
   "symbol": "TW:2912",
   "pattern": "flag_bear",
@@ -13453,6 +14841,61 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2912-zone-2023-04-25",
+  "symbol": "TW:2912",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-08-08",
+  "decision": "2023-04-25",
+  "pivots": [
+   "2022-09-01",
+   "2023-03-01"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "2912-zone-2024-09-02",
+  "symbol": "TW:2912",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2023-12-18",
+  "decision": "2024-09-02",
+  "pivots": [
+   "2024-07-18",
+   "2024-08-02",
+   "2024-08-19"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HHL"
+ },
+ {
+  "id": "2912-zone-2026-03-17",
+  "symbol": "TW:2912",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-07-01",
+  "decision": "2026-03-17",
+  "pivots": [
+   "2026-01-13",
+   "2026-02-09"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
  },
  {
   "id": "3008-bottom-2025-07-11",
@@ -13954,6 +15397,61 @@
   "kinds": "HLHL"
  },
  {
+  "id": "3008-zone-2023-02-13",
+  "symbol": "TW:3008",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-06-02",
+  "decision": "2023-02-13",
+  "pivots": [
+   "2022-09-08",
+   "2023-01-03"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "3008-zone-2024-12-02",
+  "symbol": "TW:3008",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-03-22",
+  "decision": "2024-12-02",
+  "pivots": [
+   "2024-06-11",
+   "2024-11-01"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "3008-zone-2025-10-01",
+  "symbol": "TW:3008",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-01-16",
+  "decision": "2025-10-01",
+  "pivots": [
+   "2025-04-02",
+   "2025-07-22",
+   "2025-09-08"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
   "id": "3034-flag-bear-2025-11-06",
   "symbol": "TW:3034",
   "pattern": "flag_bear",
@@ -14437,6 +15935,61 @@
   "kinds": "HLHL"
  },
  {
+  "id": "3034-zone-2023-07-20",
+  "symbol": "TW:3034",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-11-01",
+  "decision": "2023-07-20",
+  "pivots": [
+   "2023-04-12",
+   "2023-06-12"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "3034-zone-2024-04-30",
+  "symbol": "TW:3034",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-08-16",
+  "decision": "2024-04-30",
+  "pivots": [
+   "2024-02-21",
+   "2024-03-14",
+   "2024-04-23"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "3034-zone-2025-08-27",
+  "symbol": "TW:3034",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-12-12",
+  "decision": "2025-08-27",
+  "pivots": [
+   "2025-01-13",
+   "2025-04-22"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
   "id": "3045-flag-bull-2023-03-14",
   "symbol": "TW:3045",
   "pattern": "flag_bull",
@@ -14838,6 +16391,62 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "3045-zone-2023-02-16",
+  "symbol": "TW:3045",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-06-08",
+  "decision": "2023-02-16",
+  "pivots": [
+   "2022-07-21",
+   "2023-01-11"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "3045-zone-2024-08-19",
+  "symbol": "TW:3045",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2023-12-04",
+  "decision": "2024-08-19",
+  "pivots": [
+   "2024-04-15",
+   "2024-06-21",
+   "2024-07-16"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
+  "id": "3045-zone-2025-10-13",
+  "symbol": "TW:3045",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-02-04",
+  "decision": "2025-10-13",
+  "pivots": [
+   "2025-04-07",
+   "2025-07-21",
+   "2025-09-19"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
  },
  {
   "id": "3711-bottom-2022-03-08",
@@ -15391,6 +17000,62 @@
   "kinds": "HLHL"
  },
  {
+  "id": "3711-zone-2023-05-09",
+  "symbol": "TW:3711",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-08-19",
+  "decision": "2023-05-09",
+  "pivots": [
+   "2023-02-01",
+   "2023-04-26"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "3711-zone-2024-12-10",
+  "symbol": "TW:3711",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-04-01",
+  "decision": "2024-12-10",
+  "pivots": [
+   "2024-05-28",
+   "2024-09-27",
+   "2024-11-13"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "3711-zone-2025-08-29",
+  "symbol": "TW:3711",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-12-16",
+  "decision": "2025-08-29",
+  "pivots": [
+   "2025-05-15",
+   "2025-08-06",
+   "2025-08-22"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
   "id": "4904-flag-bear-2023-07-14",
   "symbol": "TW:4904",
   "pattern": "flag_bear",
@@ -15853,6 +17518,63 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "4904-zone-2023-06-30",
+  "symbol": "TW:4904",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-10-12",
+  "decision": "2023-06-30",
+  "pivots": [
+   "2023-05-02",
+   "2023-05-30"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "4904-zone-2024-08-08",
+  "symbol": "TW:4904",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2023-11-23",
+  "decision": "2024-08-08",
+  "pivots": [
+   "2024-01-15",
+   "2024-02-21",
+   "2024-04-15",
+   "2024-05-29",
+   "2024-07-15"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHLL"
+ },
+ {
+  "id": "4904-zone-2026-02-02",
+  "symbol": "TW:4904",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-05-28",
+  "decision": "2026-02-02",
+  "pivots": [
+   "2025-10-31",
+   "2026-01-19"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LH"
  },
  {
   "id": "AAPL-bottom-2022-11-04",
@@ -16499,6 +18221,63 @@
   "kinds": "HLHL"
  },
  {
+  "id": "AAPL-zone-2022-12-14",
+  "symbol": "US:AAPL",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-04-12",
+  "decision": "2022-12-14",
+  "pivots": [
+   "2022-05-02",
+   "2022-06-01",
+   "2022-09-08",
+   "2022-11-15"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "AAPL-zone-2025-06-06",
+  "symbol": "US:AAPL",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-10-01",
+  "decision": "2025-06-06",
+  "pivots": [
+   "2025-05-01",
+   "2025-05-14"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "AAPL-zone-2026-03-12",
+  "symbol": "US:AAPL",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-07-09",
+  "decision": "2026-03-12",
+  "pivots": [
+   "2025-09-05",
+   "2025-10-10",
+   "2026-01-20"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
   "id": "AMZN-bottom-2022-06-14",
   "symbol": "US:AMZN",
   "pattern": "double_bottom",
@@ -17086,6 +18865,82 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "AMZN-zone-2023-01-10",
+  "symbol": "US:AMZN",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-05-06",
+  "decision": "2023-01-10",
+  "pivots": [
+   "2022-05-24",
+   "2022-06-14",
+   "2022-06-30",
+   "2022-11-15"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LLLH"
+ },
+ {
+  "id": "AMZN-zone-2024-06-03",
+  "symbol": "US:AMZN",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-09-28",
+  "decision": "2024-06-03",
+  "pivots": [
+   "2024-02-20",
+   "2024-04-25"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "AMZN-zone-2025-02-12",
+  "symbol": "US:AMZN",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-06-07",
+  "decision": "2025-02-12",
+  "pivots": [
+   "2024-11-14",
+   "2025-01-14"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "AMZN-zone-2025-12-24",
+  "symbol": "US:AMZN",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-04-23",
+  "decision": "2025-12-24",
+  "pivots": [
+   "2025-07-31",
+   "2025-08-15",
+   "2025-09-09",
+   "2025-12-02"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHH"
  },
  {
   "id": "BA-bottom-2024-06-20",
@@ -17730,6 +19585,81 @@
   "kinds": "LHLH"
  },
  {
+  "id": "BA-zone-2023-05-17",
+  "symbol": "US:BA",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-09-13",
+  "decision": "2023-05-17",
+  "pivots": [
+   "2023-02-01",
+   "2023-02-14",
+   "2023-04-03"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "BA-zone-2024-04-05",
+  "symbol": "US:BA",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-08-02",
+  "decision": "2024-04-05",
+  "pivots": [
+   "2023-10-25",
+   "2024-03-18"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "BA-zone-2025-01-28",
+  "symbol": "US:BA",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-05-22",
+  "decision": "2025-01-28",
+  "pivots": [
+   "2024-08-05",
+   "2024-10-21",
+   "2025-01-14"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHL"
+ },
+ {
+  "id": "BA-zone-2026-06-29",
+  "symbol": "US:BA",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-10-22",
+  "decision": "2026-06-29",
+  "pivots": [
+   "2026-02-03",
+   "2026-05-29",
+   "2026-06-15"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHH"
+ },
+ {
   "id": "CAT-flag-bear-2024-02-07",
   "symbol": "US:CAT",
   "pattern": "flag_bear",
@@ -18301,6 +20231,61 @@
   "kinds": "HLHL"
  },
  {
+  "id": "CAT-zone-2023-06-05",
+  "symbol": "US:CAT",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-09-29",
+  "decision": "2023-06-05",
+  "pivots": [
+   "2023-03-17",
+   "2023-04-06",
+   "2023-05-31"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "CAT-zone-2024-11-20",
+  "symbol": "US:CAT",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-03-20",
+  "decision": "2024-11-20",
+  "pivots": [
+   "2024-07-18",
+   "2024-10-30"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "CAT-zone-2025-09-08",
+  "symbol": "US:CAT",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-12-31",
+  "decision": "2025-09-08",
+  "pivots": [
+   "2025-07-31",
+   "2025-08-22"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
   "id": "CSCO-flag-bull-2022-06-16",
   "symbol": "US:CSCO",
   "pattern": "flag_bull",
@@ -18784,6 +20769,62 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "CSCO-zone-2022-11-11",
+  "symbol": "US:CSCO",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-03-11",
+  "decision": "2022-11-11",
+  "pivots": [
+   "2022-09-12",
+   "2022-11-02"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "CSCO-zone-2023-07-28",
+  "symbol": "US:CSCO",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-11-21",
+  "decision": "2023-07-28",
+  "pivots": [
+   "2022-12-13",
+   "2023-06-23",
+   "2023-07-14"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
+  "id": "CSCO-zone-2024-04-26",
+  "symbol": "US:CSCO",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-08-23",
+  "decision": "2024-04-26",
+  "pivots": [
+   "2023-10-30",
+   "2024-03-12",
+   "2024-04-09"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHH"
  },
  {
   "id": "CVX-bottom-2022-01-28",
@@ -19398,6 +21439,63 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "CVX-zone-2023-06-15",
+  "symbol": "US:CVX",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-10-11",
+  "decision": "2023-06-15",
+  "pivots": [
+   "2023-03-16",
+   "2023-06-01"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "CVX-zone-2024-05-31",
+  "symbol": "US:CVX",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-09-27",
+  "decision": "2024-05-31",
+  "pivots": [
+   "2023-10-19",
+   "2024-04-29",
+   "2024-05-13"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "CVX-zone-2025-02-11",
+  "symbol": "US:CVX",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-06-06",
+  "decision": "2025-02-11",
+  "pivots": [
+   "2024-07-10",
+   "2024-07-24",
+   "2024-08-26",
+   "2025-02-03"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLHL"
  },
  {
   "id": "DIS-bottom-2022-12-28",
@@ -20114,6 +22212,78 @@
   "kinds": "HLHL"
  },
  {
+  "id": "DIS-zone-2023-01-20",
+  "symbol": "US:DIS",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-05-17",
+  "decision": "2023-01-20",
+  "pivots": [
+   "2022-09-06",
+   "2022-11-01"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "DIS-zone-2024-09-17",
+  "symbol": "US:DIS",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-01-12",
+  "decision": "2024-09-17",
+  "pivots": [
+   "2024-08-05",
+   "2024-09-11"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "DIS-zone-2025-07-14",
+  "symbol": "US:DIS",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-11-04",
+  "decision": "2025-07-14",
+  "pivots": [
+   "2024-12-02",
+   "2025-02-05"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "DIS-zone-2026-10-05",
+  "symbol": "US:DIS",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2026-01-30",
+  "decision": "2026-10-05",
+  "pivots": [
+   "2026-05-07",
+   "2026-09-14"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
   "id": "GOOGL-flag-bear-2022-02-02",
   "symbol": "US:GOOGL",
   "pattern": "flag_bear",
@@ -20754,6 +22924,63 @@
   "kinds": "LHLH"
  },
  {
+  "id": "GOOGL-zone-2022-11-17",
+  "symbol": "US:GOOGL",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-03-17",
+  "decision": "2022-11-17",
+  "pivots": [
+   "2022-06-17",
+   "2022-07-05",
+   "2022-07-26",
+   "2022-10-25"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLH"
+ },
+ {
+  "id": "GOOGL-zone-2024-08-13",
+  "symbol": "US:GOOGL",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-12-07",
+  "decision": "2024-08-13",
+  "pivots": [
+   "2024-04-26",
+   "2024-07-31"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "GOOGL-zone-2026-08-21",
+  "symbol": "US:GOOGL",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-12-16",
+  "decision": "2026-08-21",
+  "pivots": [
+   "2026-01-21",
+   "2026-02-23",
+   "2026-07-23"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHL"
+ },
+ {
   "id": "GS-flag-bull-2022-11-30",
   "symbol": "US:GS",
   "pattern": "flag_bull",
@@ -21251,6 +23478,61 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "GS-zone-2023-01-25",
+  "symbol": "US:GS",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-05-20",
+  "decision": "2023-01-25",
+  "pivots": [
+   "2022-12-13",
+   "2023-01-13"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "GS-zone-2024-03-14",
+  "symbol": "US:GS",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-07-12",
+  "decision": "2024-03-14",
+  "pivots": [
+   "2024-01-29",
+   "2024-02-13"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "GS-zone-2026-03-24",
+  "symbol": "US:GS",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-07-21",
+  "decision": "2026-03-24",
+  "pivots": [
+   "2025-08-15",
+   "2025-10-17",
+   "2025-11-21"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
  },
  {
   "id": "HD-flag-bear-2024-04-30",
@@ -21818,6 +24100,83 @@
   "kinds": "HLHL"
  },
  {
+  "id": "HD-zone-2023-06-02",
+  "symbol": "US:HD",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-09-28",
+  "decision": "2023-06-02",
+  "pivots": [
+   "2022-11-04",
+   "2023-03-28",
+   "2023-05-16"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "HD-zone-2024-05-29",
+  "symbol": "US:HD",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-09-25",
+  "decision": "2024-05-29",
+  "pivots": [
+   "2023-12-18",
+   "2024-05-10",
+   "2024-05-15"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "HD-zone-2025-04-21",
+  "symbol": "US:HD",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-08-14",
+  "decision": "2025-04-21",
+  "pivots": [
+   "2024-11-06",
+   "2025-01-08",
+   "2025-02-24",
+   "2025-04-02"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLH"
+ },
+ {
+  "id": "HD-zone-2026-02-06",
+  "symbol": "US:HD",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-06-04",
+  "decision": "2026-02-06",
+  "pivots": [
+   "2025-07-01",
+   "2025-10-10",
+   "2026-02-02"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
   "id": "IBM-flag-bull-2022-01-11",
   "symbol": "US:IBM",
   "pattern": "flag_bull",
@@ -22335,6 +24694,82 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "IBM-zone-2023-07-12",
+  "symbol": "US:IBM",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-11-03",
+  "decision": "2023-07-12",
+  "pivots": [
+   "2023-02-01",
+   "2023-04-20",
+   "2023-06-23"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHL"
+ },
+ {
+  "id": "IBM-zone-2024-04-26",
+  "symbol": "US:IBM",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-08-23",
+  "decision": "2024-04-26",
+  "pivots": [
+   "2023-12-21",
+   "2024-01-08"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "IBM-zone-2025-03-20",
+  "symbol": "US:IBM",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-07-16",
+  "decision": "2025-03-20",
+  "pivots": [
+   "2025-02-05",
+   "2025-02-20",
+   "2025-03-10"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "IBM-zone-2026-05-22",
+  "symbol": "US:IBM",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-09-18",
+  "decision": "2026-05-22",
+  "pivots": [
+   "2025-10-22",
+   "2025-11-19",
+   "2026-01-02",
+   "2026-01-23"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HLLL"
  },
  {
   "id": "INTC-bottom-2025-02-03",
@@ -23011,6 +25446,65 @@
   "kinds": "HLHL"
  },
  {
+  "id": "INTC-zone-2023-08-09",
+  "symbol": "US:INTC",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-12-02",
+  "decision": "2023-08-09",
+  "pivots": [
+   "2023-02-03",
+   "2023-03-17",
+   "2023-07-06"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HHL"
+ },
+ {
+  "id": "INTC-zone-2025-08-12",
+  "symbol": "US:INTC",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-12-04",
+  "decision": "2025-08-12",
+  "pivots": [
+   "2024-12-20",
+   "2025-01-13",
+   "2025-02-03",
+   "2025-03-11",
+   "2025-05-30",
+   "2025-08-01"
+  ],
+  "status": "支撐／6 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLLLL"
+ },
+ {
+  "id": "INTC-zone-2026-10-06",
+  "symbol": "US:INTC",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2026-02-02",
+  "decision": "2026-10-06",
+  "pivots": [
+   "2026-05-29",
+   "2026-09-24"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
   "id": "JNJ-flag-bear-2024-01-26",
   "symbol": "US:JNJ",
   "pattern": "flag_bear",
@@ -23533,6 +26027,62 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "JNJ-zone-2024-02-29",
+  "symbol": "US:JNJ",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-06-27",
+  "decision": "2024-02-29",
+  "pivots": [
+   "2023-08-01",
+   "2023-09-14",
+   "2024-01-22"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHH"
+ },
+ {
+  "id": "JNJ-zone-2025-05-19",
+  "symbol": "US:JNJ",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-09-12",
+  "decision": "2025-05-19",
+  "pivots": [
+   "2025-01-10",
+   "2025-01-22",
+   "2025-04-09"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "JNJ-zone-2026-10-09",
+  "symbol": "US:JNJ",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2026-02-05",
+  "decision": "2026-10-09",
+  "pivots": [
+   "2026-07-28",
+   "2026-09-24"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
  },
  {
   "id": "JPM-bottom-2023-05-04",
@@ -24124,6 +26674,65 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "JPM-zone-2023-05-18",
+  "symbol": "US:JPM",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-09-14",
+  "decision": "2023-05-18",
+  "pivots": [
+   "2023-01-13",
+   "2023-02-07",
+   "2023-03-06",
+   "2023-04-18",
+   "2023-05-01"
+  ],
+  "status": "壓力／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHHH"
+ },
+ {
+  "id": "JPM-zone-2024-10-09",
+  "symbol": "US:JPM",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-02-06",
+  "decision": "2024-10-09",
+  "pivots": [
+   "2024-04-01",
+   "2024-09-10"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "JPM-zone-2026-03-20",
+  "symbol": "US:JPM",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-07-17",
+  "decision": "2026-03-20",
+  "pivots": [
+   "2025-09-08",
+   "2025-10-14",
+   "2025-10-22",
+   "2025-11-21"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLL"
  },
  {
   "id": "KO-bottom-2023-05-31",
@@ -24799,6 +27408,81 @@
   "kinds": "HLHL"
  },
  {
+  "id": "KO-zone-2023-11-03",
+  "symbol": "US:KO",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-03-03",
+  "decision": "2023-11-03",
+  "pivots": [
+   "2023-05-31",
+   "2023-07-11"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "KO-zone-2024-12-27",
+  "symbol": "US:KO",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-04-25",
+  "decision": "2024-12-27",
+  "pivots": [
+   "2024-06-20",
+   "2024-07-10",
+   "2024-11-15"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
+ },
+ {
+  "id": "KO-zone-2025-11-03",
+  "symbol": "US:KO",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-03-03",
+  "decision": "2025-11-03",
+  "pivots": [
+   "2025-06-10",
+   "2025-07-01",
+   "2025-08-20",
+   "2025-10-22"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHH"
+ },
+ {
+  "id": "KO-zone-2026-10-07",
+  "symbol": "US:KO",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2026-02-03",
+  "decision": "2026-10-07",
+  "pivots": [
+   "2026-07-07",
+   "2026-08-04"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
   "id": "MCD-flag-bear-2024-01-12",
   "symbol": "US:MCD",
   "pattern": "flag_bear",
@@ -25291,6 +27975,84 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "MCD-zone-2023-03-01",
+  "symbol": "US:MCD",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-06-27",
+  "decision": "2023-03-01",
+  "pivots": [
+   "2022-09-12",
+   "2023-01-03",
+   "2023-01-24",
+   "2023-02-09"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLLL"
+ },
+ {
+  "id": "MCD-zone-2024-07-25",
+  "symbol": "US:MCD",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2023-11-17",
+  "decision": "2024-07-25",
+  "pivots": [
+   "2024-04-10",
+   "2024-04-30",
+   "2024-06-04",
+   "2024-06-21",
+   "2024-07-18"
+  ],
+  "status": "壓力／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLHHH"
+ },
+ {
+  "id": "MCD-zone-2025-05-30",
+  "symbol": "US:MCD",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-09-24",
+  "decision": "2025-05-30",
+  "pivots": [
+   "2025-04-03",
+   "2025-04-25"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "MCD-zone-2026-03-24",
+  "symbol": "US:MCD",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-07-21",
+  "decision": "2026-03-24",
+  "pivots": [
+   "2025-10-09",
+   "2025-11-03",
+   "2025-11-10"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
  },
  {
   "id": "META-flag-bear-2022-10-04",
@@ -25824,6 +28586,62 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "META-zone-2023-08-31",
+  "symbol": "US:META",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-12-27",
+  "decision": "2023-08-31",
+  "pivots": [
+   "2023-06-06",
+   "2023-08-18",
+   "2023-08-25"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HLL"
+ },
+ {
+  "id": "META-zone-2024-11-27",
+  "symbol": "US:META",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-03-27",
+  "decision": "2024-11-27",
+  "pivots": [
+   "2024-10-07",
+   "2024-10-30",
+   "2024-11-12"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "META-zone-2025-11-04",
+  "symbol": "US:META",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-03-04",
+  "decision": "2025-11-04",
+  "pivots": [
+   "2025-07-30",
+   "2025-10-06"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
  },
  {
   "id": "MMM-flag-bear-2023-04-03",
@@ -26411,6 +29229,63 @@
   "kinds": "LHLH"
  },
  {
+  "id": "MMM-zone-2023-02-21",
+  "symbol": "US:MMM",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-06-16",
+  "decision": "2023-02-21",
+  "pivots": [
+   "2022-11-30",
+   "2023-02-02"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "MMM-zone-2024-12-26",
+  "symbol": "US:MMM",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-04-24",
+  "decision": "2024-12-26",
+  "pivots": [
+   "2024-08-30",
+   "2024-11-11",
+   "2024-11-27"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "MMM-zone-2025-11-11",
+  "symbol": "US:MMM",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-03-11",
+  "decision": "2025-11-11",
+  "pivots": [
+   "2025-08-13",
+   "2025-09-12",
+   "2025-10-03",
+   "2025-11-04"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHL"
+ },
+ {
   "id": "MRK-flag-bear-2025-04-23",
   "symbol": "US:MRK",
   "pattern": "flag_bear",
@@ -26929,6 +29804,83 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "MRK-zone-2023-08-24",
+  "symbol": "US:MRK",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-12-19",
+  "decision": "2023-08-24",
+  "pivots": [
+   "2023-03-01",
+   "2023-06-07",
+   "2023-07-17",
+   "2023-08-07"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLL"
+ },
+ {
+  "id": "MRK-zone-2024-06-03",
+  "symbol": "US:MRK",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-09-28",
+  "decision": "2024-06-03",
+  "pivots": [
+   "2024-03-27",
+   "2024-04-25",
+   "2024-05-21"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "MRK-zone-2025-03-27",
+  "symbol": "US:MRK",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-07-23",
+  "decision": "2025-03-27",
+  "pivots": [
+   "2024-12-19",
+   "2025-03-07"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "MRK-zone-2026-06-25",
+  "symbol": "US:MRK",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-10-20",
+  "decision": "2026-06-25",
+  "pivots": [
+   "2026-02-25",
+   "2026-04-09",
+   "2026-05-26",
+   "2026-06-05"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHH"
  },
  {
   "id": "MSFT-bottom-2022-06-14",
@@ -27559,6 +30511,62 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "MSFT-zone-2022-12-29",
+  "symbol": "US:MSFT",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-04-27",
+  "decision": "2022-12-29",
+  "pivots": [
+   "2022-07-07",
+   "2022-09-12",
+   "2022-12-13"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "MSFT-zone-2024-04-03",
+  "symbol": "US:MSFT",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-07-31",
+  "decision": "2024-04-03",
+  "pivots": [
+   "2024-02-21",
+   "2024-03-06"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "MSFT-zone-2025-03-25",
+  "symbol": "US:MSFT",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-07-19",
+  "decision": "2025-03-25",
+  "pivots": [
+   "2024-10-08",
+   "2024-11-04",
+   "2025-01-14"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
  },
  {
   "id": "NKE-bottom-2022-07-01",
@@ -28232,6 +31240,81 @@
   "kinds": "LHLH"
  },
  {
+  "id": "NKE-zone-2023-06-27",
+  "symbol": "US:NKE",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2022-10-20",
+  "decision": "2023-06-27",
+  "pivots": [
+   "2022-12-13",
+   "2023-03-13",
+   "2023-03-28",
+   "2023-06-16"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HLLH"
+ },
+ {
+  "id": "NKE-zone-2024-03-18",
+  "symbol": "US:NKE",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-07-14",
+  "decision": "2024-03-18",
+  "pivots": [
+   "2023-10-27",
+   "2024-03-06"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "NKE-zone-2025-02-26",
+  "symbol": "US:NKE",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2024-06-21",
+  "decision": "2025-02-26",
+  "pivots": [
+   "2025-01-31",
+   "2025-02-04"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "NKE-zone-2026-07-17",
+  "symbol": "US:NKE",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-11-10",
+  "decision": "2026-07-17",
+  "pivots": [
+   "2026-04-21",
+   "2026-05-28",
+   "2026-06-12"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
   "id": "NVDA-bottom-2022-03-08",
   "symbol": "US:NVDA",
   "pattern": "double_bottom",
@@ -28767,6 +31850,65 @@
   "note": "人工檢查（2026-12-02，楔形課，規則版本 2026.12-2 的圖）",
   "lesson": "wedge",
   "kinds": "LHLH"
+ },
+ {
+  "id": "NVDA-zone-2024-01-11",
+  "symbol": "US:NVDA",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2023-05-09",
+  "decision": "2024-01-11",
+  "pivots": [
+   "2023-08-24",
+   "2023-08-30",
+   "2023-11-20"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "NVDA-zone-2025-06-03",
+  "symbol": "US:NVDA",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-09-26",
+  "decision": "2025-06-03",
+  "pivots": [
+   "2024-10-22",
+   "2024-12-05",
+   "2025-02-18"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "NVDA-zone-2026-02-26",
+  "symbol": "US:NVDA",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-06-24",
+  "decision": "2026-02-26",
+  "pivots": [
+   "2025-08-01",
+   "2025-08-20",
+   "2025-11-25",
+   "2025-12-17",
+   "2026-02-05"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLLL"
  },
  {
   "id": "ORCL-flag-bear-2022-10-18",
@@ -29332,6 +32474,78 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "ORCL-zone-2023-04-26",
+  "symbol": "US:ORCL",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-08-22",
+  "decision": "2023-04-26",
+  "pivots": [
+   "2023-02-02",
+   "2023-03-06"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "ORCL-zone-2024-02-16",
+  "symbol": "US:ORCL",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-06-14",
+  "decision": "2024-02-16",
+  "pivots": [
+   "2023-11-21",
+   "2024-02-08"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "ORCL-zone-2025-02-28",
+  "symbol": "US:ORCL",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-06-25",
+  "decision": "2025-02-28",
+  "pivots": [
+   "2024-11-15",
+   "2025-02-18"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
+  "id": "ORCL-zone-2026-03-31",
+  "symbol": "US:ORCL",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-07-28",
+  "decision": "2026-03-31",
+  "pivots": [
+   "2026-02-05",
+   "2026-02-23"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
  },
  {
   "id": "PFE-bottom-2023-08-04",
@@ -29986,6 +33200,80 @@
   "kinds": "LHLH"
  },
  {
+  "id": "PFE-zone-2024-03-13",
+  "symbol": "US:PFE",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-07-11",
+  "decision": "2024-03-13",
+  "pivots": [
+   "2023-12-13",
+   "2024-03-04"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "PFE-zone-2025-02-05",
+  "symbol": "US:PFE",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2024-05-31",
+  "decision": "2025-02-05",
+  "pivots": [
+   "2024-08-16",
+   "2024-10-04",
+   "2025-01-07",
+   "2025-01-29"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LLHH"
+ },
+ {
+  "id": "PFE-zone-2026-01-02",
+  "symbol": "US:PFE",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2025-04-30",
+  "decision": "2026-01-02",
+  "pivots": [
+   "2025-11-13",
+   "2025-12-15"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "PFE-zone-2026-09-10",
+  "symbol": "US:PFE",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2026-01-06",
+  "decision": "2026-09-10",
+  "pivots": [
+   "2026-01-27",
+   "2026-05-27"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
   "id": "PG-flag-bear-2025-07-01",
   "symbol": "US:PG",
   "pattern": "flag_bear",
@@ -30586,6 +33874,80 @@
   "kinds": "HLHL"
  },
  {
+  "id": "PG-zone-2023-05-30",
+  "symbol": "US:PG",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2022-09-23",
+  "decision": "2023-05-30",
+  "pivots": [
+   "2023-02-10",
+   "2023-03-09"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "PG-zone-2024-06-26",
+  "symbol": "US:PG",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2023-10-20",
+  "decision": "2024-06-26",
+  "pivots": [
+   "2024-03-28",
+   "2024-05-29"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "PG-zone-2025-03-18",
+  "symbol": "US:PG",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-07-12",
+  "decision": "2025-03-18",
+  "pivots": [
+   "2024-11-27",
+   "2025-03-10"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "PG-zone-2026-07-17",
+  "symbol": "US:PG",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-11-10",
+  "decision": "2026-07-17",
+  "pivots": [
+   "2026-02-18",
+   "2026-04-24",
+   "2026-06-24",
+   "2026-07-07"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHHH"
+ },
+ {
   "id": "T-flag-bear-2022-03-03",
   "symbol": "US:T",
   "pattern": "flag_bear",
@@ -31048,6 +34410,82 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "T-zone-2023-10-05",
+  "symbol": "US:T",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2023-02-01",
+  "decision": "2023-10-05",
+  "pivots": [
+   "2023-06-01",
+   "2023-09-20"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "T-zone-2024-11-14",
+  "symbol": "US:T",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-03-14",
+  "decision": "2024-11-14",
+  "pivots": [
+   "2024-09-19",
+   "2024-10-22"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "T-zone-2025-10-15",
+  "symbol": "US:T",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-02-11",
+  "decision": "2025-10-15",
+  "pivots": [
+   "2025-04-03",
+   "2025-05-07",
+   "2025-08-26",
+   "2025-09-08"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHLL"
+ },
+ {
+  "id": "T-zone-2026-09-24",
+  "symbol": "US:T",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2026-01-21",
+  "decision": "2026-09-24",
+  "pivots": [
+   "2026-04-14",
+   "2026-04-22",
+   "2026-05-22",
+   "2026-09-09"
+  ],
+  "status": "支撐／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLHL"
  },
  {
   "id": "TSLA-bottom-2022-06-16",
@@ -31639,6 +35077,61 @@
   "kinds": "HLHL"
  },
  {
+  "id": "TSLA-zone-2023-09-07",
+  "symbol": "US:TSLA",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2023-01-03",
+  "decision": "2023-09-07",
+  "pivots": [
+   "2023-02-16",
+   "2023-03-31",
+   "2023-08-18"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHL"
+ },
+ {
+  "id": "TSLA-zone-2024-07-15",
+  "symbol": "US:TSLA",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-11-07",
+  "decision": "2024-07-15",
+  "pivots": [
+   "2023-12-13",
+   "2024-07-12"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "TSLA-zone-2026-04-23",
+  "symbol": "US:TSLA",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-08-19",
+  "decision": "2026-04-23",
+  "pivots": [
+   "2025-10-10",
+   "2026-04-17"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "LH"
+ },
+ {
   "id": "VZ-flag-bear-2023-05-03",
   "symbol": "US:VZ",
   "pattern": "flag_bear",
@@ -32040,6 +35533,83 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "VZ-zone-2023-01-24",
+  "symbol": "US:VZ",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-05-19",
+  "decision": "2023-01-24",
+  "pivots": [
+   "2022-09-08",
+   "2022-10-06",
+   "2022-11-25"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHH"
+ },
+ {
+  "id": "VZ-zone-2024-09-05",
+  "symbol": "US:VZ",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2024-01-02",
+  "decision": "2024-09-05",
+  "pivots": [
+   "2024-03-15",
+   "2024-04-22",
+   "2024-05-02",
+   "2024-05-29",
+   "2024-06-17"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLLLL"
+ },
+ {
+  "id": "VZ-zone-2025-06-27",
+  "symbol": "US:VZ",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-10-21",
+  "decision": "2025-06-27",
+  "pivots": [
+   "2025-04-16",
+   "2025-05-20"
+  ],
+  "status": "壓力／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HH"
+ },
+ {
+  "id": "VZ-zone-2026-06-16",
+  "symbol": "US:VZ",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-10-10",
+  "decision": "2026-06-16",
+  "pivots": [
+   "2026-03-19",
+   "2026-04-27",
+   "2026-05-27"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHH"
  },
  {
   "id": "WMT-bottom-2022-06-15",
@@ -32647,6 +36217,84 @@
   "note": "人工檢查（2026-12-02，楔形課，規則版本 2026.12-2 的圖）",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "WMT-zone-2023-02-24",
+  "symbol": "US:WMT",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2022-06-22",
+  "decision": "2023-02-24",
+  "pivots": [
+   "2023-01-09",
+   "2023-01-24",
+   "2023-02-21"
+  ],
+  "status": "壓力／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHH"
+ },
+ {
+  "id": "WMT-zone-2024-05-13",
+  "symbol": "US:WMT",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2023-09-08",
+  "decision": "2024-05-13",
+  "pivots": [
+   "2024-04-02",
+   "2024-04-23"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LL"
+ },
+ {
+  "id": "WMT-zone-2025-11-25",
+  "symbol": "US:WMT",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2025-03-25",
+  "decision": "2025-11-25",
+  "pivots": [
+   "2025-05-05",
+   "2025-06-03",
+   "2025-07-07",
+   "2025-10-02",
+   "2025-11-14"
+  ],
+  "status": "支撐／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHLL"
+ },
+ {
+  "id": "WMT-zone-2026-09-03",
+  "symbol": "US:WMT",
+  "pattern": "zone",
+  "kind": "flip_resistance",
+  "start": "2025-12-30",
+  "decision": "2026-09-03",
+  "pivots": [
+   "2026-03-20",
+   "2026-07-17",
+   "2026-07-28",
+   "2026-08-19"
+  ],
+  "status": "壓力／4 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LHHH"
  },
  {
   "id": "XOM-bottom-2022-09-26",
@@ -33387,5 +37035,63 @@
   "note": "",
   "lesson": "wedge",
   "kinds": "HLHL"
+ },
+ {
+  "id": "XOM-zone-2023-01-09",
+  "symbol": "US:XOM",
+  "pattern": "zone",
+  "kind": "flip_support",
+  "start": "2022-05-05",
+  "decision": "2023-01-09",
+  "pivots": [
+   "2022-06-08",
+   "2022-12-07"
+  ],
+  "status": "支撐／2 次",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-03，階段 2.3 支撐壓力區；排除兩次碰觸之間被價格明顯穿越的區域）",
+  "lesson": "zone",
+  "kinds": "HL"
+ },
+ {
+  "id": "XOM-zone-2024-09-17",
+  "symbol": "US:XOM",
+  "pattern": "zone",
+  "kind": "resistance",
+  "start": "2024-01-12",
+  "decision": "2024-09-17",
+  "pivots": [
+   "2024-05-20",
+   "2024-07-18",
+   "2024-07-31",
+   "2024-08-19",
+   "2024-08-27"
+  ],
+  "status": "壓力／5 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "HHHHH"
+ },
+ {
+  "id": "XOM-zone-2026-05-28",
+  "symbol": "US:XOM",
+  "pattern": "zone",
+  "kind": "support",
+  "start": "2025-09-23",
+  "decision": "2026-05-28",
+  "pivots": [
+   "2026-02-17",
+   "2026-04-17",
+   "2026-05-08"
+  ],
+  "status": "支撐／3 次",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "zone",
+  "kinds": "LLL"
  }
 ]
