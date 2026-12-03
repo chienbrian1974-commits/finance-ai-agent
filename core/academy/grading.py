@@ -11,15 +11,18 @@ from dataclasses import dataclass, field
 NONE = "none"
 PATTERNS = {"double_bottom": "雙底", "double_top": "雙頂", "hs_top": "頭肩頂", "hs_bottom": "頭肩底",
             "tri_asc": "上升三角形", "tri_desc": "下降三角形", "tri_sym": "對稱三角形",
-            "wedge_rise": "上升楔形", "wedge_fall": "下降楔形", "flag_bull": "多頭旗形", "flag_bear": "空頭旗形", NONE: "沒有可確認的型態"}
+            "wedge_rise": "上升楔形", "wedge_fall": "下降楔形", "flag_bull": "多頭旗形", "flag_bear": "空頭旗形", "rect": "矩形",
+            NONE: "沒有可確認的型態"}
+TWO_WAY = {"tri_sym", "rect"}      # 方向未定：寫上方與下方兩個確認價，往哪邊突破就以那邊確認
 # 突破方向：向上為 True；對稱三角形方向未定（None）。對稱三角形的 confirm／invalid 是「上方／下方確認價」，上方一定比下方高
 BULLISH = {"double_bottom": True, "double_top": False, "hs_bottom": True, "hs_top": False, "tri_asc": True, "tri_desc": False, "tri_sym": None,
-           "wedge_rise": False, "wedge_fall": True, "flag_bull": True, "flag_bear": False}   # 上升楔形向下跌破才確認（偏空）
+           "wedge_rise": False, "wedge_fall": True, "flag_bull": True, "flag_bear": False, "rect": None}   # 上升楔形向下跌破才確認（偏空）
 DIRECTIONS = ("向上", "向下", "尚未突破")
 INVALID_RULE = {"double_bottom": "較低的底 − 0.5 ATR", "double_top": "較高的頂 ＋ 0.5 ATR", "hs_top": "頭部的高點", "hs_bottom": "頭部的低點",
                 "tri_asc": "下邊界 − 0.3 ATR", "tri_desc": "上邊界 ＋ 0.3 ATR", "tri_sym": "下邊界 − 0.3 ATR",
                 "wedge_rise": "上邊界 ＋ 0.3 ATR，並站穩 3 根", "wedge_fall": "下邊界 − 0.3 ATR，並站穩 3 根",
-                "flag_bull": "下緣 − 0.3 ATR 與「回檔一半旗竿」兩者較高的", "flag_bear": "上緣 ＋ 0.3 ATR 與「反彈一半旗竿」兩者較低的"}
+                "flag_bull": "下緣 − 0.3 ATR 與「回檔一半旗竿」兩者較高的", "flag_bear": "上緣 ＋ 0.3 ATR 與「反彈一半旗竿」兩者較低的",
+                "rect": "下邊界 − 0.3 ATR"}
 STATUSES = ("形成中", "已確認", "已確認但量未增", "已失效", "不成立")
 ADJACENT = {frozenset(("已確認", "已確認但量未增"))}
 VOLUME = ("放量（≥ 1.3 倍均量）", "未放量", "尚未突破")
@@ -56,6 +59,11 @@ def evidence_list(pattern: str) -> list[Evidence]:
         return _wedge_evidence(pattern)
     if pattern.startswith("flag_"):
         return _flag_evidence(pattern)
+    if pattern == "rect":
+        return [Evidence("highs", "兩個高點相差不超過 0.75 ATR（上邊界水平）"), Evidence("lows", "兩個低點相差不超過 0.75 ATR（下邊界水平）"),
+                Evidence("span", "第一個到最後一個轉折相隔 10～120 根"), Evidence("legs", "每段至少 3 根，而且長短不會差太多（不超過 4 倍）"),
+                Evidence("wide", "區間至少 2 ATR 寬"), Evidence("broke", "收盤已越過上邊界或下邊界至少 0.3 ATR"),
+                Evidence("volume", "突破當天成交量 ≥ 1.3 倍 20 日均量")]
     bull = BULLISH.get(pattern, True)
     d, up = ("下跌", "跌破") if bull else ("上漲", "漲破")
     broke = Evidence("broke", f"收盤已{'突破' if bull else '跌破'}頸線至少 0.3 ATR")
@@ -214,7 +222,7 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0, family: str = "do
     if not real:
         ok = not claims
         add(S, "狀態", 8 if ok else 0, 8, "正確：沒有成立的型態" if ok else "這張圖沒有成立的型態，不應判定任何狀態")
-    elif ans.status == ref_status and ref.get("direction") and ref["pattern"] == "tri_sym" and ans.direction != _DIR[ref["direction"]]:
+    elif ans.status == ref_status and ref.get("direction") and ref["pattern"] in TWO_WAY and ans.direction != _DIR[ref["direction"]]:
         add(S, "狀態", 4, 8, f"狀態正確，但突破方向是「{_DIR[ref['direction']]}」")
     elif ans.status == ref_status:
         add(S, "狀態", 8, 8, f"正確：{ref_status}")
@@ -262,7 +270,7 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0, family: str = "do
                 add(S, f"{label}價位", g, 5, f"參考{label}在決定日 {ref[side]:.2f}，你的 {v:.2f}（差 {abs(v - ref[side]) / atr:.1f} ATR）")
             ok = getattr(ans, side + "_slope") == ref[side + "_slope"]
             add(S, f"{label}方向", 2 if ok else 0, 2, ("正確：" if ok else "") + f"參考{label}方向是「{ref[side + '_slope']}」")
-        cl = "上方確認價" if ref["pattern"] == "tri_sym" else "確認價"
+        cl = "上方確認價" if ref["pattern"] in TWO_WAY else "確認價"
         if ans.confirm is None:
             add(S, cl, 0, 6, f"沒有寫{cl}")
         else:
@@ -301,7 +309,7 @@ def grade(ans: Answer, ref: dict | None, bars, hints: int = 0, family: str = "do
     S = SECTIONS[4]
     if real:
         bull = BULLISH[ref["pattern"]] is not False          # 對稱三角形：下方確認價必須在上方確認價之下
-        il = "下方確認價" if ref["pattern"] == "tri_sym" else "失效價"
+        il = "下方確認價" if ref["pattern"] in TWO_WAY else "失效價"
         if ans.invalid is None:
             add(S, il, 0, 10, f"沒有寫{il}")
             if claims:

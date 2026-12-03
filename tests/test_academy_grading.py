@@ -312,3 +312,21 @@ def test_flag_perfect_answers_and_reversal():
     d, ref = flag_ref(BULL + [(55, 126)], "flag_bull")
     a = tri_perfect(ref); a.pattern = "flag_bear"
     assert "reversed" in g.grade(a, ref, d).major
+
+
+# ---- 矩形 ----
+from core.academy import rect  # noqa: E402
+from tests.test_academy_rect import BOX  # noqa: E402
+
+
+def test_rect_perfect_and_direction():
+    d = series(BOX + [(75, 120)])
+    p4 = min((p for _, p in rect.candidates(d)), key=lambda p: abs(p[-1].i - 60))
+    ref = ref_dict(rect.reference(d, p4, len(d) - 1))
+    a = tri_perfect(ref)
+    a.evidence = {"highs", "lows", "span", "legs", "broke"}
+    r = g.grade(a, ref, d, family="rect")
+    assert r.total == 100 and r.passed, [(i.label, i.got, i.why) for i in r.items if i.got < i.full]
+    assert any(i.label == "上方確認價" for i in r.items) and any(i.label == "下方確認價" for i in r.items)
+    a.direction = "向下"
+    assert g.grade(a, ref, d, family="rect").sections["型態辨識"] == 16
