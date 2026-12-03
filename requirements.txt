@@ -1,4 +1,4 @@
-# 修改這一行可讓 Streamlit Cloud 重新安裝並完整重啟（避免只重載部分模組）：2026-12-02 第 5 次
+# 修改這一行可讓 Streamlit Cloud 重新安裝並完整重啟（避免只重載部分模組）：2026-12-03 第 1 次
 aiodns==4.0.4
 aiofiles==25.1.0
 aiohappyeyeballs==2.7.1
