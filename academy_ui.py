@@ -15,7 +15,7 @@ import streamlit as st
 import academy_chart
 import academy_store
 from core.academy import cases as cs, grading as g, skills as sk
-from academy_lessons import LESSONS, Lesson
+from academy_lessons import LESSONS, STAGE1, Lesson, needs_boundaries, pivots_needed
 from core.instruments import load_master
 from core.net import log, memo
 from design.components import card
@@ -217,7 +217,9 @@ def _answer_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> g.Answer | N
                       help="選「沒有可確認的型態」時不用選狀態")
     c1, c2 = st.columns(2)
     slope = up_s = lo_s = direction = None
-    if L.boundaries:
+    bnd = L.boundaries or (L.mixed and needs_boundaries(pat))       # 階段考：依選的型態決定要填頸線還是上下邊界
+    need = pivots_needed(pat) if L.mixed else L.min_pivots
+    if bnd:
         up_s = c1.radio("上邊界的方向", g.SLOPES, index=None, horizontal=True, key=f"us_{key}")
         lo_s = c2.radio("下邊界的方向", g.SLOPES, index=None, horizontal=True, key=f"ls_{key}")
         direction = c1.radio("突破方向", g.DIRECTIONS, index=None, horizontal=True, key=f"dr_{key}", disabled=pat == g.NONE)
@@ -232,16 +234,16 @@ def _answer_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> g.Answer | N
     chosen = {e.id for n, e in enumerate(evs) if cols[n % 2].checkbox(e.text, key=f"ev_{key}_{e.id}")}
     note = st.text_input("一句話說明（只寫看到的證據與條件）", key=f"nt_{key}", max_chars=200)
     at = len(b.bars) - 1
-    neck = None if L.boundaries else academy_chart.neck_value(marks, at)
-    upper, lower = (academy_chart.line_value(marks, "upper", at), academy_chart.line_value(marks, "lower", at)) if L.boundaries else (None, None)
+    neck = None if bnd else academy_chart.neck_value(marks, at)
+    upper, lower = (academy_chart.line_value(marks, "upper", at), academy_chart.line_value(marks, "lower", at)) if bnd else (None, None)
     shown = {"neck": neck, "upper": upper, "lower": lower, "confirm": marks["confirm"], "invalid": marks["invalid"]}
-    items = ((("upper", "上邊界（決定日）"), ("lower", "下邊界（決定日）")) if L.boundaries
+    items = ((("upper", "上邊界（決定日）"), ("lower", "下邊界（決定日）")) if bnd
              else (("neck", "頸線（決定日的位置）" if L.neck_mode == "line" else "頸線"),)) + (("confirm", "確認價"), ("invalid", "失效價"))
     st.caption("圖上標的：" + ("、".join(f"{k}{n} 第 {i} 根 {p:.2f}" for i, p, k, n in _numbered(marks["pivots"])) or "還沒有轉折點")
                + "；" + "、".join(f"{t} {'—' if shown[k] is None else f'{shown[k]:.2f}'}" for k, t in items))
     missing = [t for ok, t in ((pat is not None, "型態"), (pat == g.NONE or status is not None, "狀態"),
                                (pat == g.NONE or marks["invalid"] is not None, "失效價（在圖上用「失效價」工具點）"),
-                               (pat == g.NONE or len(marks["pivots"]) >= L.min_pivots, f"至少 {L.min_pivots} 個轉折點")) if not ok]
+                               (pat == g.NONE or len(marks["pivots"]) >= need, f"至少 {need} 個轉折點")) if not ok]
     if not st.button("送出答案", type="primary", key=f"go_{key}"):
         return None
     if missing:
@@ -352,6 +354,121 @@ def _question(L: Lesson, mode: str) -> None:
     st.rerun()
 
 
+# ---- 階段一階段考 ---------------------------------------------------------------
+STAGE, STAGE_N, STAGE_PASS = "academy_stage1", 5, 80
+
+
+def _stage_start() -> None:
+    """五張沒做過的圖，來自五個不同的課；每張的類型依考試配比抽（成立、失效、外觀像、形成中、沒有型態）。"""
+    rnd = random.Random(time.time_ns())
+    seen, picks = _seen(), []
+    for k in rnd.sample(list(LESSONS), min(STAGE_N, len(LESSONS))):
+        pool = [c for c in _all() if c.lesson == k and c.id not in picks]
+        fresh = [c for c in pool if c.id not in seen]
+        kind = rnd.choices(list(EXAM_MIX), weights=list(EXAM_MIX.values()))[0]
+        cid = _pick([c for c in fresh if c.kind == kind], rnd) or _pick(fresh, rnd) or _pick(pool, rnd)
+        if cid:
+            picks.append(cid)
+    st.session_state[STAGE] = {"cases": picks, "i": 0, "results": [], "t0": time.time(), "logged": False}
+
+
+def _stage_next() -> None:
+    S = st.session_state[STAGE]
+    S["i"] += 1
+    S.pop("res", None)
+    S["t0"] = time.time()
+
+
+def _stage_quit() -> None:
+    st.session_state.pop(STAGE, None)
+
+
+def _stage() -> None:
+    S = st.session_state.get(STAGE)
+    if not S:
+        with card("ac-stage"):
+            st.markdown(f"#### 階段一階段考\n"
+                        f"{STAGE_N} 張**沒做過**的真實歷史圖，分別來自六課中的五課；股票與日期隱藏，價格以決定日收盤＝100 換算，沒有提示。\n\n"
+                        f"- 每一張都要先判斷是哪一種型態（或沒有型態），再標轉折、畫線、寫確認與失效條件。\n"
+                        f"- **通過標準**：{STAGE_N} 張平均 ≥ {STAGE_PASS} 分，而且沒有任何重大觀念錯誤。\n"
+                        "- 每張送出後會立刻顯示評分與參考答案；中途離開不會保留這一場。")
+        past = [e for e in _log() if e["type"] == "stage"]
+        if past:
+            st.caption("過去的階段考：" + "；".join(f"{e['at'][:10]} 平均 {e['avg']:g} 分（{'通過' if e['passed'] else '未通過'}）" for e in past[-5:]))
+        st.button("開始階段考", type="primary", key="stage_start", on_click=_stage_start)
+        return
+    n, i = len(S["cases"]), S["i"]
+    if n < STAGE_N:
+        st.warning("題庫裡可用的圖不夠，這一場只有 {} 張。".format(n))
+    if i >= n:
+        _stage_summary(S)
+        return
+    st.progress(i / max(n, 1), text=f"第 {i + 1} / {n} 張")
+    cid = S["cases"][i]
+    b = _built(cid)
+    if b is None:
+        st.warning("這一張暫時無法載入（資料來源沒有回應），會跳過、不計分。")
+        if not any(r["case"] == cid for r in S["results"]):
+            S["results"].append({"case": cid, "skipped": True})
+        st.button("下一張", key=f"stage_skip_{i}", on_click=_stage_next)
+        return
+    res = S.get("res")
+    if res and res["case"] == cid:
+        _review(STAGE1, "exam", b, res)
+        st.button("下一張" if i + 1 < n else "看總成績", type="primary", key=f"stage_next_{i}", on_click=_stage_next)
+        return
+    st.caption("股票與日期在送出後公開；價格以決定日收盤＝100 換算；下方是成交量相對 20 日均量的倍數。")
+    with st.expander("怎麼標？", expanded=False):
+        st.markdown("1. 先判斷型態，再標轉折點：雙底雙頂 3 個；三角形、楔形、矩形 4 個；頭肩、旗形 5 個。\n"
+                    "2. 雙底雙頂、頭肩用「頸線」（點兩下，水平的頸線就點在同一個價位）；三角形、楔形、旗形、矩形用「上邊界」「下邊界」。\n"
+                    "3. 方向未定的型態（對稱三角形、矩形）：「確認價」填向上突破的價位、「失效價」填向下跌破的價位。")
+    marks = academy_chart.render(_payload(b, f"stage-{cid}", STAGE1, exam=True), key="academy_stage_chart")
+    ans = _answer_form(STAGE1, "stage", b, marks)
+    if ans is None:
+        st.button("放棄這一場", key=f"stage_quit_{i}", on_click=_stage_quit)
+        return
+    fam = ans.pattern if ans.pattern in g.BULLISH else (b.case.pattern if b.case.pattern in g.BULLISH else "double_bottom")
+    result = g.grade(ans, cs.shift_ref(b), b.bars, family=fam)
+    secs = time.time() - S["t0"]
+    entry = sk.attempt("exam", cid, b.case.symbol, result)
+    entry.update(seconds=round(secs), lesson=b.case.lesson, stage=1)
+    _log().append(entry)
+    S["results"].append({"case": cid, "lesson": b.case.lesson, "total": result.total, "major": result.major})
+    S["res"] = {"case": cid, "result": result, "marks": marks, "seconds": secs}
+    st.rerun()
+
+
+def _stage_summary(S: dict) -> None:
+    done = [r for r in S["results"] if not r.get("skipped")]
+    avg = round(sum(r["total"] for r in done) / len(done), 1) if done else 0.0
+    majors = sorted({m for r in done for m in r["major"]})
+    passed = bool(done) and avg >= STAGE_PASS and not majors and len(done) >= STAGE_N
+    if not S["logged"]:
+        _log().append({"type": "stage", "stage": 1, "at": datetime.now().isoformat(timespec="seconds"), "avg": avg, "passed": passed,
+                       "cases": [r["case"] for r in done], "major": majors})
+        S["logged"] = True
+    st.markdown("#### 階段一階段考：總成績")
+    c1, c2 = st.columns(2)
+    c1.metric("平均", f"{avg:g} / 100")
+    c2.metric("結果", "通過" if passed else "未通過")
+    names = {k: v.title for k, v in LESSONS.items()}
+    st.dataframe(pd.DataFrame([{"第幾張": n, "課程": names.get(r["lesson"], "—"), "分數": r["total"],
+                                "重大錯誤": "、".join(g.MAJOR[m][0] for m in r["major"]) or "—"} for n, r in enumerate(done, 1)]),
+                 hide_index=True, width="stretch")
+    if not passed:
+        why = []
+        if len(done) < STAGE_N:
+            why.append(f"有 {STAGE_N - len(done)} 張沒有完成")
+        if avg < STAGE_PASS:
+            why.append(f"平均 {avg:g} 分，未達 {STAGE_PASS} 分")
+        if majors:
+            why.append("出現重大觀念錯誤：" + "、".join(g.MAJOR[m][0] for m in majors))
+        st.warning("未通過的原因：" + "；".join(why) + "。補強建議在「5 複習與能力」。")
+    else:
+        st.success("恭喜通過階段一！可以在「5 複習與能力」看各項能力的進度。")
+    st.button("再考一次（會換沒做過的圖）", type="primary", key="stage_again", on_click=_stage_start)
+
+
 # ---- 5 複習與能力 ----------------------------------------------------------------
 def _skills() -> None:
     lv = sk.levels(_log())
@@ -362,6 +479,12 @@ def _skills() -> None:
     rows = [{"能力": sk.SKILLS[k], "知道": mark(v.know), "能解釋": mark(v.explain), "能應用": mark(v.apply) + ("（需要複習）" if v.stale else ""),
              "下一步": v.next_step} for k, v in lv.items()]
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    stages = [e for e in _log() if e["type"] == "stage"]
+    if stages:
+        st.markdown("#### 階段考")
+        st.dataframe(pd.DataFrame([{"時間": e["at"].replace("T", " "), "階段": f"階段{'一' if e.get('stage') == 1 else e.get('stage')}",
+                                    "平均": e["avg"], "結果": "通過" if e["passed"] else "未通過"} for e in reversed(stages[-10:])]),
+                     hide_index=True, width="stretch")
     att = [e for e in _log() if e["type"] in ("practice", "exam")]
     if att:
         st.markdown("#### 最近的作答")
@@ -404,7 +527,12 @@ def _skills() -> None:
 
 def render_academy() -> None:
     names = {f"第 {n} 課：{L.title}": k for n, (k, L) in enumerate(LESSONS.items(), 1)}
+    names[STAGE1.title] = STAGE1.key
     pick = st.segmented_control("課程", list(names), key="academy_lesson", default=list(names)[0], label_visibility="collapsed") or list(names)[0]
+    if names[pick] == STAGE1.key:
+        _stage()
+        academy_store.sync(LOG)
+        return
     L = LESSONS[names[pick]]
     with card("ac-goal"):
         st.markdown(f"**技術分析學院・{pick}**　學會在真實圖表上標出結構、寫出確認與失效條件。"

@@ -113,7 +113,7 @@ def load(text: str) -> list[dict]:
         raise ValueError("這不是 TradePilot 學院匯出的學習紀錄")
     log = []
     for e in data["log"]:
-        if not isinstance(e, dict) or e.get("type") not in ("concept", "practice", "exam") or "at" not in e:
+        if not isinstance(e, dict) or e.get("type") not in ("concept", "practice", "exam", "stage") or "at" not in e:
             raise ValueError("學習紀錄裡有無法辨識的項目")
         datetime.fromisoformat(e["at"])
         log.append(e)

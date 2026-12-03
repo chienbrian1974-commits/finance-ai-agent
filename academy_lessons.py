@@ -29,10 +29,14 @@ class Lesson:
     reversed_fix: str                          # 方向弄反時的補強
     min_pivots: int
     boundaries: bool = False       # 上下兩條邊界（三角形等），作答時要畫兩條線、選兩個方向與突破方向
+    mixed: bool = False            # 階段考：所有型態混在一起，工具與作答欄位依選的型態而定
 
     @property
     def tools(self) -> list[list[str]]:
         """標記圖的工具列：[鍵, 名稱, 種類]。"""
+        if self.mixed:
+            return [["pivot", "轉折點", "pivot"], ["neck", "頸線", "line"], ["upper", "上邊界", "line"], ["lower", "下邊界", "line"],
+                    ["confirm", "確認價", "level"], ["invalid", "失效價", "level"]]
         if self.boundaries:
             return [["pivot", "轉折點", "pivot"], ["upper", "上邊界", "line"], ["lower", "下邊界", "line"], ["confirm", "確認價", "level"], ["invalid", "失效價", "level"]]
         return [["pivot", "轉折點", "pivot"], ["neck", "頸線", "line" if self.neck_mode == "line" else "level"], ["confirm", "確認價", "level"], ["invalid", "失效價", "level"]]
@@ -392,3 +396,22 @@ RECT = Lesson(
 )
 
 LESSONS: dict[str, Lesson] = {"double": DOUBLE, "hs": HS, "tri": TRI, "wedge": WEDGE, "flag": FLAG, "rect": RECT}
+
+
+# ---- 階段一階段考：六課的型態混在一起 ---------------------------------------------------
+BOUNDARY_PREFIX = ("tri_", "wedge_", "flag_", "rect")
+PIVOTS_NEEDED = {"double_bottom": 3, "double_top": 3, "hs_top": 5, "hs_bottom": 5, "flag_bull": 5, "flag_bear": 5}   # 其他（三角形、楔形、矩形）4 個
+
+STAGE1 = Lesson(
+    key="stage1", title="階段一階段考", patterns=tuple(p for L in LESSONS.values() for p in L.patterns), neck_mode="line",
+    heading="", teach="", note="", concepts=[], demo_steps=(), demo_text=lambda ref: [], look_for=lambda ref: "",
+    reversed_fix="回到對應課程的「示範」比較方向相反的兩種型態，再做 2 題實戰。", min_pivots=3, mixed=True,
+)
+
+
+def needs_boundaries(pattern: str | None) -> bool:
+    return bool(pattern) and pattern.startswith(BOUNDARY_PREFIX)
+
+
+def pivots_needed(pattern: str | None) -> int:
+    return PIVOTS_NEEDED.get(pattern or "", 4 if needs_boundaries(pattern) else 3)

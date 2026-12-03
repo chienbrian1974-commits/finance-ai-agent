@@ -330,3 +330,17 @@ def test_rect_perfect_and_direction():
     assert any(i.label == "上方確認價" for i in r.items) and any(i.label == "下方確認價" for i in r.items)
     a.direction = "向下"
     assert g.grade(a, ref, d, family="rect").sections["型態辨識"] == 16
+
+
+def test_stage_records_roundtrip_and_do_not_change_levels():
+    stage = {"type": "stage", "stage": 1, "at": "2026-12-03T10:00:00", "avg": 85.0, "passed": True, "cases": ["a"], "major": []}
+    log = knows() + [stage]
+    assert sk.load(sk.dump(log)) == log
+    assert sk.levels(log, date(2026, 12, 3))["pattern"].level == sk.levels(knows(), date(2026, 12, 3))["pattern"].level
+
+
+def test_stage_pattern_helpers():
+    from academy_lessons import STAGE1, needs_boundaries, pivots_needed
+    assert len(STAGE1.patterns) == 12 and len(set(STAGE1.patterns)) == 12
+    assert pivots_needed("double_top") == 3 and pivots_needed("hs_bottom") == 5 and pivots_needed("tri_sym") == 4 and pivots_needed("flag_bull") == 5
+    assert needs_boundaries("rect") and needs_boundaries("wedge_fall") and not needs_boundaries("hs_top") and not needs_boundaries(None)
