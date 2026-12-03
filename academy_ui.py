@@ -14,7 +14,7 @@ import streamlit as st
 
 import academy_chart
 import academy_store
-from core.academy import cases as cs, grading as g, skills as sk, trend as tr
+from core.academy import cases as cs, grading as g, skills as sk, tline as tl, trend as tr
 from academy_lessons import LESSONS, STAGE1, STAGE1_LESSONS, Lesson, needs_boundaries, pivots_needed
 from core.instruments import load_master
 from core.net import log, memo
@@ -154,6 +154,11 @@ def _demo_case(L: Lesson, pool: list[cs.Case]) -> str | None:
 def _demo(L: Lesson) -> None:
     if L.kind == "trend":
         choices = {f"{cs.TREND_KINDS[k]}範例": _demo_case(L, [c for c in _bank(L) if c.kind == k]) for k in ("up", "down", "range")}
+    elif L.kind == "tline":
+        ok = [c for c in _bank(L) if c.kind == "line_ok"]
+        choices = {"上升趨勢線範例": _demo_case(L, [c for c in ok if "上升" in _tline_dir(c)]),
+                   "下降趨勢線範例": _demo_case(L, [c for c in ok if "下降" in _tline_dir(c)]),
+                   "被突破的趨勢線範例": _demo_case(L, [c for c in _bank(L) if c.kind == "line_broken"])}
     else:
         bank = [c for c in _bank(L) if c.kind == "confirmed"]
         choices = {f"{g.PATTERNS[p]}範例": _demo_case(L, [c for c in bank if c.pattern == p]) for p in L.patterns}
@@ -175,9 +180,16 @@ def _demo(L: Lesson) -> None:
         st.session_state[sk_key] = k + 1
         st.rerun()
     marks = dict(academy_chart.EMPTY)
-    if k >= 1:
+    if k >= 1 and L.kind == "tline":
+        marks["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["pivots"][:2], ref["pivot_prices"][:2], ("L", "L") if ref["direction"] == "上升趨勢線" else ("H", "H"))]
+    elif k >= 1:
         marks["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["pivots"], ref["pivot_prices"], b.case.kinds or cs.PATTERNS[ref["pattern"]][2])]
-    if L.kind == "trend":
+    if L.kind == "tline":
+        if k >= 2:
+            marks["lower_line"] = ref["lower_pts"]
+        if k >= 3:
+            marks["upper_line"] = ref["upper_pts"]
+    elif L.kind == "trend":
         if k >= 3 and ref["invalid"] is not None:
             marks["invalid"] = ref["invalid"]
     elif k >= 2:
@@ -188,7 +200,7 @@ def _demo(L: Lesson) -> None:
         else:
             marks["neck"] = ref["neck"]
         marks["confirm"] = ref["confirm"]
-    if k >= 3 and L.kind != "trend":
+    if k >= 3 and L.kind == "pattern":
         marks["invalid"] = ref["invalid"]
     case = b.case
     st.caption(f"{case.symbol}　{case.start} 到 {case.decision}（價格以決定日收盤＝100 換算；下方是成交量相對 20 日均量的倍數）")
@@ -285,6 +297,31 @@ def _trend_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> tr.TrendAnswe
                           key=marks["invalid"], evidence=chosen, risk=risk, note=note)
 
 
+def _tline_dir(c: cs.Case) -> str:
+    b = _built(c.id)
+    return b.ref.direction if b is not None and b.ref is not None else ""
+
+
+def _tline_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> tl.TlineAnswer | None:
+    key = f"{mode}_{b.case.id}"
+    c1, c2 = st.columns(2)
+    direction = c1.radio("這是哪一種趨勢線？", tl.DIRS, index=None, key=f"ld_{key}")
+    status = c2.radio("決定日時這條線", tl.STATUSES, index=None, key=f"ls2_{key}")
+    risk = st.radio("什麼情況代表這條趨勢線失效？", tl.RISKS, index=None, key=f"lr_{key}")
+    note = st.text_input("一句話說明（只寫看到的結構與條件）", key=f"ln_{key}", max_chars=200)
+    at = len(b.bars) - 1
+    v_line, v_chan = academy_chart.line_value(marks, "lower", at), academy_chart.line_value(marks, "upper", at)
+    st.caption(f"趨勢線在決定日：{'—' if marks['lower_line'] is None else f'{v_line:.2f}'}；通道線在決定日：{'—' if marks['upper_line'] is None else f'{v_chan:.2f}'}")
+    missing = [t for ok, t in ((marks["lower_line"] is not None, "趨勢線（點兩下）"), (direction is not None, "趨勢線種類"),
+                               (status is not None, "狀態"), (risk is not None, "失效條件")) if not ok]
+    if not st.button("送出答案", type="primary", key=f"go_{key}"):
+        return None
+    if missing:
+        st.warning("送出前請補上：" + "、".join(missing))
+        return None
+    return tl.TlineAnswer(direction=direction, status=status, line=marks["lower_line"], chan=marks["upper_line"], risk=risk, note=note)
+
+
 def _numbered(pivots):
     """高點、低點各自編號（L1、H1、L2），和圖上的標籤一致。"""
     cnt = {"H": 0, "L": 0}
@@ -329,6 +366,8 @@ def _review(L: Lesson, mode: str, b: cs.Built, res: dict) -> None:
         st.error(f"重大觀念錯誤：{g.MAJOR[m][0]}。補強：{REMEDY[m] or L.reversed_fix}", icon=":material/error:")
     if L.kind == "trend":
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['state']}**" + (f"，{ref['phase']}" if ref["phase"] else ""))
+    elif L.kind == "tline":
+        st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['direction']}**，{ref['status']}")
     else:
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{g.PATTERNS[ref['pattern'] if ref and ref['valid'] else g.NONE]}**"
                     + (f"，狀態「{ref['status']}」" if ref and ref["valid"] else "")
@@ -338,9 +377,10 @@ def _review(L: Lesson, mode: str, b: cs.Built, res: dict) -> None:
     st.caption("實線箭頭與實線是你的標記；圓點與虛線是參考答案；淡色 K 線是決定日之後的 30 根。")
     rows = [{"項目": f"{it.section}：{it.label}", "得分": f"{it.got:g} / {it.full:g}" if it.full else f"{it.got:g}", "說明": it.why} for it in r.items]
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    with st.expander("證據清單在這張圖上的對錯"):
-        evs = [(k, text) for k, text in tr.EVIDENCE] if L.kind == "trend" else [(e.id, e.text) for e in g.evidence_list(ref["pattern"] if ref else L.patterns[0])]
-        st.dataframe(pd.DataFrame([{"證據": text, "在圖上成立": "是" if r.truth.get(k) else "否"} for k, text in evs]), hide_index=True, width="stretch")
+    if r.truth or L.kind == "pattern":
+        with st.expander("證據清單在這張圖上的對錯"):
+            evs = [(k, text) for k, text in tr.EVIDENCE] if L.kind == "trend" else [(e.id, e.text) for e in g.evidence_list(ref["pattern"] if ref else L.patterns[0])]
+            st.dataframe(pd.DataFrame([{"證據": text, "在圖上成立": "是" if r.truth.get(k) else "否"} for k, text in evs]), hide_index=True, width="stretch")
 
 
 @st.fragment
@@ -371,7 +411,11 @@ def _question(L: Lesson, mode: str) -> None:
                     + ("方向未定的型態（對稱三角形、矩形）：「確認價」填向上突破的價位，「失效價」填向下跌破的價位；" if g.TWO_WAY & set(L.patterns) else "") if L.boundaries
                     else "選「頸線」後點兩下：第一個谷（峰）、第二個谷（峰），會連成一條可以傾斜的線並延伸到決定日；" if L.neck_mode == "line"
                     else "選「頸線」點圖上的價位；")
-        if L.kind == "trend":
+        if L.kind == "tline":
+            st.markdown("1. 先判斷趨勢方向。選「趨勢線」，點兩下：上升趨勢點兩個較高的低點、下降趨勢點兩個較低的高點（靠近 K 線最低／最高價會自動對齊）。\n"
+                        "2. 選「通道線」，點兩下畫出和趨勢線平行的另一邊（通過兩個連接點中間的轉折）。▲▼ 可以整條微調。\n"
+                        "3. 在下面選趨勢線種類、狀態與失效條件，送出。")
+        elif L.kind == "trend":
             st.markdown("1. 選「轉折點」，標出決定日當時已經確認的最近四個轉折（高、低交替）；點 K 線會自動對齊最高或最低價。\n"
                         "2. 選「關鍵價位」，點圖上的價位（上升趨勢＝最近一個較高的低點；下降趨勢＝最近一個較低的高點；盤整不用標）。\n"
                         "3. 在下面選趨勢、階段、證據與失效條件，送出。")
@@ -386,6 +430,11 @@ def _question(L: Lesson, mode: str) -> None:
         if ans is None:
             return
         result = tr.grade(ans, cs.shift_ref(b), hints=hints)
+    elif L.kind == "tline":
+        ans = _tline_form(L, mode, b, marks)
+        if ans is None:
+            return
+        result = tl.grade(ans, cs.shift_ref(b), len(b.bars) - 1, hints=hints)
     else:
         ans = _answer_form(L, mode, b, marks)
         if ans is None:

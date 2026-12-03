@@ -7,13 +7,15 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import double, flag, hs, rect, trend, tri, wedge
+from . import double, flag, hs, rect, tline, trend, tri, wedge
 from .structure import RULE_VERSION, Pivot, prepare
 
 FILE = Path(__file__).resolve().parents[2] / "data" / "academy" / "cases.json"
 KINDS = {"confirmed": "已確認", "failed": "已失效", "lookalike": "外觀像但不成立", "forming": "形成中", "none": "沒有型態"}
 TREND_KINDS = {"up": "上升趨勢", "down": "下降趨勢", "range": "盤整", "up_broken": "上升趨勢被破壞", "down_broken": "下降趨勢被破壞"}
+TLINE_KINDS = {"line_ok": "有效", "line_broken": "已被突破，需要重畫"}
 KINDS.update(TREND_KINDS)
+KINDS.update(TLINE_KINDS)
 BEFORE, MAX_BARS = 60, 260
 
 
@@ -43,7 +45,7 @@ PATTERNS = {"double_bottom": (double, True, "LHL"), "double_top": (double, False
             "rect": (rect, "rect", "")}
 LESSONS = {"double": ("double_bottom", "double_top"), "hs": ("hs_top", "hs_bottom"), "tri": ("tri_asc", "tri_desc", "tri_sym"),
            "wedge": ("wedge_rise", "wedge_fall"), "flag": ("flag_bull", "flag_bear"), "rect": ("rect",),
-           "trend": ("trend",)}   # 階段 2：趨勢題（不是型態；參考答案由 trend.reference 計算）
+           "trend": ("trend",), "tline": ("tline",)}   # 階段 2：趨勢題（不是型態；參考答案由 trend.reference 計算）
 
 
 def reference(d: pd.DataFrame, pattern: str, pivots: tuple, decision: int) -> double.Reference:
@@ -89,6 +91,10 @@ def build(case: Case, raw: pd.DataFrame) -> Built | None:
         ref = trend.reference(d, t)
         if ref is None or ref.state != case.status or [f"{d.index[i]:%Y-%m-%d}" for i in ref.pivots] != list(case.pivots):
             return None
+    elif case.pattern == "tline":
+        ref = tline.reference(d, t)
+        if ref is None or ref.status != case.status or [f"{d.index[i]:%Y-%m-%d}" for i in ref.pivots] != list(case.pivots):
+            return None
     elif case.pattern != "none":
         ids = [_idx(d, x) for x in case.pivots]
         if None in ids:
@@ -110,7 +116,7 @@ def shift_ref(b: Built) -> dict | None:
     """參考答案換到題目座標：位置以圖的第一根為 0，價格以決定日收盤＝100。"""
     if b.ref is None:
         return None
-    if isinstance(b.ref, trend.TrendRef):
+    if isinstance(b.ref, (trend.TrendRef, tline.TlineRef)):
         return b.ref.shifted(b.offset, b.scale)
     return ref_dict(b.ref, b.offset, b.scale)
 

@@ -747,6 +747,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "1216-tline-2023-11-16",
+  "symbol": "TW:1216",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2023-03-23",
+  "decision": "2023-11-16",
+  "pivots": [
+   "2023-08-15",
+   "2023-10-04",
+   "2023-10-11",
+   "2023-10-26"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
   "id": "1216-top-2024-05-23",
   "symbol": "TW:1216",
   "pattern": "double_top",
@@ -1334,6 +1354,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "1301-tline-2026-02-24",
+  "symbol": "TW:1301",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2025-06-25",
+  "decision": "2026-02-24",
+  "pivots": [
+   "2026-01-09",
+   "2026-01-13",
+   "2026-01-28",
+   "2026-02-02"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
   "id": "1301-top-2025-12-04",
   "symbol": "TW:1301",
   "pattern": "double_top",
@@ -1849,6 +1889,26 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "1303-tline-2026-02-04",
+  "symbol": "TW:1303",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2025-06-16",
+  "decision": "2026-02-04",
+  "pivots": [
+   "2026-01-05",
+   "2026-01-09",
+   "2026-01-14",
+   "2026-01-28"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
  },
  {
   "id": "1303-trend-2022-11-16",
@@ -3485,6 +3545,26 @@
   "kinds": ""
  },
  {
+  "id": "2207-tline-2025-01-22",
+  "symbol": "TW:2207",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2024-05-30",
+  "decision": "2025-01-22",
+  "pivots": [
+   "2024-09-09",
+   "2024-09-30",
+   "2024-12-20",
+   "2025-01-07"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2207-trend-2022-12-23",
   "symbol": "TW:2207",
   "pattern": "trend",
@@ -3857,6 +3937,26 @@
   "note": "人工檢查（2026-12-03，矩形課，規則版本 2026.12-2 的圖）",
   "lesson": "rect",
   "kinds": ""
+ },
+ {
+  "id": "2303-tline-2023-07-27",
+  "symbol": "TW:2303",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2022-11-22",
+  "decision": "2023-07-27",
+  "pivots": [
+   "2023-05-15",
+   "2023-05-29",
+   "2023-06-01",
+   "2023-06-15"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
  },
  {
   "id": "2303-trend-2023-07-27",
@@ -5596,6 +5696,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2330-tline-2024-02-23",
+  "symbol": "TW:2330",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2023-06-28",
+  "decision": "2024-02-23",
+  "pivots": [
+   "2024-01-05",
+   "2024-01-29",
+   "2024-02-01",
+   "2024-02-15"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2330-top-2025-01-22",
   "symbol": "TW:2330",
   "pattern": "double_top",
@@ -6805,6 +6925,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2382-tline-2025-02-05",
+  "symbol": "TW:2382",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2024-06-04",
+  "decision": "2025-02-05",
+  "pivots": [
+   "2024-11-01",
+   "2024-11-08",
+   "2024-12-19",
+   "2025-01-06"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2382-top-2025-10-27",
   "symbol": "TW:2382",
   "pattern": "double_top",
@@ -7283,6 +7423,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2395-tline-2022-12-22",
+  "symbol": "TW:2395",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2022-05-09",
+  "decision": "2022-12-22",
+  "pivots": [
+   "2022-08-05",
+   "2022-09-07",
+   "2022-09-13",
+   "2022-11-04"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2395-trend-2022-12-22",
   "symbol": "TW:2395",
   "pattern": "trend",
@@ -7706,6 +7866,46 @@
   "note": "人工檢查（2026-12-03，矩形課，規則版本 2026.12-2 的圖）",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "2409-tline-2025-01-09",
+  "symbol": "TW:2409",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2024-05-17",
+  "decision": "2025-01-09",
+  "pivots": [
+   "2024-11-04",
+   "2024-11-07",
+   "2024-12-20",
+   "2024-12-24"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2409-tline-2025-11-27",
+  "symbol": "TW:2409",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2025-04-08",
+  "decision": "2025-11-27",
+  "pivots": [
+   "2025-08-04",
+   "2025-08-21",
+   "2025-09-11",
+   "2025-09-25"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
  },
  {
   "id": "2409-trend-2023-03-23",
@@ -9666,6 +9866,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2603-tline-2023-11-27",
+  "symbol": "TW:2603",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2023-04-06",
+  "decision": "2023-11-27",
+  "pivots": [
+   "2023-07-04",
+   "2023-07-13",
+   "2023-09-18",
+   "2023-10-20"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2603-top-2023-04-18",
   "symbol": "TW:2603",
   "pattern": "double_top",
@@ -11220,6 +11440,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2882-tline-2025-02-27",
+  "symbol": "TW:2882",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2024-06-27",
+  "decision": "2025-02-27",
+  "pivots": [
+   "2024-12-16",
+   "2024-12-20",
+   "2024-12-30",
+   "2025-01-13"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2882-top-2022-04-11",
   "symbol": "TW:2882",
   "pattern": "double_top",
@@ -11796,6 +12036,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2886-tline-2023-02-10",
+  "symbol": "TW:2886",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2022-06-16",
+  "decision": "2023-02-10",
+  "pivots": [
+   "2022-11-04",
+   "2022-12-01",
+   "2023-01-03",
+   "2023-01-30"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2886-trend-2023-02-10",
   "symbol": "TW:2886",
   "pattern": "trend",
@@ -12288,6 +12548,26 @@
   "note": "",
   "lesson": "rect",
   "kinds": "LHLH"
+ },
+ {
+  "id": "2891-tline-2025-07-14",
+  "symbol": "TW:2891",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2024-11-13",
+  "decision": "2025-07-14",
+  "pivots": [
+   "2025-04-14",
+   "2025-04-22",
+   "2025-05-23",
+   "2025-06-02"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
  },
  {
   "id": "2891-top-2022-02-09",
@@ -13316,6 +13596,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "3008-tline-2026-01-15",
+  "symbol": "TW:3008",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2025-05-26",
+  "decision": "2026-01-15",
+  "pivots": [
+   "2025-12-16",
+   "2025-12-29",
+   "2025-12-31",
+   "2026-01-05"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "3008-top-2022-09-08",
   "symbol": "TW:3008",
   "pattern": "double_top",
@@ -13835,6 +14135,26 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "3034-tline-2022-11-02",
+  "symbol": "TW:3034",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2022-03-15",
+  "decision": "2022-11-02",
+  "pivots": [
+   "2022-09-07",
+   "2022-09-13",
+   "2022-09-30",
+   "2022-10-24"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
  },
  {
   "id": "3034-trend-2022-11-02",
@@ -18186,6 +18506,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "CSCO-tline-2023-11-30",
+  "symbol": "US:CSCO",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2023-04-13",
+  "decision": "2023-11-30",
+  "pivots": [
+   "2023-10-16",
+   "2023-10-30",
+   "2023-11-08",
+   "2023-11-16"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
   "id": "CSCO-trend-2023-11-30",
   "symbol": "US:CSCO",
   "pattern": "trend",
@@ -18761,6 +19101,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "CVX-tline-2025-04-29",
+  "symbol": "US:CVX",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2024-09-06",
+  "decision": "2025-04-29",
+  "pivots": [
+   "2025-03-05",
+   "2025-03-10",
+   "2025-03-13",
+   "2025-03-26"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "CVX-top-2023-10-19",
   "symbol": "US:CVX",
   "pattern": "double_top",
@@ -19296,6 +19656,46 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "DIS-tline-2023-01-23",
+  "symbol": "US:DIS",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2022-06-02",
+  "decision": "2023-01-23",
+  "pivots": [
+   "2022-11-01",
+   "2022-11-09",
+   "2022-11-21",
+   "2022-12-28"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "DIS-tline-2025-04-21",
+  "symbol": "US:DIS",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2024-08-28",
+  "decision": "2025-04-21",
+  "pivots": [
+   "2025-03-13",
+   "2025-03-26",
+   "2025-04-07",
+   "2025-04-09"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
  },
  {
   "id": "DIS-top-2022-02-10",
@@ -19962,6 +20362,46 @@
   "note": "",
   "lesson": "rect",
   "kinds": ""
+ },
+ {
+  "id": "GOOGL-tline-2024-08-22",
+  "symbol": "US:GOOGL",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2024-01-03",
+  "decision": "2024-08-22",
+  "pivots": [
+   "2024-07-10",
+   "2024-07-26",
+   "2024-07-31",
+   "2024-08-05"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "GOOGL-tline-2026-04-14",
+  "symbol": "US:GOOGL",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2025-08-22",
+  "decision": "2026-04-14",
+  "pivots": [
+   "2026-02-06",
+   "2026-02-17",
+   "2026-02-23",
+   "2026-03-30"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
  },
  {
   "id": "GOOGL-trend-2023-04-18",
@@ -20998,6 +21438,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "HD-tline-2024-11-26",
+  "symbol": "US:HD",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2024-04-10",
+  "decision": "2024-11-26",
+  "pivots": [
+   "2024-08-26",
+   "2024-09-05",
+   "2024-10-15",
+   "2024-11-06"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
   "id": "HD-trend-2023-10-26",
   "symbol": "US:HD",
   "pattern": "trend",
@@ -21535,6 +21995,26 @@
   "note": "",
   "lesson": "rect",
   "kinds": "LHLH"
+ },
+ {
+  "id": "IBM-tline-2023-08-28",
+  "symbol": "US:IBM",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2023-01-06",
+  "decision": "2023-08-28",
+  "pivots": [
+   "2023-06-16",
+   "2023-06-23",
+   "2023-08-09",
+   "2023-08-18"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
  },
  {
   "id": "IBM-trend-2022-10-21",
@@ -22158,6 +22638,26 @@
   "kinds": ""
  },
  {
+  "id": "INTC-tline-2026-08-31",
+  "symbol": "US:INTC",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2026-01-09",
+  "decision": "2026-08-31",
+  "pivots": [
+   "2026-06-05",
+   "2026-06-30",
+   "2026-07-29",
+   "2026-08-13"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "INTC-top-2025-03-18",
   "symbol": "US:INTC",
   "pattern": "double_top",
@@ -22652,6 +23152,26 @@
   "reviewed": false,
   "note": "",
   "lesson": "rect",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "JNJ-tline-2026-08-17",
+  "symbol": "US:JNJ",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2025-12-24",
+  "decision": "2026-08-17",
+  "pivots": [
+   "2026-06-22",
+   "2026-07-07",
+   "2026-07-21",
+   "2026-07-28"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
   "kinds": "LHLH"
  },
  {
@@ -27314,6 +27834,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "NKE-tline-2023-02-28",
+  "symbol": "US:NKE",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2022-07-11",
+  "decision": "2023-02-28",
+  "pivots": [
+   "2022-12-20",
+   "2023-01-13",
+   "2023-01-24",
+   "2023-02-02"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "NKE-top-2023-02-02",
   "symbol": "US:NKE",
   "pattern": "double_top",
@@ -28451,6 +28991,46 @@
   "reviewed": true,
   "note": "人工檢查（2026-12-03，矩形課，規則版本 2026.12-2 的圖）",
   "lesson": "rect",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "ORCL-tline-2025-03-27",
+  "symbol": "US:ORCL",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2024-08-06",
+  "decision": "2025-03-27",
+  "pivots": [
+   "2025-01-22",
+   "2025-01-27",
+   "2025-02-18",
+   "2025-03-11"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "ORCL-tline-2026-07-22",
+  "symbol": "US:ORCL",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2025-11-28",
+  "decision": "2026-07-22",
+  "pivots": [
+   "2026-04-10",
+   "2026-04-22",
+   "2026-04-30",
+   "2026-06-01"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
   "kinds": "LHLH"
  },
  {
@@ -29626,6 +30206,46 @@
   "kinds": "HLHL"
  },
  {
+  "id": "PG-tline-2024-06-27",
+  "symbol": "US:PG",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2023-11-06",
+  "decision": "2024-06-27",
+  "pivots": [
+   "2024-03-28",
+   "2024-04-19",
+   "2024-05-21",
+   "2024-05-29"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "PG-tline-2026-04-01",
+  "symbol": "US:PG",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2025-08-12",
+  "decision": "2026-04-01",
+  "pivots": [
+   "2026-01-07",
+   "2026-02-12",
+   "2026-02-18",
+   "2026-02-27"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
+ },
+ {
   "id": "PG-trend-2023-01-13",
   "symbol": "US:PG",
   "pattern": "trend",
@@ -30138,6 +30758,26 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "T-tline-2026-10-05",
+  "symbol": "US:T",
+  "pattern": "tline",
+  "kind": "line_broken",
+  "start": "2026-02-13",
+  "decision": "2026-10-05",
+  "pivots": [
+   "2026-08-05",
+   "2026-09-02",
+   "2026-09-09",
+   "2026-09-15"
+  ],
+  "status": "已被突破，需要重畫",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
  },
  {
   "id": "T-trend-2023-07-27",
@@ -32291,6 +32931,26 @@
   "note": "",
   "lesson": "rect",
   "kinds": "HLHL"
+ },
+ {
+  "id": "XOM-tline-2025-12-08",
+  "symbol": "US:XOM",
+  "pattern": "tline",
+  "kind": "line_ok",
+  "start": "2025-04-21",
+  "decision": "2025-12-08",
+  "pivots": [
+   "2025-09-08",
+   "2025-09-26",
+   "2025-10-16",
+   "2025-11-11"
+  ],
+  "status": "有效",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "tline",
+  "kinds": "LHLH"
  },
  {
   "id": "XOM-top-2022-05-05",

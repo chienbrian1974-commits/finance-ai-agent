@@ -111,7 +111,13 @@ class MarkChart {
       if (i < 0 || i >= n) { this.say(`${name}的兩點要點在題目範圍內`); return; }
       this.push();
       let pt = [i, r2(price)];                               // 靠近已標的轉折點（±1 根、0.25 ATR）時對齊
-      for (const [pi, pp] of this.marks.pivots) if (Math.abs(pi - i) <= 1 && Math.abs(pp - price) <= 0.25 * this.data.atr) pt = [pi, pp];
+      let snapped = false;
+      for (const [pi, pp] of this.marks.pivots) if (Math.abs(pi - i) <= 1 && Math.abs(pp - price) <= 0.25 * this.data.atr) { pt = [pi, pp]; snapped = true; }
+      if (!snapped) {                                        // 沒有標轉折點時，靠近那根的最低（最高）價就對齊
+        const lo = this.data.l[i], hi = this.data.h[i], tol = 0.3 * this.data.atr;
+        if (Math.abs(price - lo) <= tol && Math.abs(price - lo) <= Math.abs(price - hi)) pt = [i, lo];
+        else if (Math.abs(price - hi) <= tol) pt = [i, hi];
+      }
       const nl = this.marks[lk];
       if (!nl || nl.length === 2) { this.marks[lk] = [pt]; this.say(`${name}第一點：第 ${pt[0]} 根 ${pt[1].toFixed(2)}，再點第二點`); }
       else if (nl[0][0] === pt[0]) { this.hist.pop(); this.say("第二點要在不同的 K 線上"); return; }
