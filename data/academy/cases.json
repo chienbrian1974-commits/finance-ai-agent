@@ -1096,6 +1096,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "1216-vol-2023-11-16",
+  "symbol": "TW:1216",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2023-03-23",
+  "decision": "2023-11-16",
+  "pivots": [
+   "2023-08-15",
+   "2023-10-04",
+   "2023-10-11",
+   "2023-10-26"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
   "id": "1216-wedge-fall-2022-11-02",
   "symbol": "TW:1216",
   "pattern": "wedge_fall",
@@ -1760,6 +1780,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "1301-vol-2026-02-24",
+  "symbol": "TW:1301",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2025-06-25",
+  "decision": "2026-02-24",
+  "pivots": [
+   "2026-01-09",
+   "2026-01-13",
+   "2026-01-28",
+   "2026-02-02"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
   "id": "1301-wedge-fall-2023-08-10",
   "symbol": "TW:1301",
   "pattern": "wedge_fall",
@@ -2353,6 +2393,26 @@
   "reviewed": false,
   "note": "",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "1303-vol-2026-02-04",
+  "symbol": "TW:1303",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2025-06-16",
+  "decision": "2026-02-04",
+  "pivots": [
+   "2026-01-05",
+   "2026-01-09",
+   "2026-01-14",
+   "2026-01-28"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -4156,6 +4216,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2207-vol-2025-01-22",
+  "symbol": "TW:2207",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2024-05-30",
+  "decision": "2025-01-22",
+  "pivots": [
+   "2024-09-09",
+   "2024-09-30",
+   "2024-12-20",
+   "2025-01-07"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2207-wedge-none-2023-11-21",
   "symbol": "TW:2207",
   "pattern": "none",
@@ -4660,6 +4740,26 @@
   "reviewed": false,
   "note": "",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2303-vol-2023-07-27",
+  "symbol": "TW:2303",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2022-11-22",
+  "decision": "2023-07-27",
+  "pivots": [
+   "2023-05-15",
+   "2023-05-29",
+   "2023-06-01",
+   "2023-06-15"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -6663,6 +6763,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "2330-vol-2024-02-23",
+  "symbol": "TW:2330",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2023-06-28",
+  "decision": "2024-02-23",
+  "pivots": [
+   "2024-01-05",
+   "2024-01-29",
+   "2024-02-01",
+   "2024-02-15"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2330-wedge-fall-2022-05-10",
   "symbol": "TW:2330",
   "pattern": "wedge_fall",
@@ -7887,6 +8007,26 @@
   "kinds": ""
  },
  {
+  "id": "2382-vol-2025-02-05",
+  "symbol": "TW:2382",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2024-06-04",
+  "decision": "2025-02-05",
+  "pivots": [
+   "2024-11-01",
+   "2024-11-08",
+   "2024-12-19",
+   "2025-01-06"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2382-wedge-rise-2022-08-16",
   "symbol": "TW:2382",
   "pattern": "wedge_rise",
@@ -8386,6 +8526,26 @@
   "note": "人工檢查（2026-12-02，三角形課，規則版本 2026.12-2 的圖）",
   "lesson": "tri",
   "kinds": "LHLH"
+ },
+ {
+  "id": "2395-vol-2022-12-22",
+  "symbol": "TW:2395",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2022-05-09",
+  "decision": "2022-12-22",
+  "pivots": [
+   "2022-08-05",
+   "2022-09-07",
+   "2022-09-13",
+   "2022-11-04"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
  },
  {
   "id": "2395-wedge-fall-2024-04-19",
@@ -9006,6 +9166,46 @@
   "reviewed": true,
   "note": "人工檢查（2026-12-02，三角形課，規則版本 2026.12-2 的圖）",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2409-vol-2025-01-09",
+  "symbol": "TW:2409",
+  "pattern": "vol",
+  "kind": "vol_weak",
+  "start": "2024-05-17",
+  "decision": "2025-01-09",
+  "pivots": [
+   "2024-11-04",
+   "2024-11-07",
+   "2024-12-20",
+   "2024-12-24"
+  ],
+  "status": "量價背離（轉弱警訊）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2409-vol-2025-11-27",
+  "symbol": "TW:2409",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2025-04-08",
+  "decision": "2025-11-27",
+  "pivots": [
+   "2025-08-04",
+   "2025-08-21",
+   "2025-09-11",
+   "2025-09-25"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -11193,6 +11393,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2603-vol-2023-11-27",
+  "symbol": "TW:2603",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2023-04-06",
+  "decision": "2023-11-27",
+  "pivots": [
+   "2023-07-04",
+   "2023-07-13",
+   "2023-09-18",
+   "2023-10-20"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2603-wedge-fall-2022-06-29",
   "symbol": "TW:2603",
   "pattern": "wedge_fall",
@@ -12989,6 +13209,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "2882-vol-2025-02-27",
+  "symbol": "TW:2882",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2024-06-27",
+  "decision": "2025-02-27",
+  "pivots": [
+   "2024-12-16",
+   "2024-12-20",
+   "2024-12-30",
+   "2025-01-13"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2882-wedge-fall-2022-10-04",
   "symbol": "TW:2882",
   "pattern": "wedge_fall",
@@ -13503,6 +13743,26 @@
   "reviewed": false,
   "note": "",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2886-vol-2023-02-10",
+  "symbol": "TW:2886",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2022-06-16",
+  "decision": "2023-02-10",
+  "pivots": [
+   "2022-11-04",
+   "2022-12-01",
+   "2023-01-03",
+   "2023-01-30"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -14191,6 +14451,26 @@
   "reviewed": false,
   "note": "",
   "lesson": "tri",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2891-vol-2025-07-14",
+  "symbol": "TW:2891",
+  "pattern": "vol",
+  "kind": "vol_weak",
+  "start": "2024-11-13",
+  "decision": "2025-07-14",
+  "pivots": [
+   "2025-04-14",
+   "2025-04-22",
+   "2025-05-23",
+   "2025-06-02"
+  ],
+  "status": "量價背離（轉弱警訊）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "HLHL"
  },
  {
@@ -15317,6 +15597,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "3008-vol-2026-01-15",
+  "symbol": "TW:3008",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2025-05-26",
+  "decision": "2026-01-15",
+  "pivots": [
+   "2025-12-16",
+   "2025-12-29",
+   "2025-12-31",
+   "2026-01-05"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
+ },
+ {
   "id": "3008-wedge-fall-2023-09-05",
   "symbol": "TW:3008",
   "pattern": "wedge_fall",
@@ -15832,6 +16132,26 @@
   "reviewed": true,
   "note": "人工檢查（2026-12-02，三角形課，規則版本 2026.12-2 的圖）",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "3034-vol-2022-11-02",
+  "symbol": "TW:3034",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2022-03-15",
+  "decision": "2022-11-02",
+  "pivots": [
+   "2022-09-07",
+   "2022-09-13",
+   "2022-09-30",
+   "2022-10-24"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -20691,6 +21011,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "CSCO-vol-2023-11-30",
+  "symbol": "US:CSCO",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2023-04-13",
+  "decision": "2023-11-30",
+  "pivots": [
+   "2023-10-16",
+   "2023-10-30",
+   "2023-11-08",
+   "2023-11-16"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
   "id": "CSCO-wedge-fall-2023-11-08",
   "symbol": "US:CSCO",
   "pattern": "wedge_fall",
@@ -21358,6 +21698,26 @@
   "reviewed": false,
   "note": "",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "CVX-vol-2025-04-29",
+  "symbol": "US:CVX",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2024-09-06",
+  "decision": "2025-04-29",
+  "pivots": [
+   "2025-03-05",
+   "2025-03-10",
+   "2025-03-13",
+   "2025-03-26"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -22090,6 +22450,46 @@
   "note": "",
   "lesson": "tri",
   "kinds": "HLHL"
+ },
+ {
+  "id": "DIS-vol-2023-01-23",
+  "symbol": "US:DIS",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2022-06-02",
+  "decision": "2023-01-23",
+  "pivots": [
+   "2022-11-01",
+   "2022-11-09",
+   "2022-11-21",
+   "2022-12-28"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "DIS-vol-2025-04-21",
+  "symbol": "US:DIS",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2024-08-28",
+  "decision": "2025-04-21",
+  "pivots": [
+   "2025-03-13",
+   "2025-03-26",
+   "2025-04-07",
+   "2025-04-09"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
  },
  {
   "id": "DIS-wedge-fall-2022-11-21",
@@ -22827,6 +23227,46 @@
   "note": "",
   "lesson": "tri",
   "kinds": "LHLH"
+ },
+ {
+  "id": "GOOGL-vol-2024-08-22",
+  "symbol": "US:GOOGL",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2024-01-03",
+  "decision": "2024-08-22",
+  "pivots": [
+   "2024-07-10",
+   "2024-07-26",
+   "2024-07-31",
+   "2024-08-05"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "GOOGL-vol-2026-04-14",
+  "symbol": "US:GOOGL",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2025-08-22",
+  "decision": "2026-04-14",
+  "pivots": [
+   "2026-02-06",
+   "2026-02-17",
+   "2026-02-23",
+   "2026-03-30"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
  },
  {
   "id": "GOOGL-wedge-fall-2023-01-06",
@@ -23940,6 +24380,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "HD-vol-2024-11-26",
+  "symbol": "US:HD",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2024-04-10",
+  "decision": "2024-11-26",
+  "pivots": [
+   "2024-08-26",
+   "2024-09-05",
+   "2024-10-15",
+   "2024-11-06"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
   "id": "HD-wedge-fall-2022-02-02",
   "symbol": "US:HD",
   "pattern": "wedge_fall",
@@ -24594,6 +25054,26 @@
   "note": "",
   "lesson": "tri",
   "kinds": "LHLH"
+ },
+ {
+  "id": "IBM-vol-2023-08-28",
+  "symbol": "US:IBM",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2023-01-06",
+  "decision": "2023-08-28",
+  "pivots": [
+   "2023-06-16",
+   "2023-06-23",
+   "2023-08-09",
+   "2023-08-18"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
  },
  {
   "id": "IBM-wedge-fall-2023-03-15",
@@ -25346,6 +25826,26 @@
   "kinds": "LHLH"
  },
  {
+  "id": "INTC-vol-2026-08-31",
+  "symbol": "US:INTC",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2026-01-09",
+  "decision": "2026-08-31",
+  "pivots": [
+   "2026-06-05",
+   "2026-06-30",
+   "2026-07-29",
+   "2026-08-13"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
+ },
+ {
   "id": "INTC-wedge-fall-2022-06-01",
   "symbol": "US:INTC",
   "pattern": "wedge_fall",
@@ -25866,6 +26366,26 @@
   "reviewed": false,
   "note": "",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "JNJ-vol-2026-08-17",
+  "symbol": "US:JNJ",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2025-12-24",
+  "decision": "2026-08-17",
+  "pivots": [
+   "2026-06-22",
+   "2026-07-07",
+   "2026-07-21",
+   "2026-07-28"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -31100,6 +31620,26 @@
   "kinds": "HLHL"
  },
  {
+  "id": "NKE-vol-2023-02-28",
+  "symbol": "US:NKE",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2022-07-11",
+  "decision": "2023-02-28",
+  "pivots": [
+   "2022-12-20",
+   "2023-01-13",
+   "2023-01-24",
+   "2023-02-02"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
+ },
+ {
   "id": "NKE-wedge-fall-2023-06-16",
   "symbol": "US:NKE",
   "pattern": "wedge_fall",
@@ -32313,6 +32853,46 @@
   "reviewed": false,
   "note": "",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "ORCL-vol-2025-03-27",
+  "symbol": "US:ORCL",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2024-08-06",
+  "decision": "2025-03-27",
+  "pivots": [
+   "2025-01-22",
+   "2025-01-27",
+   "2025-02-18",
+   "2025-03-11"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "ORCL-vol-2026-07-22",
+  "symbol": "US:ORCL",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2025-11-28",
+  "decision": "2026-07-22",
+  "pivots": [
+   "2026-04-10",
+   "2026-04-22",
+   "2026-04-30",
+   "2026-06-01"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -33754,6 +34334,46 @@
   "kinds": "LHLH"
  },
  {
+  "id": "PG-vol-2024-06-27",
+  "symbol": "US:PG",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2023-11-06",
+  "decision": "2024-06-27",
+  "pivots": [
+   "2024-03-28",
+   "2024-04-19",
+   "2024-05-21",
+   "2024-05-29"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "PG-vol-2026-04-01",
+  "symbol": "US:PG",
+  "pattern": "vol",
+  "kind": "vol_unclear",
+  "start": "2025-08-12",
+  "decision": "2026-04-01",
+  "pivots": [
+   "2026-01-07",
+   "2026-02-12",
+   "2026-02-18",
+   "2026-02-27"
+  ],
+  "status": "不明顯",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
+ },
+ {
   "id": "PG-wedge-fall-2023-11-30",
   "symbol": "US:PG",
   "pattern": "wedge_fall",
@@ -34354,6 +34974,26 @@
   "reviewed": true,
   "note": "人工檢查（2026-12-02，三角形課，規則版本 2026.12-2 的圖）",
   "lesson": "tri",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "T-vol-2026-10-05",
+  "symbol": "US:T",
+  "pattern": "vol",
+  "kind": "vol_weak",
+  "start": "2026-02-13",
+  "decision": "2026-10-05",
+  "pivots": [
+   "2026-08-05",
+   "2026-09-02",
+   "2026-09-09",
+   "2026-09-15"
+  ],
+  "status": "量價背離（轉弱警訊）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
   "kinds": "LHLH"
  },
  {
@@ -36935,6 +37575,26 @@
   "note": "",
   "lesson": "tri",
   "kinds": "HLHL"
+ },
+ {
+  "id": "XOM-vol-2025-12-08",
+  "symbol": "US:XOM",
+  "pattern": "vol",
+  "kind": "vol_healthy",
+  "start": "2025-04-21",
+  "decision": "2025-12-08",
+  "pivots": [
+   "2025-09-08",
+   "2025-09-26",
+   "2025-10-16",
+   "2025-11-11"
+  ],
+  "status": "量價配合（健康）",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "沿用 2.1 已人工檢查的圖（2026-12-03）",
+  "lesson": "vol",
+  "kinds": "LHLH"
  },
  {
   "id": "XOM-wedge-fall-2024-01-22",

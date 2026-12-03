@@ -14,7 +14,7 @@ import streamlit as st
 
 import academy_chart
 import academy_store
-from core.academy import cases as cs, grading as g, skills as sk, tline as tl, trend as tr, zone as zn
+from core.academy import cases as cs, grading as g, skills as sk, tline as tl, trend as tr, vol as vo, zone as zn
 from academy_lessons import LESSONS, STAGE1, STAGE1_LESSONS, Lesson, needs_boundaries, pivots_needed
 from core.instruments import load_master
 from core.net import log, memo
@@ -76,7 +76,7 @@ def _payload(b: cs.Built, version: str, L: Lesson, *, exam: bool, readonly: bool
     col = lambda x, k: [round(float(y), 3) for y in x[k]]                                               # noqa: E731
     p = {"version": version, "o": col(v, "Open"), "h": col(v, "High"), "l": col(v, "Low"), "c": col(v, "Close"), "v": ratio(v),
          "atr": float(v["ATR"].iloc[-1]), "up": up, "down": down, "accent": BLUE, "readonly": readonly, "marks": marks or academy_chart.EMPTY,
-         "neck_mode": L.neck_mode, "tools": L.tools}
+         "neck_mode": L.neck_mode, "tools": L.tools, "vol_pane": 0.6 if L.kind == "vol" else 0.28}
     if future:
         p["future"] = {"o": col(f, "Open"), "h": col(f, "High"), "l": col(f, "Low"), "c": col(f, "Close"), "v": ratio(f)}
     if ref:
@@ -154,6 +154,8 @@ def _demo_case(L: Lesson, pool: list[cs.Case]) -> str | None:
 def _demo(L: Lesson) -> None:
     if L.kind == "trend":
         choices = {f"{cs.TREND_KINDS[k]}範例": _demo_case(L, [c for c in _bank(L) if c.kind == k]) for k in ("up", "down", "range")}
+    elif L.kind == "vol":
+        choices = {f"{name}範例": _demo_case(L, [c for c in _bank(L) if c.kind == k]) for k, name in cs.VOL_KINDS.items()}
     elif L.kind == "zone":
         choices = {"支撐範例": _demo_case(L, [c for c in _bank(L) if c.kind == "support"]),
                    "壓力範例": _demo_case(L, [c for c in _bank(L) if c.kind == "resistance"]),
@@ -184,15 +186,18 @@ def _demo(L: Lesson) -> None:
         st.session_state[sk_key] = k + 1
         st.rerun()
     marks = dict(academy_chart.EMPTY)
-    if L.kind == "zone":
+    if L.kind in ("zone", "vol"):
         pass
     elif k >= 1 and L.kind == "tline":
         marks["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["pivots"][:2], ref["pivot_prices"][:2], ("L", "L") if ref["direction"] == "上升趨勢線" else ("H", "H"))]
     elif k >= 1:
         marks["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["pivots"], ref["pivot_prices"], b.case.kinds or cs.PATTERNS[ref["pattern"]][2])]
-    if L.kind == "zone":
+    if L.kind in ("zone", "vol"):
         if k >= 1:
             marks["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["pivots"], ref["pivot_prices"], ref["kinds"])]
+    if L.kind == "vol":
+        pass                                   # 量價課只標轉折，量看下方的量柱
+    elif L.kind == "zone":
         if k >= 2:
             marks["confirm"], marks["invalid"] = ref["upper"], ref["lower"]
     elif L.kind == "tline":
@@ -308,6 +313,28 @@ def _trend_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> tr.TrendAnswe
                           key=marks["invalid"], evidence=chosen, risk=risk, note=note)
 
 
+def _vol_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> vo.VolAnswer | None:
+    key = f"{mode}_{b.case.id}"
+    state = st.radio("量價關係", vo.STATES, index=None, horizontal=True, key=f"vs_{key}")
+    c1, c2 = st.columns([1, 3])
+    spike = c1.radio("最近 20 根有爆量嗎？（≥ 2.5 倍均量）", vo.SPIKE_ANS, index=None, horizontal=True, key=f"vp_{key}")
+    read = c2.radio("爆量應該怎麼解讀？", vo.SPIKE_READ, index=None, key=f"vr_{key}")
+    st.markdown("**證據**（勾選在這張圖上成立的）")
+    cols = st.columns(2)
+    chosen = {k for n, (k, text) in enumerate(vo.EVIDENCE) if cols[n % 2].checkbox(text, key=f"vev_{key}_{k}")}
+    risk = st.radio("量價背離之後，什麼時候才算趨勢被破壞？", vo.RISKS, index=None, key=f"vk_{key}")
+    note = st.text_input("一句話說明（只寫看到的結構與量）", key=f"vn_{key}", max_chars=200)
+    st.caption("圖上標的：" + ("、".join(f"{k}{n} 第 {i} 根 {p:.2f}" for i, p, k, n in _numbered(marks["pivots"])) or "還沒有轉折點"))
+    missing = [t for ok, t in ((state is not None, "量價關係"), (spike is not None, "有沒有爆量"), (read is not None, "爆量的解讀"),
+                               (risk is not None, "失效條件"), (len(marks["pivots"]) >= L.min_pivots, f"至少 {L.min_pivots} 個轉折點")) if not ok]
+    if not st.button("送出答案", type="primary", key=f"go_{key}"):
+        return None
+    if missing:
+        st.warning("送出前請補上：" + "、".join(missing))
+        return None
+    return vo.VolAnswer(state=state, pivots=[(i, p) for i, p, _ in marks["pivots"]], spike=spike, spike_read=read, evidence=chosen, risk=risk, note=note)
+
+
 def _zone_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> zn.ZoneAnswer | None:
     key = f"{mode}_{b.case.id}"
     c1, c2 = st.columns(2)
@@ -402,6 +429,9 @@ def _review(L: Lesson, mode: str, b: cs.Built, res: dict) -> None:
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['state']}**" + (f"，{ref['phase']}" if ref["phase"] else ""))
     elif L.kind == "tline":
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['direction']}**，{ref['status']}")
+    elif L.kind == "vol":
+        st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['state']}**"
+                    f"（推進段 {ref['adv']:.2f} 倍、修正段 {ref['corr']:.2f} 倍均量；最近 20 根{'有' if ref['spike'] else '沒有'}爆量）")
     elif L.kind == "zone":
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['role']}**（{'有' if ref['flip'] else '沒有'}角色互換），"
                     f"區域 {ref['lower']:.2f}～{ref['upper']:.2f}，被測試 {ref['touches']} 次")
@@ -416,7 +446,7 @@ def _review(L: Lesson, mode: str, b: cs.Built, res: dict) -> None:
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     if r.truth or L.kind == "pattern":
         with st.expander("證據清單在這張圖上的對錯"):
-            evs = list(tr.EVIDENCE) if L.kind == "trend" else list(zn.EVIDENCE) if L.kind == "zone" else [(e.id, e.text) for e in g.evidence_list(ref["pattern"] if ref else L.patterns[0])]
+            evs = list(tr.EVIDENCE) if L.kind == "trend" else list(zn.EVIDENCE) if L.kind == "zone" else list(vo.EVIDENCE) if L.kind == "vol" else [(e.id, e.text) for e in g.evidence_list(ref["pattern"] if ref else L.patterns[0])]
             st.dataframe(pd.DataFrame([{"證據": text, "在圖上成立": "是" if r.truth.get(k) else "否"} for k, text in evs]), hide_index=True, width="stretch")
 
 
@@ -448,7 +478,11 @@ def _question(L: Lesson, mode: str) -> None:
                     + ("方向未定的型態（對稱三角形、矩形）：「確認價」填向上突破的價位，「失效價」填向下跌破的價位；" if g.TWO_WAY & set(L.patterns) else "") if L.boundaries
                     else "選「頸線」後點兩下：第一個谷（峰）、第二個谷（峰），會連成一條可以傾斜的線並延伸到決定日；" if L.neck_mode == "line"
                     else "選「頸線」點圖上的價位；")
-        if L.kind == "zone":
+        if L.kind == "vol":
+            st.markdown("1. 選「轉折點」，標出最近四個已經確認的轉折，把走勢切成推進段與修正段。\n"
+                        "2. 比較下方量柱（相對 20 日均量的倍數）：推進段和修正段，哪邊的量比較大？最近 20 根有沒有超過 2.5 倍的？\n"
+                        "3. 在下面選量價關係、爆量與解讀、證據與失效條件，送出。")
+        elif L.kind == "zone":
             st.markdown("1. 找圖上好幾次在差不多價位轉向的地方。\n"
                         "2. 選「區域上界」點一次、「區域下界」點一次（靠近轉折會自動對齊；▲▼ 可以微調）。\n"
                         "3. 在下面選角色、測試次數、證據與失守條件，送出。")
@@ -471,6 +505,11 @@ def _question(L: Lesson, mode: str) -> None:
         if ans is None:
             return
         result = tr.grade(ans, cs.shift_ref(b), hints=hints)
+    elif L.kind == "vol":
+        ans = _vol_form(L, mode, b, marks)
+        if ans is None:
+            return
+        result = vo.grade(ans, cs.shift_ref(b), hints=hints)
     elif L.kind == "zone":
         ans = _zone_form(L, mode, b, marks)
         if ans is None:

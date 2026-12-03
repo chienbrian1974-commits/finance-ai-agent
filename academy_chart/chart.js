@@ -45,6 +45,7 @@ class MarkChart {
     if (!this.chart) this.create();
     this.wrap.classList.toggle("ro", !!data.readonly);
     this.setTools(data);
+    this.chart?.panes()[1]?.setStretchFactor(data.vol_pane || 0.28);     // 量價課把量的區塊放大
     const fresh = !this.data || this.data.version !== data.version, grew = !fresh && !!data.future !== !!this.data.future;
     this.data = data;
     this.theme();
