@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 import pandas as pd
 
 from .grading import Item, MAJOR, PREDICT, Result, TREND_SECTIONS
-from .structure import BREAK_ATR, Pivot, known, zigzag
+from .structure import BREAK_ATR, K_PIVOT, Pivot, known, zigzag
 
 STEP_ATR = 0.5
 STATES = ("上升趨勢", "下降趨勢", "盤整", "上升趨勢被破壞", "下降趨勢被破壞")
@@ -43,13 +43,13 @@ class TrendRef:
                 "atr": self.atr * k, "truth": dict(self.truth), "valid": True}
 
 
-def last_four(d: pd.DataFrame, decision: int) -> tuple[Pivot, ...] | None:
-    piv = known(zigzag(d.iloc[:decision + 1]), decision)
+def last_four(d: pd.DataFrame, decision: int, k: float = K_PIVOT) -> tuple[Pivot, ...] | None:
+    piv = known(zigzag(d.iloc[:decision + 1], k), decision)
     return tuple(piv[-4:]) if len(piv) >= 4 else None
 
 
-def reference(d: pd.DataFrame, decision: int) -> TrendRef | None:
-    p4 = last_four(d, decision)
+def reference(d: pd.DataFrame, decision: int, k: float = K_PIVOT) -> TrendRef | None:
+    p4 = last_four(d, decision, k)
     if p4 is None:
         return None
     at = float(d["ATR"].iloc[decision])

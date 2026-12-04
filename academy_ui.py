@@ -14,7 +14,7 @@ import streamlit as st
 
 import academy_chart
 import academy_store
-from core.academy import cases as cs, grading as g, skills as sk, tline as tl, trend as tr, vol as vo, zone as zn
+from core.academy import cases as cs, grading as g, mtf as mf, skills as sk, tline as tl, trend as tr, vol as vo, zone as zn
 from academy_lessons import LESSONS, STAGE1, STAGE1_LESSONS, Lesson, needs_boundaries, pivots_needed
 from core.instruments import load_master
 from core.net import log, memo
@@ -82,6 +82,22 @@ def _payload(b: cs.Built, version: str, L: Lesson, *, exam: bool, readonly: bool
     if ref:
         p["ref"] = ref
     return p
+
+
+def _weekly_built(b: cs.Built) -> cs.Built:
+    """多週期題的週線：決定日為止的週 K，用同一個比例換算（決定日收盤＝100）。"""
+    w = b.ref.week_df.copy()
+    w[["Open", "High", "Low", "Close", "ATR"]] *= b.scale
+    return cs.Built(b.case, w, w.iloc[0:0], None, b.scale, 0)
+
+
+def _mtf_charts(L: Lesson, b: cs.Built, version: str, key: str, *, week_marks=None, day_marks=None, ref=None, future=False, exam=False) -> None:
+    r = cs.shift_ref(b)
+    st.markdown("**週線**（最近兩年，一根＝一週）")
+    wref = {"pivots": r["week_pivots"], "pivot_prices": r["week_prices"]} if ref else None
+    academy_chart.render(_payload(_weekly_built(b), f"w-{version}", L, exam=exam, readonly=True, marks=week_marks, ref=wref), key=f"{key}_w")
+    st.markdown("**日線**（最近 160 根）")
+    academy_chart.render(_payload(b, f"d-{version}", L, exam=exam, readonly=True, marks=day_marks, ref=ref, future=future), key=f"{key}_d")
 
 
 def _pick(kind_pool: list[cs.Case], rnd: random.Random) -> str | None:
@@ -154,6 +170,8 @@ def _demo_case(L: Lesson, pool: list[cs.Case]) -> str | None:
 def _demo(L: Lesson) -> None:
     if L.kind == "trend":
         choices = {f"{cs.TREND_KINDS[k]}範例": _demo_case(L, [c for c in _bank(L) if c.kind == k]) for k in ("up", "down", "range")}
+    elif L.kind == "mtf":
+        choices = {f"{name}範例": _demo_case(L, [c for c in _bank(L) if c.kind == k]) for k, name in cs.MTF_KINDS.items()}
     elif L.kind == "vol":
         choices = {f"{name}範例": _demo_case(L, [c for c in _bank(L) if c.kind == k]) for k, name in cs.VOL_KINDS.items()}
     elif L.kind == "zone":
@@ -185,6 +203,17 @@ def _demo(L: Lesson) -> None:
     if c3.button("下一步", disabled=k == len(L.demo_steps) - 1, width="stretch", type="primary", key=f"next_{L.key}"):
         st.session_state[sk_key] = k + 1
         st.rerun()
+    if L.kind == "mtf":
+        wm, dm = dict(academy_chart.EMPTY), dict(academy_chart.EMPTY)
+        if k >= 1:
+            wm["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["week_pivots"], ref["week_prices"], ref["week_kinds"])]
+        if k >= 3:
+            dm["pivots"] = [[i, p, kd] for i, p, kd in zip(ref["pivots"], ref["pivot_prices"], ref["kinds"])]
+        st.caption(f"{b.case.symbol}　到 {b.case.decision} 為止（價格以決定日收盤＝100 換算）")
+        _mtf_charts(L, b, f"demo-{b.case.id}-{k}", f"academy_demo_{L.key}", week_marks=wm, day_marks=dm, future=k >= 5)
+        with card("ac-demo-why"):
+            st.markdown(f"**為什麼**：{L.demo_text(ref)[k]}")
+        return
     marks = dict(academy_chart.EMPTY)
     if L.kind in ("zone", "vol"):
         pass
@@ -313,6 +342,26 @@ def _trend_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> tr.TrendAnswe
                           key=marks["invalid"], evidence=chosen, risk=risk, note=note)
 
 
+def _mtf_form(L: Lesson, mode: str, b: cs.Built) -> mf.MtfAnswer | None:
+    key = f"{mode}_{b.case.id}"
+    c1, c2 = st.columns(2)
+    week = c1.radio("週線的方向", mf.DIRS, index=None, key=f"mw_{key}")
+    day = c2.radio("日線的方向", mf.DIRS, index=None, key=f"md_{key}")
+    rel = st.radio("兩個週期的關係", mf.RELS, index=None, horizontal=True, key=f"mr_{key}")
+    st.markdown("**證據**（勾選在這張圖上成立的）")
+    cols = st.columns(2)
+    chosen = {k for n, (k, text) in enumerate(mf.EVIDENCE) if cols[n % 2].checkbox(text, key=f"mev_{key}_{k}")}
+    write = st.radio("週線和日線不一致時，怎麼寫比較好？", mf.WRITE, index=None, key=f"mk_{key}")
+    note = st.text_input("一句話說明（分開寫週線與日線）", key=f"mn_{key}", max_chars=200)
+    missing = [t for ok, t in ((week is not None, "週線方向"), (day is not None, "日線方向"), (rel is not None, "關係"), (write is not None, "寫法")) if not ok]
+    if not st.button("送出答案", type="primary", key=f"go_{key}"):
+        return None
+    if missing:
+        st.warning("送出前請補上：" + "、".join(missing))
+        return None
+    return mf.MtfAnswer(week=week, day=day, rel=rel, evidence=chosen, write=write, note=note)
+
+
 def _vol_form(L: Lesson, mode: str, b: cs.Built, marks: dict) -> vo.VolAnswer | None:
     key = f"{mode}_{b.case.id}"
     state = st.radio("量價關係", vo.STATES, index=None, horizontal=True, key=f"vs_{key}")
@@ -429,6 +478,8 @@ def _review(L: Lesson, mode: str, b: cs.Built, res: dict) -> None:
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['state']}**" + (f"，{ref['phase']}" if ref["phase"] else ""))
     elif L.kind == "tline":
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['direction']}**，{ref['status']}")
+    elif L.kind == "mtf":
+        st.markdown(f"**這張圖是**：{case.symbol}，到 {case.decision} 為止。參考答案：週線**{ref['week']}**、日線**{ref['day']}**＝**{ref['rel']}**")
     elif L.kind == "vol":
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{ref['state']}**"
                     f"（推進段 {ref['adv']:.2f} 倍、修正段 {ref['corr']:.2f} 倍均量；最近 20 根{'有' if ref['spike'] else '沒有'}爆量）")
@@ -439,14 +490,17 @@ def _review(L: Lesson, mode: str, b: cs.Built, res: dict) -> None:
         st.markdown(f"**這張圖是**：{case.symbol}，{case.start} 到 {case.decision}。參考答案：**{g.PATTERNS[ref['pattern'] if ref and ref['valid'] else g.NONE]}**"
                     + (f"，狀態「{ref['status']}」" if ref and ref["valid"] else "")
                     + (f"（不成立的原因：{'；'.join(ref['reasons'])}）" if ref and not ref["valid"] else ""))
-    academy_chart.render(_payload(b, f"rev-{mode}-{case.id}", L, exam=mode == "exam", readonly=True, marks=res["marks"], ref=ref, future=True),
-                         key=f"academy_{L.key}_{mode}_review_chart")
+    if L.kind == "mtf":
+        _mtf_charts(L, b, f"rev-{mode}-{case.id}", f"academy_{L.key}_{mode}_review_chart", ref=ref, future=True, exam=mode == "exam")
+    else:
+        academy_chart.render(_payload(b, f"rev-{mode}-{case.id}", L, exam=mode == "exam", readonly=True, marks=res["marks"], ref=ref, future=True),
+                             key=f"academy_{L.key}_{mode}_review_chart")
     st.caption("實線箭頭與實線是你的標記；圓點與虛線是參考答案；淡色 K 線是決定日之後的 30 根。")
     rows = [{"項目": f"{it.section}：{it.label}", "得分": f"{it.got:g} / {it.full:g}" if it.full else f"{it.got:g}", "說明": it.why} for it in r.items]
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     if r.truth or L.kind == "pattern":
         with st.expander("證據清單在這張圖上的對錯"):
-            evs = list(tr.EVIDENCE) if L.kind == "trend" else list(zn.EVIDENCE) if L.kind == "zone" else list(vo.EVIDENCE) if L.kind == "vol" else [(e.id, e.text) for e in g.evidence_list(ref["pattern"] if ref else L.patterns[0])]
+            evs = list(tr.EVIDENCE) if L.kind == "trend" else list(zn.EVIDENCE) if L.kind == "zone" else list(vo.EVIDENCE) if L.kind == "vol" else list(mf.EVIDENCE) if L.kind == "mtf" else [(e.id, e.text) for e in g.evidence_list(ref["pattern"] if ref else L.patterns[0])]
             st.dataframe(pd.DataFrame([{"證據": text, "在圖上成立": "是" if r.truth.get(k) else "否"} for k, text in evs]), hide_index=True, width="stretch")
 
 
@@ -478,7 +532,11 @@ def _question(L: Lesson, mode: str) -> None:
                     + ("方向未定的型態（對稱三角形、矩形）：「確認價」填向上突破的價位，「失效價」填向下跌破的價位；" if g.TWO_WAY & set(L.patterns) else "") if L.boundaries
                     else "選「頸線」後點兩下：第一個谷（峰）、第二個谷（峰），會連成一條可以傾斜的線並延伸到決定日；" if L.neck_mode == "line"
                     else "選「頸線」點圖上的價位；")
-        if L.kind == "vol":
+        if L.kind == "mtf":
+            st.markdown("1. 先看上面的週線：最近四個轉折的高點、低點是墊高還是降低？\n"
+                        "2. 再看下面的日線，用同樣的方法判斷。\n"
+                        "3. 選出兩個週期的方向、關係、證據與寫法，送出。這一課不用在圖上標記。")
+        elif L.kind == "vol":
             st.markdown("1. 選「轉折點」，標出最近四個已經確認的轉折，把走勢切成推進段與修正段。\n"
                         "2. 比較下方量柱（相對 20 日均量的倍數）：推進段和修正段，哪邊的量比較大？最近 20 根有沒有超過 2.5 倍的？\n"
                         "3. 在下面選量價關係、爆量與解讀、證據與失效條件，送出。")
@@ -498,9 +556,18 @@ def _question(L: Lesson, mode: str) -> None:
             st.markdown("1. 選「轉折點」，點 K 線：會自動對齊那根的最高或最低價；再點一次可以移除，‹ › 可以前後移一根。\n"
                         f"2. {neck_how}「確認價」「失效價」也是點圖上的價位。靠近已標的轉折點會自動對齊，▲▼ 可以微調。\n"
                         "3. 在下面填狀態、量能與證據，送出。手機上可以左右拖曳圖表，用兩指縮放。")
-    marks = academy_chart.render(_payload(b, f"{mode}-{case.id}", L, exam=exam), key=f"academy_{L.key}_{mode}_chart")
+    if L.kind == "mtf":
+        _mtf_charts(L, b, f"{mode}-{case.id}", f"academy_{L.key}_{mode}_chart", exam=exam)
+        marks = dict(academy_chart.EMPTY)
+    else:
+        marks = academy_chart.render(_payload(b, f"{mode}-{case.id}", L, exam=exam), key=f"academy_{L.key}_{mode}_chart")
     hints = 0 if exam else _hints(L, b)
-    if L.kind == "trend":
+    if L.kind == "mtf":
+        ans = _mtf_form(L, mode, b)
+        if ans is None:
+            return
+        result = mf.grade(ans, cs.shift_ref(b), hints=hints)
+    elif L.kind == "trend":
         ans = _trend_form(L, mode, b, marks)
         if ans is None:
             return

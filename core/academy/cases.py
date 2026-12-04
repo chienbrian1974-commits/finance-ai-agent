@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import double, flag, hs, rect, tline, trend, tri, vol, wedge, zone
+from . import double, flag, hs, mtf, rect, tline, trend, tri, vol, wedge, zone
 from .structure import RULE_VERSION, Pivot, prepare
 
 FILE = Path(__file__).resolve().parents[2] / "data" / "academy" / "cases.json"
@@ -19,7 +19,9 @@ ZONE_KINDS = {"support": "支撐", "resistance": "壓力", "flip_support": "支�
 KINDS.update(TLINE_KINDS)
 VOL_KINDS = {"vol_healthy": "量價配合（健康）", "vol_weak": "量價背離（轉弱警訊）", "vol_unclear": "不明顯"}
 KINDS.update(ZONE_KINDS)
+MTF_KINDS = {"mtf_aligned": "一致", "mtf_conflict": "衝突", "mtf_mixed": "至少一方盤整"}
 KINDS.update(VOL_KINDS)
+KINDS.update(MTF_KINDS)
 BEFORE, MAX_BARS = 60, 260
 
 
@@ -49,7 +51,7 @@ PATTERNS = {"double_bottom": (double, True, "LHL"), "double_top": (double, False
             "rect": (rect, "rect", "")}
 LESSONS = {"double": ("double_bottom", "double_top"), "hs": ("hs_top", "hs_bottom"), "tri": ("tri_asc", "tri_desc", "tri_sym"),
            "wedge": ("wedge_rise", "wedge_fall"), "flag": ("flag_bull", "flag_bear"), "rect": ("rect",),
-           "trend": ("trend",), "tline": ("tline",), "zone": ("zone",), "vol": ("vol",)}   # 階段 2：趨勢題（不是型態；參考答案由 trend.reference 計算）
+           "trend": ("trend",), "tline": ("tline",), "zone": ("zone",), "vol": ("vol",), "mtf": ("mtf",)}   # 階段 2：趨勢題（不是型態；參考答案由 trend.reference 計算）
 
 
 def reference(d: pd.DataFrame, pattern: str, pivots: tuple, decision: int) -> double.Reference:
@@ -95,6 +97,10 @@ def build(case: Case, raw: pd.DataFrame) -> Built | None:
         ref = trend.reference(d, t)
         if ref is None or ref.state != case.status or [f"{d.index[i]:%Y-%m-%d}" for i in ref.pivots] != list(case.pivots):
             return None
+    elif case.pattern == "mtf":
+        ref = mtf.reference(d, t)
+        if ref is None or f"週{ref.week}／日{ref.day}" != case.status or [f"{d.index[i]:%Y-%m-%d}" for i in ref.day_pivots] != list(case.pivots):
+            return None
     elif case.pattern == "vol":
         ref = vol.reference(d, t)
         if ref is None or ref.state != case.status or [f"{d.index[i]:%Y-%m-%d}" for i in ref.pivots] != list(case.pivots):
@@ -128,7 +134,7 @@ def shift_ref(b: Built) -> dict | None:
     """參考答案換到題目座標：位置以圖的第一根為 0，價格以決定日收盤＝100。"""
     if b.ref is None:
         return None
-    if isinstance(b.ref, (trend.TrendRef, tline.TlineRef, zone.ZoneRef, vol.VolRef)):
+    if isinstance(b.ref, (trend.TrendRef, tline.TlineRef, zone.ZoneRef, vol.VolRef, mtf.MtfRef)):
         return b.ref.shifted(b.offset, b.scale)
     return ref_dict(b.ref, b.offset, b.scale)
 

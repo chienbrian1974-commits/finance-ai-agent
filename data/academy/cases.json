@@ -120,6 +120,46 @@
   "kinds": ""
  },
  {
+  "id": "1101-mtf-2024-03-12",
+  "symbol": "TW:1101",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-07-13",
+  "decision": "2024-03-12",
+  "pivots": [
+   "2024-01-19",
+   "2024-01-26",
+   "2024-02-15",
+   "2024-02-20"
+  ],
+  "status": "週下降／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "1101-mtf-2025-07-18",
+  "symbol": "TW:1101",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-11-19",
+  "decision": "2025-07-18",
+  "pivots": [
+   "2025-04-22",
+   "2025-05-13",
+   "2025-06-23",
+   "2025-07-02"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "1101-rect-2024-02-20",
   "symbol": "TW:1101",
   "pattern": "rect",
@@ -722,6 +762,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "1216-mtf-2024-08-23",
+  "symbol": "TW:1216",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-12-22",
+  "decision": "2024-08-23",
+  "pivots": [
+   "2024-05-23",
+   "2024-05-30",
+   "2024-07-26",
+   "2024-08-05"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "1216-mtf-2025-05-05",
+  "symbol": "TW:1216",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-08-29",
+  "decision": "2025-05-05",
+  "pivots": [
+   "2025-03-06",
+   "2025-04-07",
+   "2025-04-10",
+   "2025-04-22"
+  ],
+  "status": "週下降／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "1216-none-2023-07-05",
@@ -1427,6 +1507,46 @@
   "kinds": ""
  },
  {
+  "id": "1301-mtf-2024-12-13",
+  "symbol": "TW:1301",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-04-22",
+  "decision": "2024-12-13",
+  "pivots": [
+   "2024-10-24",
+   "2024-11-07",
+   "2024-11-14",
+   "2024-11-19"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "1301-mtf-2026-03-31",
+  "symbol": "TW:1301",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-07-29",
+  "decision": "2026-03-31",
+  "pivots": [
+   "2026-01-13",
+   "2026-01-28",
+   "2026-02-02",
+   "2026-03-02"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "1301-none-2023-02-09",
   "symbol": "TW:1301",
   "pattern": "none",
@@ -2094,6 +2214,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "1303-mtf-2024-08-12",
+  "symbol": "TW:1303",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-12-11",
+  "decision": "2024-08-12",
+  "pivots": [
+   "2024-04-19",
+   "2024-05-07",
+   "2024-07-11",
+   "2024-07-18"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "1303-mtf-2026-04-21",
+  "symbol": "TW:1303",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-08-18",
+  "decision": "2026-04-21",
+  "pivots": [
+   "2026-02-26",
+   "2026-03-09",
+   "2026-03-16",
+   "2026-03-24"
+  ],
+  "status": "週盤整／轉折中／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "1303-rect-2025-11-05",
@@ -2773,6 +2933,46 @@
   "kinds": ""
  },
  {
+  "id": "2002-mtf-2025-04-01",
+  "symbol": "TW:2002",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-07-31",
+  "decision": "2025-04-01",
+  "pivots": [
+   "2024-10-24",
+   "2024-11-07",
+   "2025-01-13",
+   "2025-03-10"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2002-mtf-2025-12-08",
+  "symbol": "TW:2002",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-04-17",
+  "decision": "2025-12-08",
+  "pivots": [
+   "2025-09-04",
+   "2025-10-13",
+   "2025-10-17",
+   "2025-11-20"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2002-rect-2023-06-07",
   "symbol": "TW:2002",
   "pattern": "rect",
@@ -3434,6 +3634,46 @@
   "kinds": ""
  },
  {
+  "id": "2105-mtf-2024-09-18",
+  "symbol": "TW:2105",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-01-17",
+  "decision": "2024-09-18",
+  "pivots": [
+   "2024-07-10",
+   "2024-08-01",
+   "2024-08-06",
+   "2024-08-26"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2105-mtf-2025-10-29",
+  "symbol": "TW:2105",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-03-06",
+  "decision": "2025-10-29",
+  "pivots": [
+   "2025-04-08",
+   "2025-05-19",
+   "2025-06-30",
+   "2025-07-24"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2105-rect-2022-06-20",
   "symbol": "TW:2105",
   "pattern": "rect",
@@ -3919,6 +4159,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2207-mtf-2024-03-05",
+  "symbol": "TW:2207",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-07-06",
+  "decision": "2024-03-05",
+  "pivots": [
+   "2023-12-12",
+   "2023-12-21",
+   "2023-12-29",
+   "2024-01-19"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2207-mtf-2026-07-09",
+  "symbol": "TW:2207",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-11-07",
+  "decision": "2026-07-09",
+  "pivots": [
+   "2026-03-17",
+   "2026-03-23",
+   "2026-04-16",
+   "2026-05-19"
+  ],
+  "status": "週下降／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "2207-rect-2022-02-07",
@@ -4451,6 +4731,66 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2303-mtf-2024-04-09",
+  "symbol": "TW:2303",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-08-09",
+  "decision": "2024-04-09",
+  "pivots": [
+   "2024-01-18",
+   "2024-01-25",
+   "2024-02-05",
+   "2024-03-20"
+  ],
+  "status": "週上升／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2303-mtf-2025-11-25",
+  "symbol": "TW:2303",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-04-02",
+  "decision": "2025-11-25",
+  "pivots": [
+   "2025-09-30",
+   "2025-10-03",
+   "2025-11-04",
+   "2025-11-18"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2303-mtf-2026-08-05",
+  "symbol": "TW:2303",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2025-12-03",
+  "decision": "2026-08-05",
+  "pivots": [
+   "2026-06-25",
+   "2026-07-14",
+   "2026-07-16",
+   "2026-07-29"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "2303-rect-2024-07-02",
@@ -5074,6 +5414,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2308-mtf-2025-03-27",
+  "symbol": "TW:2308",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-07-26",
+  "decision": "2025-03-27",
+  "pivots": [
+   "2025-01-08",
+   "2025-01-15",
+   "2025-01-22",
+   "2025-03-11"
+  ],
+  "status": "週盤整／轉折中／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2308-mtf-2026-03-20",
+  "symbol": "TW:2308",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-07-18",
+  "decision": "2026-03-20",
+  "pivots": [
+   "2026-01-29",
+   "2026-02-06",
+   "2026-02-25",
+   "2026-03-09"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "2308-rect-2022-06-24",
@@ -5738,6 +6118,46 @@
   "kinds": ""
  },
  {
+  "id": "2317-mtf-2024-11-04",
+  "symbol": "TW:2317",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-03-08",
+  "decision": "2024-11-04",
+  "pivots": [
+   "2024-08-06",
+   "2024-08-20",
+   "2024-09-10",
+   "2024-10-28"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2317-mtf-2025-07-29",
+  "symbol": "TW:2317",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-11-28",
+  "decision": "2025-07-29",
+  "pivots": [
+   "2025-02-19",
+   "2025-04-09",
+   "2025-05-15",
+   "2025-05-26"
+  ],
+  "status": "週下降／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2317-none-2024-07-17",
   "symbol": "TW:2317",
   "pattern": "none",
@@ -6354,6 +6774,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2330-mtf-2024-06-05",
+  "symbol": "TW:2330",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-10-05",
+  "decision": "2024-06-05",
+  "pivots": [
+   "2024-03-15",
+   "2024-04-12",
+   "2024-04-22",
+   "2024-05-27"
+  ],
+  "status": "週上升／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2330-mtf-2026-03-03",
+  "symbol": "TW:2330",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-07-01",
+  "decision": "2026-03-03",
+  "pivots": [
+   "2025-12-11",
+   "2025-12-18",
+   "2026-01-29",
+   "2026-02-06"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "2330-none-2025-08-25",
@@ -7106,6 +7566,66 @@
   "kinds": ""
  },
  {
+  "id": "2357-mtf-2024-05-06",
+  "symbol": "TW:2357",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-09-04",
+  "decision": "2024-05-06",
+  "pivots": [
+   "2024-02-16",
+   "2024-03-18",
+   "2024-04-11",
+   "2024-04-23"
+  ],
+  "status": "週下降／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2357-mtf-2025-09-02",
+  "symbol": "TW:2357",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2025-01-02",
+  "decision": "2025-09-02",
+  "pivots": [
+   "2025-06-23",
+   "2025-06-24",
+   "2025-07-22",
+   "2025-08-08"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2357-mtf-2026-08-18",
+  "symbol": "TW:2357",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-12-16",
+  "decision": "2026-08-18",
+  "pivots": [
+   "2026-05-18",
+   "2026-06-03",
+   "2026-07-01",
+   "2026-08-14"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2357-rect-2022-03-17",
   "symbol": "TW:2357",
   "pattern": "rect",
@@ -7719,6 +8239,46 @@
   "kinds": ""
  },
  {
+  "id": "2382-mtf-2024-04-11",
+  "symbol": "TW:2382",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-08-11",
+  "decision": "2024-04-11",
+  "pivots": [
+   "2023-11-08",
+   "2023-12-05",
+   "2024-02-15",
+   "2024-02-29"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2382-mtf-2025-07-11",
+  "symbol": "TW:2382",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-11-12",
+  "decision": "2025-07-11",
+  "pivots": [
+   "2025-02-19",
+   "2025-03-04",
+   "2025-03-13",
+   "2025-04-09"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2382-none-2025-07-31",
   "symbol": "TW:2382",
   "pattern": "none",
@@ -8266,6 +8826,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2395-mtf-2024-03-08",
+  "symbol": "TW:2395",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-07-11",
+  "decision": "2024-03-08",
+  "pivots": [
+   "2024-01-02",
+   "2024-01-19",
+   "2024-02-15",
+   "2024-02-27"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2395-mtf-2026-08-25",
+  "symbol": "TW:2395",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-12-23",
+  "decision": "2026-08-25",
+  "pivots": [
+   "2026-07-13",
+   "2026-07-20",
+   "2026-07-22",
+   "2026-07-29"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "2395-rect-2022-04-14",
@@ -8827,6 +9427,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2409-mtf-2024-04-29",
+  "symbol": "TW:2409",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-08-29",
+  "decision": "2024-04-29",
+  "pivots": [
+   "2024-01-23",
+   "2024-03-08",
+   "2024-04-10",
+   "2024-04-22"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2409-mtf-2025-06-06",
+  "symbol": "TW:2409",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-10-04",
+  "decision": "2025-06-06",
+  "pivots": [
+   "2025-03-11",
+   "2025-03-17",
+   "2025-04-09",
+   "2025-05-21"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "2409-rect-2022-01-12",
@@ -9501,6 +10141,46 @@
   "kinds": ""
  },
  {
+  "id": "2412-mtf-2024-06-28",
+  "symbol": "TW:2412",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-10-31",
+  "decision": "2024-06-28",
+  "pivots": [
+   "2024-02-21",
+   "2024-02-29",
+   "2024-03-29",
+   "2024-04-19"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2412-mtf-2025-05-16",
+  "symbol": "TW:2412",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-09-11",
+  "decision": "2025-05-16",
+  "pivots": [
+   "2024-12-10",
+   "2025-01-03",
+   "2025-04-02",
+   "2025-04-07"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2412-none-2023-05-22",
   "symbol": "TW:2412",
   "pattern": "none",
@@ -10021,6 +10701,66 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2454-mtf-2024-04-02",
+  "symbol": "TW:2454",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-08-04",
+  "decision": "2024-04-02",
+  "pivots": [
+   "2024-01-17",
+   "2024-01-31",
+   "2024-02-01",
+   "2024-03-08"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2454-mtf-2025-11-07",
+  "symbol": "TW:2454",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2025-03-17",
+  "decision": "2025-11-07",
+  "pivots": [
+   "2025-08-21",
+   "2025-09-17",
+   "2025-10-02",
+   "2025-10-09"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2454-mtf-2026-09-10",
+  "symbol": "TW:2454",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2026-01-12",
+  "decision": "2026-09-10",
+  "pivots": [
+   "2026-07-23",
+   "2026-07-29",
+   "2026-08-14",
+   "2026-08-25"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "2454-none-2026-02-23",
@@ -10650,6 +11390,46 @@
   "kinds": ""
  },
  {
+  "id": "2474-mtf-2024-02-23",
+  "symbol": "TW:2474",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-06-28",
+  "decision": "2024-02-23",
+  "pivots": [
+   "2023-11-24",
+   "2023-12-07",
+   "2024-01-16",
+   "2024-02-15"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2474-mtf-2026-08-11",
+  "symbol": "TW:2474",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-12-09",
+  "decision": "2026-08-11",
+  "pivots": [
+   "2026-05-27",
+   "2026-05-28",
+   "2026-06-03",
+   "2026-07-30"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2474-rect-2022-03-18",
   "symbol": "TW:2474",
   "pattern": "rect",
@@ -11099,6 +11879,66 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2603-mtf-2024-05-23",
+  "symbol": "TW:2603",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-09-21",
+  "decision": "2024-05-23",
+  "pivots": [
+   "2024-04-02",
+   "2024-04-29",
+   "2024-05-08",
+   "2024-05-14"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2603-mtf-2025-02-17",
+  "symbol": "TW:2603",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-06-17",
+  "decision": "2025-02-17",
+  "pivots": [
+   "2024-11-21",
+   "2024-11-28",
+   "2024-12-09",
+   "2025-02-04"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2603-mtf-2026-09-04",
+  "symbol": "TW:2603",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2026-01-06",
+  "decision": "2026-09-04",
+  "pivots": [
+   "2026-05-19",
+   "2026-06-03",
+   "2026-06-26",
+   "2026-08-24"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "2603-none-2025-10-16",
@@ -11687,6 +12527,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2801-mtf-2024-07-30",
+  "symbol": "TW:2801",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-11-28",
+  "decision": "2024-07-30",
+  "pivots": [
+   "2024-04-17",
+   "2024-05-06",
+   "2024-06-04",
+   "2024-07-15"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2801-mtf-2026-08-18",
+  "symbol": "TW:2801",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-12-16",
+  "decision": "2026-08-18",
+  "pivots": [
+   "2026-03-09",
+   "2026-04-21",
+   "2026-05-29",
+   "2026-08-03"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "2801-rect-2023-10-16",
@@ -12283,6 +13163,46 @@
   "kinds": ""
  },
  {
+  "id": "2881-mtf-2025-06-25",
+  "symbol": "TW:2881",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-10-24",
+  "decision": "2025-06-25",
+  "pivots": [
+   "2025-04-22",
+   "2025-04-30",
+   "2025-05-09",
+   "2025-06-11"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2881-mtf-2026-09-30",
+  "symbol": "TW:2881",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2026-01-28",
+  "decision": "2026-09-30",
+  "pivots": [
+   "2026-06-22",
+   "2026-07-02",
+   "2026-09-07",
+   "2026-09-11"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2881-none-2026-09-15",
   "symbol": "TW:2881",
   "pattern": "none",
@@ -12821,6 +13741,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2882-mtf-2024-05-29",
+  "symbol": "TW:2882",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-09-27",
+  "decision": "2024-05-29",
+  "pivots": [
+   "2024-04-11",
+   "2024-04-19",
+   "2024-05-16",
+   "2024-05-24"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2882-mtf-2025-12-17",
+  "symbol": "TW:2882",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-04-28",
+  "decision": "2025-12-17",
+  "pivots": [
+   "2025-10-16",
+   "2025-11-03",
+   "2025-11-14",
+   "2025-11-21"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "2882-none-2026-07-28",
@@ -13511,6 +14471,66 @@
   "kinds": ""
  },
  {
+  "id": "2886-mtf-2024-01-30",
+  "symbol": "TW:2886",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2023-06-09",
+  "decision": "2024-01-30",
+  "pivots": [
+   "2023-11-27",
+   "2023-12-22",
+   "2024-01-09",
+   "2024-01-17"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2886-mtf-2024-11-25",
+  "symbol": "TW:2886",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-03-29",
+  "decision": "2024-11-25",
+  "pivots": [
+   "2024-08-27",
+   "2024-09-04",
+   "2024-09-27",
+   "2024-11-01"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2886-mtf-2026-01-30",
+  "symbol": "TW:2886",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-06-11",
+  "decision": "2026-01-30",
+  "pivots": [
+   "2025-08-29",
+   "2025-09-30",
+   "2025-11-19",
+   "2025-12-15"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "2886-rect-2023-10-12",
   "symbol": "TW:2886",
   "pattern": "rect",
@@ -14041,6 +15061,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "2891-mtf-2024-08-21",
+  "symbol": "TW:2891",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-12-20",
+  "decision": "2024-08-21",
+  "pivots": [
+   "2024-05-20",
+   "2024-05-30",
+   "2024-07-11",
+   "2024-08-06"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "2891-mtf-2026-03-17",
+  "symbol": "TW:2891",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-07-15",
+  "decision": "2026-03-17",
+  "pivots": [
+   "2025-11-12",
+   "2025-11-17",
+   "2026-02-26",
+   "2026-03-09"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "2891-rect-2022-02-25",
@@ -14763,6 +15823,46 @@
   "kinds": ""
  },
  {
+  "id": "2912-mtf-2024-12-02",
+  "symbol": "TW:2912",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-04-09",
+  "decision": "2024-12-02",
+  "pivots": [
+   "2024-08-19",
+   "2024-08-28",
+   "2024-09-04",
+   "2024-09-25"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "2912-mtf-2025-08-20",
+  "symbol": "TW:2912",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-12-19",
+  "decision": "2025-08-20",
+  "pivots": [
+   "2025-05-12",
+   "2025-06-04",
+   "2025-07-14",
+   "2025-07-30"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "2912-rect-2022-05-31",
   "symbol": "TW:2912",
   "pattern": "rect",
@@ -15277,6 +16377,66 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "3008-mtf-2024-11-28",
+  "symbol": "TW:3008",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-04-03",
+  "decision": "2024-11-28",
+  "pivots": [
+   "2024-07-15",
+   "2024-08-05",
+   "2024-08-30",
+   "2024-11-01"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "3008-mtf-2025-08-14",
+  "symbol": "TW:3008",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-12-13",
+  "decision": "2025-08-14",
+  "pivots": [
+   "2025-07-01",
+   "2025-07-11",
+   "2025-07-22",
+   "2025-07-29"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "3008-mtf-2026-09-16",
+  "symbol": "TW:3008",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2026-01-16",
+  "decision": "2026-09-16",
+  "pivots": [
+   "2026-06-08",
+   "2026-06-22",
+   "2026-07-30",
+   "2026-09-01"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "3008-rect-2022-05-10",
@@ -15813,6 +16973,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "3034-mtf-2024-10-11",
+  "symbol": "TW:3034",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-02-15",
+  "decision": "2024-10-11",
+  "pivots": [
+   "2024-08-07",
+   "2024-08-20",
+   "2024-09-04",
+   "2024-09-12"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "3034-mtf-2026-01-09",
+  "symbol": "TW:3034",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-05-20",
+  "decision": "2026-01-09",
+  "pivots": [
+   "2025-09-19",
+   "2025-11-07",
+   "2025-12-02",
+   "2026-01-05"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "3034-rect-2022-09-07",
@@ -16373,6 +17573,46 @@
   "kinds": ""
  },
  {
+  "id": "3045-mtf-2024-05-31",
+  "symbol": "TW:3045",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-10-02",
+  "decision": "2024-05-31",
+  "pivots": [
+   "2024-04-15",
+   "2024-04-18",
+   "2024-05-23",
+   "2024-05-30"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "3045-mtf-2025-06-02",
+  "symbol": "TW:3045",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-09-26",
+  "decision": "2025-06-02",
+  "pivots": [
+   "2025-04-07",
+   "2025-04-10",
+   "2025-04-29",
+   "2025-05-26"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "3045-rect-2022-05-27",
   "symbol": "TW:3045",
   "pattern": "rect",
@@ -16885,6 +18125,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "3711-mtf-2024-05-16",
+  "symbol": "TW:3711",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2023-09-14",
+  "decision": "2024-05-16",
+  "pivots": [
+   "2024-03-08",
+   "2024-03-15",
+   "2024-04-15",
+   "2024-04-22"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "3711-mtf-2026-09-08",
+  "symbol": "TW:3711",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2026-01-08",
+  "decision": "2026-09-08",
+  "pivots": [
+   "2026-05-27",
+   "2026-06-08",
+   "2026-07-02",
+   "2026-07-30"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "3711-none-2025-06-23",
@@ -17458,6 +18738,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "4904-mtf-2024-05-09",
+  "symbol": "TW:4904",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-09-07",
+  "decision": "2024-05-09",
+  "pivots": [
+   "2024-02-21",
+   "2024-03-08",
+   "2024-04-15",
+   "2024-04-19"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "4904-mtf-2025-07-23",
+  "symbol": "TW:4904",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-11-22",
+  "decision": "2025-07-23",
+  "pivots": [
+   "2025-06-04",
+   "2025-06-19",
+   "2025-06-24",
+   "2025-07-04"
+  ],
+  "status": "週下降／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "4904-rect-2022-05-31",
@@ -18070,6 +19390,66 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "AAPL-mtf-2024-09-13",
+  "symbol": "US:AAPL",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-01-25",
+  "decision": "2024-09-13",
+  "pivots": [
+   "2024-06-24",
+   "2024-07-15",
+   "2024-08-05",
+   "2024-08-29"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "AAPL-mtf-2025-07-25",
+  "symbol": "US:AAPL",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-12-02",
+  "decision": "2025-07-25",
+  "pivots": [
+   "2025-05-01",
+   "2025-05-07",
+   "2025-05-14",
+   "2025-05-23"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "AAPL-mtf-2026-10-01",
+  "symbol": "US:AAPL",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2026-02-11",
+  "decision": "2026-10-01",
+  "pivots": [
+   "2026-07-31",
+   "2026-09-03",
+   "2026-09-09",
+   "2026-09-22"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "AAPL-none-2022-10-17",
@@ -18775,6 +20155,46 @@
   "kinds": ""
  },
  {
+  "id": "AMZN-mtf-2024-04-11",
+  "symbol": "US:AMZN",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-08-22",
+  "decision": "2024-04-11",
+  "pivots": [
+   "2023-12-20",
+   "2024-01-04",
+   "2024-02-12",
+   "2024-02-20"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "AMZN-mtf-2026-03-05",
+  "symbol": "US:AMZN",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-07-16",
+  "decision": "2026-03-05",
+  "pivots": [
+   "2026-01-12",
+   "2026-01-21",
+   "2026-01-28",
+   "2026-02-17"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "AMZN-none-2024-12-17",
   "symbol": "US:AMZN",
   "pattern": "none",
@@ -19377,6 +20797,66 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "BA-mtf-2024-09-18",
+  "symbol": "US:BA",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-01-30",
+  "decision": "2024-09-18",
+  "pivots": [
+   "2024-07-22",
+   "2024-07-31",
+   "2024-08-05",
+   "2024-08-19"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "BA-mtf-2025-05-12",
+  "symbol": "US:BA",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-09-19",
+  "decision": "2025-05-12",
+  "pivots": [
+   "2025-02-18",
+   "2025-03-11",
+   "2025-03-24",
+   "2025-04-07"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "BA-mtf-2026-04-14",
+  "symbol": "US:BA",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2025-08-22",
+  "decision": "2026-04-14",
+  "pivots": [
+   "2026-01-27",
+   "2026-02-03",
+   "2026-02-10",
+   "2026-03-30"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "BA-none-2024-04-23",
@@ -20121,6 +21601,66 @@
   "kinds": ""
  },
  {
+  "id": "CAT-mtf-2024-04-09",
+  "symbol": "US:CAT",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-08-18",
+  "decision": "2024-04-09",
+  "pivots": [
+   "2023-12-28",
+   "2024-01-17",
+   "2024-02-05",
+   "2024-02-13"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "CAT-mtf-2025-08-11",
+  "symbol": "US:CAT",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-12-17",
+  "decision": "2025-08-11",
+  "pivots": [
+   "2025-03-04",
+   "2025-03-10",
+   "2025-04-07",
+   "2025-07-31"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "CAT-mtf-2026-08-25",
+  "symbol": "US:CAT",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2026-01-05",
+  "decision": "2026-08-25",
+  "pivots": [
+   "2026-06-10",
+   "2026-06-30",
+   "2026-07-29",
+   "2026-08-04"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "CAT-rect-2022-07-29",
   "symbol": "US:CAT",
   "pattern": "rect",
@@ -20709,6 +22249,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "CSCO-mtf-2025-04-25",
+  "symbol": "US:CSCO",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-09-04",
+  "decision": "2025-04-25",
+  "pivots": [
+   "2025-01-27",
+   "2025-02-13",
+   "2025-04-07",
+   "2025-04-09"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "CSCO-mtf-2026-03-20",
+  "symbol": "US:CSCO",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-07-31",
+  "decision": "2026-03-20",
+  "pivots": [
+   "2026-01-12",
+   "2026-02-10",
+   "2026-02-13",
+   "2026-03-05"
+  ],
+  "status": "週上升／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "CSCO-rect-2022-03-03",
@@ -21367,6 +22947,46 @@
   "kinds": ""
  },
  {
+  "id": "CVX-mtf-2025-02-14",
+  "symbol": "US:CVX",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-06-26",
+  "decision": "2025-02-14",
+  "pivots": [
+   "2024-11-27",
+   "2024-12-20",
+   "2025-01-17",
+   "2025-02-03"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "CVX-mtf-2026-07-16",
+  "symbol": "US:CVX",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-11-21",
+  "decision": "2026-07-16",
+  "pivots": [
+   "2026-05-19",
+   "2026-05-29",
+   "2026-06-10",
+   "2026-07-01"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "CVX-none-2025-09-09",
   "symbol": "US:CVX",
   "pattern": "none",
@@ -21999,6 +23619,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "DIS-mtf-2025-06-12",
+  "symbol": "US:DIS",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-10-21",
+  "decision": "2025-06-12",
+  "pivots": [
+   "2025-03-26",
+   "2025-04-07",
+   "2025-04-09",
+   "2025-04-16"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "DIS-mtf-2026-06-01",
+  "symbol": "US:DIS",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2025-10-09",
+  "decision": "2026-06-01",
+  "pivots": [
+   "2026-03-27",
+   "2026-04-20",
+   "2026-05-05",
+   "2026-05-07"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "DIS-none-2022-09-29",
@@ -22819,6 +24479,66 @@
   "kinds": ""
  },
  {
+  "id": "GOOGL-mtf-2024-01-26",
+  "symbol": "US:GOOGL",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-06-07",
+  "decision": "2024-01-26",
+  "pivots": [
+   "2023-12-07",
+   "2023-12-14",
+   "2023-12-26",
+   "2024-01-05"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "GOOGL-mtf-2025-03-21",
+  "symbol": "US:GOOGL",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-07-31",
+  "decision": "2025-03-21",
+  "pivots": [
+   "2024-12-20",
+   "2025-01-07",
+   "2025-01-13",
+   "2025-02-04"
+  ],
+  "status": "週上升／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "GOOGL-mtf-2026-07-07",
+  "symbol": "US:GOOGL",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2025-11-12",
+  "decision": "2026-07-07",
+  "pivots": [
+   "2026-05-18",
+   "2026-06-11",
+   "2026-06-16",
+   "2026-06-26"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "GOOGL-rect-2022-07-05",
   "symbol": "US:GOOGL",
   "pattern": "rect",
@@ -23505,6 +25225,46 @@
   "kinds": ""
  },
  {
+  "id": "GS-mtf-2025-08-29",
+  "symbol": "US:GS",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-01-08",
+  "decision": "2025-08-29",
+  "pivots": [
+   "2025-07-30",
+   "2025-08-01",
+   "2025-08-15",
+   "2025-08-20"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "GS-mtf-2026-06-26",
+  "symbol": "US:GS",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-11-04",
+  "decision": "2026-06-26",
+  "pivots": [
+   "2026-03-13",
+   "2026-06-05",
+   "2026-06-10",
+   "2026-06-18"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "GS-rect-2023-01-23",
   "symbol": "US:GS",
   "pattern": "rect",
@@ -24078,6 +25838,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "HD-mtf-2025-03-06",
+  "symbol": "US:HD",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-07-16",
+  "decision": "2025-03-06",
+  "pivots": [
+   "2025-01-08",
+   "2025-01-27",
+   "2025-02-24",
+   "2025-02-25"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "HD-mtf-2026-05-27",
+  "symbol": "US:HD",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-10-06",
+  "decision": "2026-05-27",
+  "pivots": [
+   "2026-02-24",
+   "2026-04-07",
+   "2026-04-21",
+   "2026-05-19"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "HD-rect-2022-06-03",
@@ -24734,6 +26534,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "IBM-mtf-2025-06-17",
+  "symbol": "US:IBM",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-10-24",
+  "decision": "2025-06-17",
+  "pivots": [
+   "2025-03-26",
+   "2025-04-07",
+   "2025-04-23",
+   "2025-04-24"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "IBM-mtf-2026-07-09",
+  "symbol": "US:IBM",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-11-14",
+  "decision": "2026-07-09",
+  "pivots": [
+   "2026-04-20",
+   "2026-05-13",
+   "2026-06-02",
+   "2026-06-18"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "IBM-rect-2024-06-24",
@@ -25463,6 +27303,66 @@
   "kinds": ""
  },
  {
+  "id": "INTC-mtf-2024-08-30",
+  "symbol": "US:INTC",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-01-11",
+  "decision": "2024-08-30",
+  "pivots": [
+   "2024-05-20",
+   "2024-05-23",
+   "2024-07-17",
+   "2024-08-08"
+  ],
+  "status": "週下降／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "INTC-mtf-2026-02-18",
+  "symbol": "US:INTC",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-06-30",
+  "decision": "2026-02-18",
+  "pivots": [
+   "2025-12-03",
+   "2025-12-24",
+   "2026-01-22",
+   "2026-01-26"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "INTC-mtf-2026-10-16",
+  "symbol": "US:INTC",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2026-02-27",
+  "decision": "2026-10-16",
+  "pivots": [
+   "2026-07-29",
+   "2026-08-13",
+   "2026-08-24",
+   "2026-09-24"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "INTC-none-2022-12-05",
   "symbol": "US:INTC",
   "pattern": "none",
@@ -26087,6 +27987,26 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "JNJ-mtf-2026-04-10",
+  "symbol": "US:JNJ",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-08-20",
+  "decision": "2026-04-10",
+  "pivots": [
+   "2026-01-21",
+   "2026-03-02",
+   "2026-03-24",
+   "2026-04-02"
+  ],
+  "status": "週上升／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "JNJ-rect-2022-02-24",
@@ -26744,6 +28664,46 @@
   "kinds": ""
  },
  {
+  "id": "JPM-mtf-2024-12-27",
+  "symbol": "US:JPM",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-05-09",
+  "decision": "2024-12-27",
+  "pivots": [
+   "2024-08-30",
+   "2024-09-10",
+   "2024-11-25",
+   "2024-12-18"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "JPM-mtf-2026-09-01",
+  "symbol": "US:JPM",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2026-01-12",
+  "decision": "2026-09-01",
+  "pivots": [
+   "2026-05-20",
+   "2026-06-25",
+   "2026-07-01",
+   "2026-08-13"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
   "id": "JPM-none-2025-02-14",
   "symbol": "US:JPM",
   "pattern": "none",
@@ -27390,6 +29350,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "KO-mtf-2024-12-06",
+  "symbol": "US:KO",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-04-19",
+  "decision": "2024-12-06",
+  "pivots": [
+   "2024-10-08",
+   "2024-10-15",
+   "2024-11-15",
+   "2024-11-27"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "KO-mtf-2026-02-12",
+  "symbol": "US:KO",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-06-25",
+  "decision": "2026-02-12",
+  "pivots": [
+   "2025-12-01",
+   "2026-01-07",
+   "2026-02-06",
+   "2026-02-10"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "KO-rect-2022-03-03",
@@ -28102,6 +30102,46 @@
   "kinds": ""
  },
  {
+  "id": "MCD-mtf-2025-03-14",
+  "symbol": "US:MCD",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-07-24",
+  "decision": "2025-03-14",
+  "pivots": [
+   "2025-01-16",
+   "2025-02-11",
+   "2025-02-20",
+   "2025-03-10"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "MCD-mtf-2026-02-18",
+  "symbol": "US:MCD",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-06-30",
+  "decision": "2026-02-18",
+  "pivots": [
+   "2025-11-05",
+   "2025-11-10",
+   "2025-12-18",
+   "2026-01-06"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "MCD-rect-2023-02-09",
   "symbol": "US:MCD",
   "pattern": "rect",
@@ -28651,6 +30691,26 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "META-mtf-2025-05-14",
+  "symbol": "US:META",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-09-23",
+  "decision": "2025-05-14",
+  "pivots": [
+   "2025-03-25",
+   "2025-04-07",
+   "2025-04-09",
+   "2025-04-21"
+  ],
+  "status": "週上升／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "META-rect-2022-05-24",
@@ -29267,6 +31327,66 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "MMM-mtf-2025-04-22",
+  "symbol": "US:MMM",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-08-29",
+  "decision": "2025-04-22",
+  "pivots": [
+   "2025-03-07",
+   "2025-03-25",
+   "2025-04-07",
+   "2025-04-09"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "MMM-mtf-2025-12-23",
+  "symbol": "US:MMM",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-05-06",
+  "decision": "2025-12-23",
+  "pivots": [
+   "2025-10-10",
+   "2025-10-24",
+   "2025-11-04",
+   "2025-12-03"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "MMM-mtf-2026-10-12",
+  "symbol": "US:MMM",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2026-02-23",
+  "decision": "2026-10-12",
+  "pivots": [
+   "2026-07-08",
+   "2026-07-28",
+   "2026-09-14",
+   "2026-09-29"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "MMM-rect-2022-05-04",
@@ -29924,6 +32044,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "MRK-mtf-2024-08-02",
+  "symbol": "US:MRK",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-12-12",
+  "decision": "2024-08-02",
+  "pivots": [
+   "2024-06-28",
+   "2024-07-12",
+   "2024-07-18",
+   "2024-07-26"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "MRK-mtf-2026-04-14",
+  "symbol": "US:MRK",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-08-22",
+  "decision": "2026-04-14",
+  "pivots": [
+   "2026-01-08",
+   "2026-01-28",
+   "2026-02-25",
+   "2026-03-20"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "MRK-rect-2023-06-30",
@@ -30603,6 +32763,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "MSFT-mtf-2024-08-21",
+  "symbol": "US:MSFT",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-01-02",
+  "decision": "2024-08-21",
+  "pivots": [
+   "2024-05-23",
+   "2024-05-31",
+   "2024-07-05",
+   "2024-08-05"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "MSFT-mtf-2025-10-06",
+  "symbol": "US:MSFT",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-02-14",
+  "decision": "2025-10-06",
+  "pivots": [
+   "2025-04-14",
+   "2025-04-21",
+   "2025-07-31",
+   "2025-09-05"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "MSFT-none-2025-10-03",
@@ -31285,6 +33485,66 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "NKE-mtf-2024-09-04",
+  "symbol": "US:NKE",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-01-16",
+  "decision": "2024-09-04",
+  "pivots": [
+   "2024-06-17",
+   "2024-06-24",
+   "2024-08-05",
+   "2024-08-28"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "NKE-mtf-2025-08-07",
+  "symbol": "US:NKE",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-12-13",
+  "decision": "2025-08-07",
+  "pivots": [
+   "2025-06-20",
+   "2025-07-07",
+   "2025-07-14",
+   "2025-07-28"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "NKE-mtf-2026-04-15",
+  "symbol": "US:NKE",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-08-25",
+  "decision": "2026-04-15",
+  "pivots": [
+   "2025-12-23",
+   "2026-01-14",
+   "2026-02-03",
+   "2026-02-20"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "NKE-none-2025-07-16",
@@ -31994,6 +34254,66 @@
   "kinds": ""
  },
  {
+  "id": "NVDA-mtf-2024-12-20",
+  "symbol": "US:NVDA",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-05-03",
+  "decision": "2024-12-20",
+  "pivots": [
+   "2024-11-18",
+   "2024-11-21",
+   "2024-11-27",
+   "2024-12-05"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "NVDA-mtf-2025-11-03",
+  "symbol": "US:NVDA",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-03-17",
+  "decision": "2025-11-03",
+  "pivots": [
+   "2025-08-28",
+   "2025-09-05",
+   "2025-10-10",
+   "2025-10-22"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "NVDA-mtf-2026-09-10",
+  "symbol": "US:NVDA",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2026-01-21",
+  "decision": "2026-09-10",
+  "pivots": [
+   "2026-07-22",
+   "2026-07-29",
+   "2026-08-17",
+   "2026-08-24"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "NVDA-rect-2025-04-21",
   "symbol": "US:NVDA",
   "pattern": "rect",
@@ -32554,6 +34874,66 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "ORCL-mtf-2024-05-24",
+  "symbol": "US:ORCL",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-10-05",
+  "decision": "2024-05-24",
+  "pivots": [
+   "2024-02-08",
+   "2024-02-21",
+   "2024-03-21",
+   "2024-04-25"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "ORCL-mtf-2025-03-13",
+  "symbol": "US:ORCL",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-07-23",
+  "decision": "2025-03-13",
+  "pivots": [
+   "2025-01-13",
+   "2025-01-22",
+   "2025-01-27",
+   "2025-02-18"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "ORCL-mtf-2026-09-14",
+  "symbol": "US:ORCL",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2026-01-23",
+  "decision": "2026-09-14",
+  "pivots": [
+   "2026-07-28",
+   "2026-08-13",
+   "2026-08-19",
+   "2026-09-08"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "ORCL-rect-2022-06-14",
@@ -33326,6 +35706,66 @@
   "kinds": ""
  },
  {
+  "id": "PFE-mtf-2024-03-21",
+  "symbol": "US:PFE",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-08-02",
+  "decision": "2024-03-21",
+  "pivots": [
+   "2024-01-02",
+   "2024-02-05",
+   "2024-02-20",
+   "2024-03-04"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "PFE-mtf-2025-03-13",
+  "symbol": "US:PFE",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-07-23",
+  "decision": "2025-03-13",
+  "pivots": [
+   "2025-01-23",
+   "2025-01-29",
+   "2025-02-12",
+   "2025-03-10"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "PFE-mtf-2026-08-05",
+  "symbol": "US:PFE",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2025-12-12",
+  "decision": "2026-08-05",
+  "pivots": [
+   "2026-04-02",
+   "2026-05-18",
+   "2026-05-27",
+   "2026-07-06"
+  ],
+  "status": "週上升／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "PFE-none-2023-03-02",
   "symbol": "US:PFE",
   "pattern": "none",
@@ -33972,6 +36412,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "PG-mtf-2025-02-20",
+  "symbol": "US:PG",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-07-01",
+  "decision": "2025-02-20",
+  "pivots": [
+   "2024-11-06",
+   "2024-11-27",
+   "2025-01-10",
+   "2025-02-13"
+  ],
+  "status": "週盤整／轉折中／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "PG-mtf-2025-11-28",
+  "symbol": "US:PG",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-04-10",
+  "decision": "2025-11-28",
+  "pivots": [
+   "2025-09-17",
+   "2025-10-13",
+   "2025-10-24",
+   "2025-11-10"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "PG-rect-2022-01-26",
@@ -34682,6 +37162,66 @@
   "kinds": ""
  },
  {
+  "id": "T-mtf-2024-02-20",
+  "symbol": "US:T",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2023-06-30",
+  "decision": "2024-02-20",
+  "pivots": [
+   "2023-12-13",
+   "2024-01-05",
+   "2024-01-11",
+   "2024-02-01"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "T-mtf-2025-01-31",
+  "symbol": "US:T",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-06-11",
+  "decision": "2025-01-31",
+  "pivots": [
+   "2024-10-22",
+   "2024-12-03",
+   "2025-01-14",
+   "2025-01-29"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "T-mtf-2026-05-29",
+  "symbol": "US:T",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-10-08",
+  "decision": "2026-05-29",
+  "pivots": [
+   "2026-04-20",
+   "2026-04-22",
+   "2026-04-23",
+   "2026-05-18"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "T-rect-2022-07-01",
   "symbol": "US:T",
   "pattern": "rect",
@@ -35244,6 +37784,46 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "TSLA-mtf-2024-10-08",
+  "symbol": "US:TSLA",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-02-20",
+  "decision": "2024-10-08",
+  "pivots": [
+   "2024-07-12",
+   "2024-07-15",
+   "2024-08-05",
+   "2024-09-30"
+  ],
+  "status": "週盤整／轉折中／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "TSLA-mtf-2026-08-18",
+  "symbol": "US:TSLA",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-12-26",
+  "decision": "2026-08-18",
+  "pivots": [
+   "2026-05-27",
+   "2026-06-26",
+   "2026-07-01",
+   "2026-07-29"
+  ],
+  "status": "週下降／日下降",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
  },
  {
   "id": "TSLA-none-2023-01-19",
@@ -35835,6 +38415,66 @@
   "kinds": ""
  },
  {
+  "id": "VZ-mtf-2024-04-01",
+  "symbol": "US:VZ",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2023-08-10",
+  "decision": "2024-04-01",
+  "pivots": [
+   "2024-01-05",
+   "2024-01-11",
+   "2024-01-31",
+   "2024-03-15"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "VZ-mtf-2025-06-05",
+  "symbol": "US:VZ",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2024-10-14",
+  "decision": "2025-06-05",
+  "pivots": [
+   "2025-04-03",
+   "2025-04-09",
+   "2025-04-16",
+   "2025-04-25"
+  ],
+  "status": "週上升／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "VZ-mtf-2026-08-18",
+  "symbol": "US:VZ",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2025-12-26",
+  "decision": "2026-08-18",
+  "pivots": [
+   "2026-06-12",
+   "2026-07-02",
+   "2026-07-28",
+   "2026-08-05"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
   "id": "VZ-rect-2022-03-18",
   "symbol": "US:VZ",
   "pattern": "rect",
@@ -36400,6 +39040,46 @@
   "note": "",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "WMT-mtf-2025-01-31",
+  "symbol": "US:WMT",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2024-06-11",
+  "decision": "2025-01-31",
+  "pivots": [
+   "2024-09-16",
+   "2024-09-19",
+   "2024-12-06",
+   "2024-12-23"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "WMT-mtf-2025-10-02",
+  "symbol": "US:WMT",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2025-02-12",
+  "decision": "2025-10-02",
+  "pivots": [
+   "2025-07-11",
+   "2025-08-08",
+   "2025-08-26",
+   "2025-09-17"
+  ],
+  "status": "週盤整／轉折中／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "WMT-none-2025-01-16",
@@ -37099,6 +39779,66 @@
   "note": "人工檢查（2026-12-02，頭肩課，規則版本 2026.12-2 的圖）",
   "lesson": "hs",
   "kinds": ""
+ },
+ {
+  "id": "XOM-mtf-2024-01-02",
+  "symbol": "US:XOM",
+  "pattern": "mtf",
+  "kind": "mtf_mixed",
+  "start": "2023-05-12",
+  "decision": "2024-01-02",
+  "pivots": [
+   "2023-10-09",
+   "2023-10-11",
+   "2023-10-19",
+   "2023-12-12"
+  ],
+  "status": "週上升／日盤整／轉折中",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "HLHL"
+ },
+ {
+  "id": "XOM-mtf-2025-07-03",
+  "symbol": "US:XOM",
+  "pattern": "mtf",
+  "kind": "mtf_conflict",
+  "start": "2024-11-08",
+  "decision": "2025-07-03",
+  "pivots": [
+   "2025-04-10",
+   "2025-05-13",
+   "2025-05-30",
+   "2025-06-23"
+  ],
+  "status": "週下降／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": true,
+  "note": "人工檢查（2026-12-04，階段 2.5 多週期；週線與日線各自核對轉折）",
+  "lesson": "mtf",
+  "kinds": "LHLH"
+ },
+ {
+  "id": "XOM-mtf-2026-04-10",
+  "symbol": "US:XOM",
+  "pattern": "mtf",
+  "kind": "mtf_aligned",
+  "start": "2025-08-20",
+  "decision": "2026-04-10",
+  "pivots": [
+   "2026-02-17",
+   "2026-03-02",
+   "2026-03-11",
+   "2026-03-30"
+  ],
+  "status": "週上升／日上升",
+  "rule_version": "2026.12-2",
+  "reviewed": false,
+  "note": "",
+  "lesson": "mtf",
+  "kinds": "LHLH"
  },
  {
   "id": "XOM-rect-2022-04-25",
